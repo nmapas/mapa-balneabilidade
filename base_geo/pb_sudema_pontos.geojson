@@ -1,0 +1,1438 @@
+{
+  "type": "FeatureCollection",
+  "name": "pb_sudema_pontos",
+  "crs": {
+    "type": "name",
+    "properties": {
+      "name": "urn:ogc:def:crs:OGC:1.3:CRS84"
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.968454,
+          -6.488058
+        ]
+      },
+      "properties": {
+        "id": "PB-01",
+        "uf": "PB",
+        "orgao": "SUDEMA",
+        "pagina_pdf": 2,
+        "municipio": "Mataraca",
+        "praia": "Barra do Guajú",
+        "referencia": "Divisa RN/PB",
+        "dist_costa_m": 0.5,
+        "metodo": "osm_foz_rio_guaju",
+        "confianca": "alta",
+        "precisao": "aproximada"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.966189,
+          -6.548013
+        ]
+      },
+      "properties": {
+        "id": "PB-02",
+        "uf": "PB",
+        "orgao": "SUDEMA",
+        "pagina_pdf": 3,
+        "municipio": "Mataraca",
+        "praia": "Pavuna",
+        "referencia": "Lagoa da Pavuna",
+        "dist_costa_m": 21.0,
+        "metodo": "referencia_lagoa_da_pavuna_snap_costa",
+        "confianca": "media",
+        "precisao": "aproximada"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.965836,
+          -6.596524
+        ]
+      },
+      "properties": {
+        "id": "PB-03",
+        "uf": "PB",
+        "orgao": "SUDEMA",
+        "pagina_pdf": 4,
+        "municipio": "Mataraca",
+        "praia": "Baleia",
+        "referencia": "Rua Valfredo Medeiro",
+        "dist_costa_m": 17.3,
+        "metodo": "escala_pdf(PB-04)",
+        "confianca": "media",
+        "precisao": "aproximada"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.965194,
+          -6.602757
+        ]
+      },
+      "properties": {
+        "id": "PB-04",
+        "uf": "PB",
+        "orgao": "SUDEMA",
+        "pagina_pdf": 4,
+        "municipio": "Mataraca",
+        "praia": "Barra de Camaratuba",
+        "referencia": "Foz do Rio Camaratuba",
+        "dist_costa_m": 0.5,
+        "metodo": "osm_foz_rio_camaratuba",
+        "confianca": "alta",
+        "precisao": "aproximada"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.951486,
+          -6.67257
+        ]
+      },
+      "properties": {
+        "id": "PB-05",
+        "uf": "PB",
+        "orgao": "SUDEMA",
+        "pagina_pdf": 5,
+        "municipio": "Baía da Traição",
+        "praia": "Tambá",
+        "referencia": "PB-008",
+        "dist_costa_m": 196.8,
+        "metodo": "escala_pdf(PB-06)",
+        "confianca": "media",
+        "precisao": "aproximada"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.946616,
+          -6.680422
+        ]
+      },
+      "properties": {
+        "id": "PB-06",
+        "uf": "PB",
+        "orgao": "SUDEMA",
+        "pagina_pdf": 5,
+        "municipio": "Baía da Traição",
+        "praia": "Praia do Forte",
+        "referencia": "Rua Matias Freire",
+        "dist_costa_m": 5.4,
+        "metodo": "osm_rua_matias_freire",
+        "confianca": "alta",
+        "precisao": "aproximada"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.933945,
+          -6.687723
+        ]
+      },
+      "properties": {
+        "id": "PB-07",
+        "uf": "PB",
+        "orgao": "SUDEMA",
+        "pagina_pdf": 6,
+        "municipio": "Baía da Traição",
+        "praia": "Baía da Traição",
+        "referencia": "Final da Rua Osvaldo Trigueiro",
+        "dist_costa_m": 5.0,
+        "metodo": "osm_rua_osvaldo_trigueiro",
+        "confianca": "alta",
+        "precisao": "aproximada"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.931297,
+          -6.690244
+        ]
+      },
+      "properties": {
+        "id": "PB-08",
+        "uf": "PB",
+        "orgao": "SUDEMA",
+        "pagina_pdf": 6,
+        "municipio": "Baía da Traição",
+        "praia": "Trincheiras",
+        "referencia": "Próximo a Barreira de Corais da Praia de Baía da Traição",
+        "dist_costa_m": 10.5,
+        "metodo": "escala_pdf(PB-07)",
+        "confianca": "media",
+        "precisao": "aproximada"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.933664,
+          -6.69742
+        ]
+      },
+      "properties": {
+        "id": "PB-09",
+        "uf": "PB",
+        "orgao": "SUDEMA",
+        "pagina_pdf": 6,
+        "municipio": "Baía da Traição",
+        "praia": "Acajutibiró",
+        "referencia": "Rua da Prainha",
+        "dist_costa_m": 58.2,
+        "metodo": "escala_pdf(PB-07)",
+        "confianca": "media",
+        "precisao": "aproximada"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.932672,
+          -6.770009
+        ]
+      },
+      "properties": {
+        "id": "PB-10",
+        "uf": "PB",
+        "orgao": "SUDEMA",
+        "pagina_pdf": 7,
+        "municipio": "Rio Tinto",
+        "praia": "Barra de Mamanguape",
+        "referencia": "Rua Pôr do Sol",
+        "dist_costa_m": 0.3,
+        "metodo": "osm_foz_rio_mamanguape",
+        "confianca": "media",
+        "precisao": "aproximada"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.929528,
+          -6.771095
+        ]
+      },
+      "properties": {
+        "id": "PB-11",
+        "uf": "PB",
+        "orgao": "SUDEMA",
+        "pagina_pdf": 7,
+        "municipio": "Rio Tinto",
+        "praia": "Praia de Campina",
+        "referencia": "PB 008",
+        "dist_costa_m": 1661.7,
+        "metodo": "escala_pdf(PB-10)",
+        "confianca": "media",
+        "precisao": "aproximada"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.905505,
+          -6.846814
+        ]
+      },
+      "properties": {
+        "id": "PB-12",
+        "uf": "PB",
+        "orgao": "SUDEMA",
+        "pagina_pdf": 8,
+        "municipio": "Rio Tinto",
+        "praia": "Praia de Oiteiro",
+        "referencia": "PB 008",
+        "dist_costa_m": 72.1,
+        "metodo": "nominatim_snap_costa",
+        "confianca": "media",
+        "precisao": "aproximada"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.885296,
+          -6.886502
+        ]
+      },
+      "properties": {
+        "id": "PB-13",
+        "uf": "PB",
+        "orgao": "SUDEMA",
+        "pagina_pdf": 9,
+        "municipio": "Lucena",
+        "praia": "Bonsucesso",
+        "referencia": "Rua Mariano de Souza Falcão",
+        "dist_costa_m": 5.2,
+        "metodo": "osm_rua_mariano_souza_falcao",
+        "confianca": "alta",
+        "precisao": "aproximada"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.873912,
+          -6.895128
+        ]
+      },
+      "properties": {
+        "id": "PB-14",
+        "uf": "PB",
+        "orgao": "SUDEMA",
+        "pagina_pdf": 9,
+        "municipio": "Lucena",
+        "praia": "Lucena",
+        "referencia": "Rua Otávio M. Falcão",
+        "dist_costa_m": 4.6,
+        "metodo": "osm_rua_otavio_monteiro_falcao",
+        "confianca": "alta",
+        "precisao": "aproximada"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.863076,
+          -6.918805
+        ]
+      },
+      "properties": {
+        "id": "PB-15",
+        "uf": "PB",
+        "orgao": "SUDEMA",
+        "pagina_pdf": 10,
+        "municipio": "Lucena",
+        "praia": "Ponta de Lucena",
+        "referencia": "Rua Eugênio de Souza Falcão",
+        "dist_costa_m": 0.7,
+        "metodo": "osm_rua_eugenio_souza_falcao",
+        "confianca": "alta",
+        "precisao": "aproximada"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.864748,
+          -6.925159
+        ]
+      },
+      "properties": {
+        "id": "PB-16",
+        "uf": "PB",
+        "orgao": "SUDEMA",
+        "pagina_pdf": 11,
+        "municipio": "Lucena",
+        "praia": "Gameleira",
+        "referencia": "Rua Porfírio Guedes Lucena",
+        "dist_costa_m": 0.3,
+        "metodo": "osm_rua_porfilnio_guedes",
+        "confianca": "alta",
+        "precisao": "aproximada"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.865923,
+          -6.939131
+        ]
+      },
+      "properties": {
+        "id": "PB-17",
+        "uf": "PB",
+        "orgao": "SUDEMA",
+        "pagina_pdf": 11,
+        "municipio": "Lucena",
+        "praia": "Fagundes",
+        "referencia": "Rua Gilberto da São Patrício",
+        "dist_costa_m": 2.2,
+        "metodo": "osm_rua_gilberto_s_patricio",
+        "confianca": "alta",
+        "precisao": "aproximada"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.857025,
+          -6.95825
+        ]
+      },
+      "properties": {
+        "id": "PB-18",
+        "uf": "PB",
+        "orgao": "SUDEMA",
+        "pagina_pdf": 12,
+        "municipio": "Lucena",
+        "praia": "Costinha",
+        "referencia": "Rua Santo Antônio",
+        "dist_costa_m": 607.5,
+        "metodo": "nominatim_snap_costa",
+        "confianca": "baixa",
+        "precisao": "aproximada"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.833873,
+          -6.964783
+        ]
+      },
+      "properties": {
+        "id": "PB-19",
+        "uf": "PB",
+        "orgao": "SUDEMA",
+        "pagina_pdf": 13,
+        "municipio": "Cabedelo",
+        "praia": "Miramar",
+        "referencia": "Rua da Onda",
+        "dist_costa_m": 43.0,
+        "metodo": "escala_pdf(PB-21)",
+        "confianca": "media",
+        "precisao": "aproximada"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.828409,
+          -6.970726
+        ]
+      },
+      "properties": {
+        "id": "PB-20",
+        "uf": "PB",
+        "orgao": "SUDEMA",
+        "pagina_pdf": 13,
+        "municipio": "Cabedelo",
+        "praia": "Ponta de Mato",
+        "referencia": "Avenida Oceano Atlântico",
+        "dist_costa_m": 15.5,
+        "metodo": "escala_pdf(PB-21)",
+        "confianca": "media",
+        "precisao": "aproximada"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.827691,
+          -6.978403
+        ]
+      },
+      "properties": {
+        "id": "PB-21",
+        "uf": "PB",
+        "orgao": "SUDEMA",
+        "pagina_pdf": 13,
+        "municipio": "Cabedelo",
+        "praia": "Formosa",
+        "referencia": "Rua Joarez Távora",
+        "dist_costa_m": 0.3,
+        "metodo": "osm_rua_juarez_tavora",
+        "confianca": "media",
+        "precisao": "aproximada"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.826034,
+          -6.998752
+        ]
+      },
+      "properties": {
+        "id": "PB-22",
+        "uf": "PB",
+        "orgao": "SUDEMA",
+        "pagina_pdf": 14,
+        "municipio": "Cabedelo",
+        "praia": "Areia Dourada",
+        "referencia": "Rua Zilda Pessoa Barredo",
+        "dist_costa_m": 2.1,
+        "metodo": "osm_rua_zilda_pessoa_barreto",
+        "confianca": "alta",
+        "precisao": "aproximada"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.828135,
+          -7.015863
+        ]
+      },
+      "properties": {
+        "id": "PB-23",
+        "uf": "PB",
+        "orgao": "SUDEMA",
+        "pagina_pdf": 14,
+        "municipio": "Cabedelo",
+        "praia": "Camboinha",
+        "referencia": "Rua Maria Fernandes Viana",
+        "dist_costa_m": 129.2,
+        "metodo": "escala_pdf(PB-22)",
+        "confianca": "media",
+        "precisao": "aproximada"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.829477,
+          -7.024635
+        ]
+      },
+      "properties": {
+        "id": "PB-24",
+        "uf": "PB",
+        "orgao": "SUDEMA",
+        "pagina_pdf": 15,
+        "municipio": "Cabedelo",
+        "praia": "Poço",
+        "referencia": "Rua Santa Cavalcante",
+        "dist_costa_m": 2.9,
+        "metodo": "osm_rua_santa_cavalcante",
+        "confianca": "alta",
+        "precisao": "aproximada"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.830806,
+          -7.03265
+        ]
+      },
+      "properties": {
+        "id": "PB-25",
+        "uf": "PB",
+        "orgao": "SUDEMA",
+        "pagina_pdf": 15,
+        "municipio": "Cabedelo",
+        "praia": "Ponta de Campina",
+        "referencia": "Rua Henrique Siqueira",
+        "dist_costa_m": 4.4,
+        "metodo": "osm_rua_henrique_siqueira",
+        "confianca": "alta",
+        "precisao": "aproximada"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.840825,
+          -7.045797
+        ]
+      },
+      "properties": {
+        "id": "PB-26",
+        "uf": "PB",
+        "orgao": "SUDEMA",
+        "pagina_pdf": 16,
+        "municipio": "Cabedelo",
+        "praia": "Intermares",
+        "referencia": "Avenida Mar Vermelho",
+        "dist_costa_m": 2.0,
+        "metodo": "osm_av_mar_vermelho",
+        "confianca": "alta",
+        "precisao": "aproximada"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.840908,
+          -7.061971
+        ]
+      },
+      "properties": {
+        "id": "PB-27",
+        "uf": "PB",
+        "orgao": "SUDEMA",
+        "pagina_pdf": 17,
+        "municipio": "João Pessoa",
+        "praia": "Bessa I",
+        "referencia": "Avenida Arthur Monteiro de Paiva",
+        "dist_costa_m": 0.3,
+        "metodo": "osm_av_arthur_monteiro_paiva",
+        "confianca": "alta",
+        "precisao": "aproximada"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.829504,
+          -7.074926
+        ]
+      },
+      "properties": {
+        "id": "PB-28",
+        "uf": "PB",
+        "orgao": "SUDEMA",
+        "pagina_pdf": 17,
+        "municipio": "João Pessoa",
+        "praia": "Bessa",
+        "referencia": "Rua Severino Nicolau de Melo",
+        "dist_costa_m": 3.8,
+        "metodo": "osm_rua_severino_nicolau_mello",
+        "confianca": "alta",
+        "precisao": "aproximada"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.833411,
+          -7.094229
+        ]
+      },
+      "properties": {
+        "id": "PB-29",
+        "uf": "PB",
+        "orgao": "SUDEMA",
+        "pagina_pdf": 18,
+        "municipio": "João Pessoa",
+        "praia": "Bessa II",
+        "referencia": "Rua Antônio Batista de Araújo",
+        "dist_costa_m": 135.8,
+        "metodo": "cep_ibge_rua_antonio_batista_araujo_snap_costa",
+        "confianca": "media",
+        "precisao": "aproximada"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.831873,
+          -7.099309
+        ]
+      },
+      "properties": {
+        "id": "PB-30",
+        "uf": "PB",
+        "orgao": "SUDEMA",
+        "pagina_pdf": 19,
+        "municipio": "João Pessoa",
+        "praia": "Manaíra",
+        "referencia": "Avenida João Maurício",
+        "dist_costa_m": 31.0,
+        "metodo": "escala_pdf(PB-31+PB-32+PB-33+PB-34)",
+        "confianca": "media",
+        "precisao": "aproximada"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.828185,
+          -7.105269
+        ]
+      },
+      "properties": {
+        "id": "PB-31",
+        "uf": "PB",
+        "orgao": "SUDEMA",
+        "pagina_pdf": 19,
+        "municipio": "João Pessoa",
+        "praia": "Manaíra",
+        "referencia": "Avenida Manoel Moraes",
+        "dist_costa_m": 5.2,
+        "metodo": "osm_av_manoel_morais",
+        "confianca": "alta",
+        "precisao": "aproximada"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.825999,
+          -7.107368
+        ]
+      },
+      "properties": {
+        "id": "PB-32",
+        "uf": "PB",
+        "orgao": "SUDEMA",
+        "pagina_pdf": 19,
+        "municipio": "João Pessoa",
+        "praia": "Manaíra",
+        "referencia": "Rua Geraldo Costa",
+        "dist_costa_m": 1.6,
+        "metodo": "osm_av_geraldo_costa",
+        "confianca": "alta",
+        "precisao": "aproximada"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.823335,
+          -7.10952
+        ]
+      },
+      "properties": {
+        "id": "PB-33",
+        "uf": "PB",
+        "orgao": "SUDEMA",
+        "pagina_pdf": 19,
+        "municipio": "João Pessoa",
+        "praia": "Manaíra / Tambaú",
+        "referencia": "Avenida Senador Ruy Carneiro",
+        "dist_costa_m": 3.6,
+        "metodo": "osm_av_sen_ruy_carneiro",
+        "confianca": "alta",
+        "precisao": "aproximada"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.822661,
+          -7.118837
+        ]
+      },
+      "properties": {
+        "id": "PB-34",
+        "uf": "PB",
+        "orgao": "SUDEMA",
+        "pagina_pdf": 19,
+        "municipio": "João Pessoa",
+        "praia": "Tambaú",
+        "referencia": "Rua José Augusto Trindade",
+        "dist_costa_m": 3.9,
+        "metodo": "osm_rua_jose_augusto_trindade",
+        "confianca": "alta",
+        "precisao": "aproximada"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.822745,
+          -7.124563
+        ]
+      },
+      "properties": {
+        "id": "PB-35",
+        "uf": "PB",
+        "orgao": "SUDEMA",
+        "pagina_pdf": 20,
+        "municipio": "João Pessoa",
+        "praia": "Cabo Branco",
+        "referencia": "Avenida Monsenhor Odilon Coutinho",
+        "dist_costa_m": 3.7,
+        "metodo": "osm_av_mons_odilon_coutinho",
+        "confianca": "alta",
+        "precisao": "aproximada"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.819691,
+          -7.133983
+        ]
+      },
+      "properties": {
+        "id": "PB-36",
+        "uf": "PB",
+        "orgao": "SUDEMA",
+        "pagina_pdf": 20,
+        "municipio": "João Pessoa",
+        "praia": "Cabo Branco",
+        "referencia": "Avenida Cabo Branco (Trecho Norte)",
+        "dist_costa_m": 16.6,
+        "metodo": "escala_pdf(PB-35+PB-37)",
+        "confianca": "media",
+        "precisao": "aproximada"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.814934,
+          -7.140777
+        ]
+      },
+      "properties": {
+        "id": "PB-37",
+        "uf": "PB",
+        "orgao": "SUDEMA",
+        "pagina_pdf": 20,
+        "municipio": "João Pessoa",
+        "praia": "Cabo Branco",
+        "referencia": "Rua Áurea",
+        "dist_costa_m": 1.5,
+        "metodo": "osm_rua_aurea",
+        "confianca": "alta",
+        "precisao": "aproximada"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.809017,
+          -7.145374
+        ]
+      },
+      "properties": {
+        "id": "PB-38",
+        "uf": "PB",
+        "orgao": "SUDEMA",
+        "pagina_pdf": 20,
+        "municipio": "João Pessoa",
+        "praia": "Cabo Branco",
+        "referencia": "Avenida Cabo Branco (Trecho Sul)",
+        "dist_costa_m": 7.5,
+        "metodo": "escala_pdf(PB-35+PB-37)",
+        "confianca": "media",
+        "precisao": "aproximada"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.793056,
+          -7.155685
+        ]
+      },
+      "properties": {
+        "id": "PB-39",
+        "uf": "PB",
+        "orgao": "SUDEMA",
+        "pagina_pdf": 21,
+        "municipio": "João Pessoa",
+        "praia": "Seixas",
+        "referencia": "Rua dos Pescadores",
+        "dist_costa_m": 5.3,
+        "metodo": "osm_rua_dos_pescadores_seixas",
+        "confianca": "alta",
+        "precisao": "aproximada"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.793751,
+          -7.158007
+        ]
+      },
+      "properties": {
+        "id": "PB-40",
+        "uf": "PB",
+        "orgao": "SUDEMA",
+        "pagina_pdf": 21,
+        "municipio": "João Pessoa",
+        "praia": "Seixas",
+        "referencia": "Rua das Jangadas",
+        "dist_costa_m": 264.8,
+        "metodo": "escala_pdf(PB-39)",
+        "confianca": "media",
+        "precisao": "aproximada"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.795076,
+          -7.162015
+        ]
+      },
+      "properties": {
+        "id": "PB-41",
+        "uf": "PB",
+        "orgao": "SUDEMA",
+        "pagina_pdf": 22,
+        "municipio": "João Pessoa",
+        "praia": "Penha",
+        "referencia": "Rua Ver. Mario Torres de Andrade",
+        "dist_costa_m": 18.6,
+        "metodo": "escala_pdf(PB-42)",
+        "confianca": "media",
+        "precisao": "aproximada"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.795813,
+          -7.171038
+        ]
+      },
+      "properties": {
+        "id": "PB-42",
+        "uf": "PB",
+        "orgao": "SUDEMA",
+        "pagina_pdf": 22,
+        "municipio": "João Pessoa",
+        "praia": "Penha",
+        "referencia": "Avenida Praia dos Pescadores",
+        "dist_costa_m": 21.1,
+        "metodo": "osm_vila_dos_pescadores_penha_snap_costa",
+        "confianca": "media",
+        "precisao": "aproximada"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.797776,
+          -7.199331
+        ]
+      },
+      "properties": {
+        "id": "PB-43",
+        "uf": "PB",
+        "orgao": "SUDEMA",
+        "pagina_pdf": 23,
+        "municipio": "João Pessoa",
+        "praia": "Jacarapé",
+        "referencia": "Rua Manoel Candido Soares",
+        "dist_costa_m": 5.1,
+        "metodo": "osm_rua_manoel_candido_soares",
+        "confianca": "alta",
+        "precisao": "aproximada"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.803064,
+          -7.211286
+        ]
+      },
+      "properties": {
+        "id": "PB-44",
+        "uf": "PB",
+        "orgao": "SUDEMA",
+        "pagina_pdf": 23,
+        "municipio": "João Pessoa",
+        "praia": "Arraial",
+        "referencia": "Rua Geovane de Souza Cavalcanti",
+        "dist_costa_m": 25.7,
+        "metodo": "escala_pdf(PB-43+PB-45)",
+        "confianca": "media",
+        "precisao": "aproximada"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.803829,
+          -7.21433
+        ]
+      },
+      "properties": {
+        "id": "PB-45",
+        "uf": "PB",
+        "orgao": "SUDEMA",
+        "pagina_pdf": 23,
+        "municipio": "João Pessoa",
+        "praia": "Praia do Sol",
+        "referencia": "Rua Francisca Edite Fernandes Moreira",
+        "dist_costa_m": 5.7,
+        "metodo": "osm_rua_francisca_edite_moreira",
+        "confianca": "alta",
+        "precisao": "aproximada"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.804797,
+          -7.232249
+        ]
+      },
+      "properties": {
+        "id": "PB-46",
+        "uf": "PB",
+        "orgao": "SUDEMA",
+        "pagina_pdf": 24,
+        "municipio": "João Pessoa",
+        "praia": "Barra do Gramame",
+        "referencia": "Rua Gutemberg de Souza",
+        "dist_costa_m": 0.3,
+        "metodo": "osm_rua_gutemberg_de_souza",
+        "confianca": "alta",
+        "precisao": "aproximada"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.801514,
+          -7.27413
+        ]
+      },
+      "properties": {
+        "id": "PB-47",
+        "uf": "PB",
+        "orgao": "SUDEMA",
+        "pagina_pdf": 25,
+        "municipio": "Conde",
+        "praia": "Praia do Amor",
+        "referencia": "Acesso à Praia do Amor",
+        "dist_costa_m": 44.8,
+        "metodo": "escala_pdf(PB-48)",
+        "confianca": "media",
+        "precisao": "aproximada"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.800137,
+          -7.285806
+        ]
+      },
+      "properties": {
+        "id": "PB-48",
+        "uf": "PB",
+        "orgao": "SUDEMA",
+        "pagina_pdf": 25,
+        "municipio": "Conde",
+        "praia": "Jacumã",
+        "referencia": "Rua Dez de Janeiro Balneário",
+        "dist_costa_m": 3.0,
+        "metodo": "osm_rua_10_de_janeiro",
+        "confianca": "alta",
+        "precisao": "aproximada"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.799003,
+          -7.299354
+        ]
+      },
+      "properties": {
+        "id": "PB-49",
+        "uf": "PB",
+        "orgao": "SUDEMA",
+        "pagina_pdf": 26,
+        "municipio": "Conde",
+        "praia": "Carapibús",
+        "referencia": "Avenida Beira Mar",
+        "dist_costa_m": 16.3,
+        "metodo": "nominatim_snap_costa",
+        "confianca": "media",
+        "precisao": "aproximada"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.801785,
+          -7.314795
+        ]
+      },
+      "properties": {
+        "id": "PB-50",
+        "uf": "PB",
+        "orgao": "SUDEMA",
+        "pagina_pdf": 26,
+        "municipio": "Conde",
+        "praia": "Tabatinga",
+        "referencia": "Avenida Tabatinga I",
+        "dist_costa_m": 18.5,
+        "metodo": "nominatim_snap_costa",
+        "confianca": "media",
+        "precisao": "aproximada"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.796273,
+          -7.328241
+        ]
+      },
+      "properties": {
+        "id": "PB-51",
+        "uf": "PB",
+        "orgao": "SUDEMA",
+        "pagina_pdf": 27,
+        "municipio": "Conde",
+        "praia": "Coqueirinho",
+        "referencia": "Estrada para Coqueirinho",
+        "dist_costa_m": 0.4,
+        "metodo": "osm_rua_coqueirinho",
+        "confianca": "alta",
+        "precisao": "aproximada"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.79786,
+          -7.364796
+        ]
+      },
+      "properties": {
+        "id": "PB-52",
+        "uf": "PB",
+        "orgao": "SUDEMA",
+        "pagina_pdf": 28,
+        "municipio": "Conde",
+        "praia": "Tambaba",
+        "referencia": "Pedra do Coqueiro de Tambaba",
+        "dist_costa_m": 0.4,
+        "metodo": "osm_acesso_a_tambaba",
+        "confianca": "alta",
+        "precisao": "aproximada"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.803094,
+          -7.391177
+        ]
+      },
+      "properties": {
+        "id": "PB-53",
+        "uf": "PB",
+        "orgao": "SUDEMA",
+        "pagina_pdf": 29,
+        "municipio": "Conde",
+        "praia": "Barra do Graú",
+        "referencia": "Avenida Rio Paraíba",
+        "dist_costa_m": 0.6,
+        "metodo": "osm_av_rio_paraiba",
+        "confianca": "media",
+        "precisao": "aproximada"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.805389,
+          -7.406957
+        ]
+      },
+      "properties": {
+        "id": "PB-54",
+        "uf": "PB",
+        "orgao": "SUDEMA",
+        "pagina_pdf": 30,
+        "municipio": "Pitimbu",
+        "praia": "Praia Bela",
+        "referencia": "Avenida Oceano Atlântico",
+        "dist_costa_m": 172.2,
+        "metodo": "osm_localidade_praia_bela",
+        "confianca": "media",
+        "precisao": "aproximada"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.809648,
+          -7.437346
+        ]
+      },
+      "properties": {
+        "id": "PB-55",
+        "uf": "PB",
+        "orgao": "SUDEMA",
+        "pagina_pdf": 31,
+        "municipio": "Pitimbu",
+        "praia": "Barra do Abiaí",
+        "referencia": "Rio Abiaí",
+        "dist_costa_m": 0.5,
+        "metodo": "osm_foz_rio_abiai",
+        "confianca": "alta",
+        "precisao": "aproximada"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.803796,
+          -7.471033
+        ]
+      },
+      "properties": {
+        "id": "PB-56",
+        "uf": "PB",
+        "orgao": "SUDEMA",
+        "pagina_pdf": 32,
+        "municipio": "Pitimbu",
+        "praia": "Pitimbu",
+        "referencia": "Rua da Paz",
+        "dist_costa_m": 6.5,
+        "metodo": "osm_rua_da_paz_pitimbu",
+        "confianca": "alta",
+        "precisao": "aproximada"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.808818,
+          -7.477349
+        ]
+      },
+      "properties": {
+        "id": "PB-57",
+        "uf": "PB",
+        "orgao": "SUDEMA",
+        "pagina_pdf": 32,
+        "municipio": "Pitimbu",
+        "praia": "Maceió",
+        "referencia": "Avenida Beira Mar",
+        "dist_costa_m": 45.2,
+        "metodo": "escala_pdf(PB-56)",
+        "confianca": "media",
+        "precisao": "aproximada"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.812494,
+          -7.483692
+        ]
+      },
+      "properties": {
+        "id": "PB-58",
+        "uf": "PB",
+        "orgao": "SUDEMA",
+        "pagina_pdf": 32,
+        "municipio": "Pitimbu",
+        "praia": "Guarita",
+        "referencia": "Avenida Beira Mar",
+        "dist_costa_m": 74.7,
+        "metodo": "escala_pdf(PB-56)",
+        "confianca": "media",
+        "precisao": "aproximada"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.809348,
+          -7.50898
+        ]
+      },
+      "properties": {
+        "id": "PB-59",
+        "uf": "PB",
+        "orgao": "SUDEMA",
+        "pagina_pdf": 33,
+        "municipio": "Pitimbu",
+        "praia": "Praia Azul / Santa Rita",
+        "referencia": "Avenida Antônio Tavares",
+        "dist_costa_m": 2.4,
+        "metodo": "osm_rua_antonio_tavares",
+        "confianca": "alta",
+        "precisao": "aproximada"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.816362,
+          -7.523578
+        ]
+      },
+      "properties": {
+        "id": "PB-60",
+        "uf": "PB",
+        "orgao": "SUDEMA",
+        "pagina_pdf": 33,
+        "municipio": "Pitimbu",
+        "praia": "Coqueiros",
+        "referencia": "Rua da Praia",
+        "dist_costa_m": 132.4,
+        "metodo": "escala_pdf(PB-59)",
+        "confianca": "media",
+        "precisao": "aproximada"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.822168,
+          -7.536475
+        ]
+      },
+      "properties": {
+        "id": "PB-61",
+        "uf": "PB",
+        "orgao": "SUDEMA",
+        "pagina_pdf": 34,
+        "municipio": "Pitimbu",
+        "praia": "Ponta dos Coqueiros",
+        "referencia": "Rua Almirante Tamandaré",
+        "dist_costa_m": 0.5,
+        "metodo": "osm_rua_almirante_tamandare",
+        "confianca": "alta",
+        "precisao": "aproximada"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.831112,
+          -7.548076
+        ]
+      },
+      "properties": {
+        "id": "PB-62",
+        "uf": "PB",
+        "orgao": "SUDEMA",
+        "pagina_pdf": 34,
+        "municipio": "Pitimbu",
+        "praia": "Acaú / Pontinha",
+        "referencia": "Rua Projetada 5",
+        "dist_costa_m": 89.7,
+        "metodo": "escala_pdf(PB-61)",
+        "confianca": "media",
+        "precisao": "aproximada"
+      }
+    }
+  ]
+}

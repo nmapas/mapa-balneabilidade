@@ -1,0 +1,63 @@
+﻿id;pagina;municipio;praia;referencia;lat;lon;dist_costa_m;metodo;confianca
+PB-01;2;Mataraca;Barra do Guajú;Divisa RN/PB;-6.488058;-34.968454;0.5;osm_foz_rio_guaju;alta
+PB-02;3;Mataraca;Pavuna;Lagoa da Pavuna;-6.548013;-34.966189;21.0;referencia_lagoa_da_pavuna_snap_costa;media
+PB-03;4;Mataraca;Baleia;Rua Valfredo Medeiro;-6.596524;-34.965836;17.3;escala_pdf(PB-04);media
+PB-04;4;Mataraca;Barra de Camaratuba;Foz do Rio Camaratuba;-6.602757;-34.965194;0.5;osm_foz_rio_camaratuba;alta
+PB-05;5;Baía da Traição;Tambá;PB-008;-6.67257;-34.951486;196.8;escala_pdf(PB-06);media
+PB-06;5;Baía da Traição;Praia do Forte;Rua Matias Freire;-6.680422;-34.946616;5.4;osm_rua_matias_freire;alta
+PB-07;6;Baía da Traição;Baía da Traição;Final da Rua Osvaldo Trigueiro;-6.687723;-34.933945;5.0;osm_rua_osvaldo_trigueiro;alta
+PB-08;6;Baía da Traição;Trincheiras;Próximo a Barreira de Corais da Praia de Baía da Traição;-6.690244;-34.931297;10.5;escala_pdf(PB-07);media
+PB-09;6;Baía da Traição;Acajutibiró;Rua da Prainha;-6.69742;-34.933664;58.2;escala_pdf(PB-07);media
+PB-10;7;Rio Tinto;Barra de Mamanguape;Rua Pôr do Sol;-6.770009;-34.932672;0.3;osm_foz_rio_mamanguape;media
+PB-11;7;Rio Tinto;Praia de Campina;PB 008;-6.771095;-34.929528;1661.7;escala_pdf(PB-10);media
+PB-12;8;Rio Tinto;Praia de Oiteiro;PB 008;-6.846814;-34.905505;72.1;nominatim_snap_costa;media
+PB-13;9;Lucena;Bonsucesso;Rua Mariano de Souza Falcão;-6.886502;-34.885296;5.2;osm_rua_mariano_souza_falcao;alta
+PB-14;9;Lucena;Lucena;Rua Otávio M. Falcão;-6.895128;-34.873912;4.6;osm_rua_otavio_monteiro_falcao;alta
+PB-15;10;Lucena;Ponta de Lucena;Rua Eugênio de Souza Falcão;-6.918805;-34.863076;0.7;osm_rua_eugenio_souza_falcao;alta
+PB-16;11;Lucena;Gameleira;Rua Porfírio Guedes Lucena;-6.925159;-34.864748;0.3;osm_rua_porfilnio_guedes;alta
+PB-17;11;Lucena;Fagundes;Rua Gilberto da São Patrício;-6.939131;-34.865923;2.2;osm_rua_gilberto_s_patricio;alta
+PB-18;12;Lucena;Costinha;Rua Santo Antônio;-6.95825;-34.857025;607.5;nominatim_snap_costa;baixa
+PB-19;13;Cabedelo;Miramar;Rua da Onda;-6.964783;-34.833873;43.0;escala_pdf(PB-21);media
+PB-20;13;Cabedelo;Ponta de Mato;Avenida Oceano Atlântico;-6.970726;-34.828409;15.5;escala_pdf(PB-21);media
+PB-21;13;Cabedelo;Formosa;Rua Joarez Távora;-6.978403;-34.827691;0.3;osm_rua_juarez_tavora;media
+PB-22;14;Cabedelo;Areia Dourada;Rua Zilda Pessoa Barredo;-6.998752;-34.826034;2.1;osm_rua_zilda_pessoa_barreto;alta
+PB-23;14;Cabedelo;Camboinha;Rua Maria Fernandes Viana;-7.015863;-34.828135;129.2;escala_pdf(PB-22);media
+PB-24;15;Cabedelo;Poço;Rua Santa Cavalcante;-7.024635;-34.829477;2.9;osm_rua_santa_cavalcante;alta
+PB-25;15;Cabedelo;Ponta de Campina;Rua Henrique Siqueira;-7.03265;-34.830806;4.4;osm_rua_henrique_siqueira;alta
+PB-26;16;Cabedelo;Intermares;Avenida Mar Vermelho;-7.045797;-34.840825;2.0;osm_av_mar_vermelho;alta
+PB-27;17;João Pessoa;Bessa I;Avenida Arthur Monteiro de Paiva;-7.061971;-34.840908;0.3;osm_av_arthur_monteiro_paiva;alta
+PB-28;17;João Pessoa;Bessa;Rua Severino Nicolau de Melo;-7.074926;-34.829504;3.8;osm_rua_severino_nicolau_mello;alta
+PB-29;18;João Pessoa;Bessa II;Rua Antônio Batista de Araújo;-7.094229;-34.833411;135.8;cep_ibge_rua_antonio_batista_araujo_snap_costa;media
+PB-30;19;João Pessoa;Manaíra;Avenida João Maurício;-7.099309;-34.831873;31.0;escala_pdf(PB-31+PB-32+PB-33+PB-34);media
+PB-31;19;João Pessoa;Manaíra;Avenida Manoel Moraes;-7.105269;-34.828185;5.2;osm_av_manoel_morais;alta
+PB-32;19;João Pessoa;Manaíra;Rua Geraldo Costa;-7.107368;-34.825999;1.6;osm_av_geraldo_costa;alta
+PB-33;19;João Pessoa;Manaíra / Tambaú;Avenida Senador Ruy Carneiro;-7.10952;-34.823335;3.6;osm_av_sen_ruy_carneiro;alta
+PB-34;19;João Pessoa;Tambaú;Rua José Augusto Trindade;-7.118837;-34.822661;3.9;osm_rua_jose_augusto_trindade;alta
+PB-35;20;João Pessoa;Cabo Branco;Avenida Monsenhor Odilon Coutinho;-7.124563;-34.822745;3.7;osm_av_mons_odilon_coutinho;alta
+PB-36;20;João Pessoa;Cabo Branco;Avenida Cabo Branco (Trecho Norte);-7.133983;-34.819691;16.6;escala_pdf(PB-35+PB-37);media
+PB-37;20;João Pessoa;Cabo Branco;Rua Áurea;-7.140777;-34.814934;1.5;osm_rua_aurea;alta
+PB-38;20;João Pessoa;Cabo Branco;Avenida Cabo Branco (Trecho Sul);-7.145374;-34.809017;7.5;escala_pdf(PB-35+PB-37);media
+PB-39;21;João Pessoa;Seixas;Rua dos Pescadores;-7.155685;-34.793056;5.3;osm_rua_dos_pescadores_seixas;alta
+PB-40;21;João Pessoa;Seixas;Rua das Jangadas;-7.158007;-34.793751;264.8;escala_pdf(PB-39);media
+PB-41;22;João Pessoa;Penha;Rua Ver. Mario Torres de Andrade;-7.162015;-34.795076;18.6;escala_pdf(PB-42);media
+PB-42;22;João Pessoa;Penha;Avenida Praia dos Pescadores;-7.171038;-34.795813;21.1;osm_vila_dos_pescadores_penha_snap_costa;media
+PB-43;23;João Pessoa;Jacarapé;Rua Manoel Candido Soares;-7.199331;-34.797776;5.1;osm_rua_manoel_candido_soares;alta
+PB-44;23;João Pessoa;Arraial;Rua Geovane de Souza Cavalcanti;-7.211286;-34.803064;25.7;escala_pdf(PB-43+PB-45);media
+PB-45;23;João Pessoa;Praia do Sol;Rua Francisca Edite Fernandes Moreira;-7.21433;-34.803829;5.7;osm_rua_francisca_edite_moreira;alta
+PB-46;24;João Pessoa;Barra do Gramame;Rua Gutemberg de Souza;-7.232249;-34.804797;0.3;osm_rua_gutemberg_de_souza;alta
+PB-47;25;Conde;Praia do Amor;Acesso à Praia do Amor;-7.27413;-34.801514;44.8;escala_pdf(PB-48);media
+PB-48;25;Conde;Jacumã;Rua Dez de Janeiro Balneário;-7.285806;-34.800137;3.0;osm_rua_10_de_janeiro;alta
+PB-49;26;Conde;Carapibús;Avenida Beira Mar;-7.299354;-34.799003;16.3;nominatim_snap_costa;media
+PB-50;26;Conde;Tabatinga;Avenida Tabatinga I;-7.314795;-34.801785;18.5;nominatim_snap_costa;media
+PB-51;27;Conde;Coqueirinho;Estrada para Coqueirinho;-7.328241;-34.796273;0.4;osm_rua_coqueirinho;alta
+PB-52;28;Conde;Tambaba;Pedra do Coqueiro de Tambaba;-7.364796;-34.79786;0.4;osm_acesso_a_tambaba;alta
+PB-53;29;Conde;Barra do Graú;Avenida Rio Paraíba;-7.391177;-34.803094;0.6;osm_av_rio_paraiba;media
+PB-54;30;Pitimbu;Praia Bela;Avenida Oceano Atlântico;-7.406957;-34.805389;172.2;osm_localidade_praia_bela;media
+PB-55;31;Pitimbu;Barra do Abiaí;Rio Abiaí;-7.437346;-34.809648;0.5;osm_foz_rio_abiai;alta
+PB-56;32;Pitimbu;Pitimbu;Rua da Paz;-7.471033;-34.803796;6.5;osm_rua_da_paz_pitimbu;alta
+PB-57;32;Pitimbu;Maceió;Avenida Beira Mar;-7.477349;-34.808818;45.2;escala_pdf(PB-56);media
+PB-58;32;Pitimbu;Guarita;Avenida Beira Mar;-7.483692;-34.812494;74.7;escala_pdf(PB-56);media
+PB-59;33;Pitimbu;Praia Azul / Santa Rita;Avenida Antônio Tavares;-7.50898;-34.809348;2.4;osm_rua_antonio_tavares;alta
+PB-60;33;Pitimbu;Coqueiros;Rua da Praia;-7.523578;-34.816362;132.4;escala_pdf(PB-59);media
+PB-61;34;Pitimbu;Ponta dos Coqueiros;Rua Almirante Tamandaré;-7.536475;-34.822168;0.5;osm_rua_almirante_tamandare;alta
+PB-62;34;Pitimbu;Acaú / Pontinha;Rua Projetada 5;-7.548076;-34.831112;89.7;escala_pdf(PB-61);media
