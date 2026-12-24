@@ -586,7 +586,7 @@ def aplicar_atualizacao(
     n_sem = sum(1 for p in pontos_out if p["status"] == "sem_dado")
 
     payload = {
-        "schema_versao": "1.0",
+        "schema_versao": "1.1",
         "uf": "PB",
         "estado": "Paraíba",
         "orgao": {
@@ -606,6 +606,8 @@ def aplicar_atualizacao(
             "validade_dias_alerta": 10,
             "pdf_url": pdf_url,
             "total_pontos_declarado": 62,
+            "raio_restricao_m": 100,
+            "frase_restricao": "Evite o mar até 100 m à direita e à esquerda deste ponto (regra oficial da SUDEMA).",
         },
         "notas": {
             "regra_restricao_oficial": "Conforme a SUDEMA, os trechos impróprios restringem-se exclusivamente aos 100 metros à direita e à esquerda do ponto de coleta. O restante da praia é considerado apto para banho até nova avaliação.",

@@ -1,5 +1,5 @@
 {
-  "schema_versao": "1.0",
+  "schema_versao": "1.1",
   "padrao": "PB",
   "estados": [
     {
@@ -10,11 +10,29 @@
       "centro": [-7.05, -34.86],
       "zoom": 9,
       "ativo": true
+    },
+    {
+      "uf": "PE",
+      "nome": "Pernambuco",
+      "orgao": "CPRH",
+      "arquivo": "dados/pe_cprh.json",
+      "centro": [-8.28, -34.95],
+      "zoom": 9,
+      "ativo": false
+    },
+    {
+      "uf": "AL",
+      "nome": "Alagoas",
+      "orgao": "IMA-AL",
+      "arquivo": "dados/al_ima.json",
+      "centro": [-9.65, -35.75],
+      "zoom": 8,
+      "ativo": true
     }
   ],
   "em_breve": [
     "Pernambuco - CPRH",
-    "Rio Grande do Norte - IDEMA",
-    "Alagoas - IMA"
+    "Ceará - SEMACE",
+    "Rio Grande do Norte - IDEMA"
   ]
 }

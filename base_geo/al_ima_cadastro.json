@@ -1,0 +1,367 @@
+{
+  "5d0a9dfe77d5384bc1f20af4": {
+    "id": "AL-01",
+    "municipio": "Maragogi",
+    "nome_api": "Praia de Maragogi/Frente à Foz do Rio Persinunga"
+  },
+  "5d0a9dfe77d5384bc1f20af3": {
+    "id": "AL-02",
+    "municipio": "Maragogi",
+    "nome_api": "Praia de Ponta de Mangue/ Área de frequência de banhistas"
+  },
+  "5d0a9dfe77d5384bc1f20af2": {
+    "id": "AL-03",
+    "municipio": "Maragogi",
+    "nome_api": "Praia de Antunes/Área de frequência de banhistas"
+  },
+  "5d0a9dfe77d5384bc1f20af0": {
+    "id": "AL-04",
+    "municipio": "Maragogi",
+    "nome_api": "Praia de Maragogi/Frente à Rua N.Sª.da Guia - Barra Grande"
+  },
+  "5d0a9dfe77d5384bc1f20af1": {
+    "id": "AL-05",
+    "municipio": "Maragogi",
+    "nome_api": "Praia de Burgalhau/Frente ao restaurante"
+  },
+  "5d0a9dfe77d5384bc1f20aef": {
+    "id": "AL-06",
+    "municipio": "Maragogi",
+    "nome_api": "Praia de Maragogi/Frente à Praça Multieventos"
+  },
+  "5d0a9dfe77d5384bc1f20aee": {
+    "id": "AL-07",
+    "municipio": "Maragogi",
+    "nome_api": "Praia de Maragogi/Av. Beira Mar, ± 500m do início da orla"
+  },
+  "5d0a9dfe77d5384bc1f20aed": {
+    "id": "AL-08",
+    "municipio": "Maragogi",
+    "nome_api": "Praia de Maragogi/Foz do Rio Maragogi"
+  },
+  "5d0a9dfe77d5384bc1f20aec": {
+    "id": "AL-09",
+    "municipio": "Maragogi",
+    "nome_api": "Praia de Maragogi/Frente à Escola Manoel M. Costa"
+  },
+  "5d0a9dfe77d5384bc1f20aeb": {
+    "id": "AL-10",
+    "municipio": "Maragogi",
+    "nome_api": "Praia de Maragogi/Frente à Foz do Rio Salgado"
+  },
+  "5d0a9dfe77d5384bc1f20aea": {
+    "id": "AL-11",
+    "municipio": "Japaratinga",
+    "nome_api": "Praia de Japaratinga/Frente à Rua Amaro Calaça Wanderley"
+  },
+  "5d0a9dfe77d5384bc1f20ae9": {
+    "id": "AL-12",
+    "municipio": "Japaratinga",
+    "nome_api": "Praia de Japaratinga/Frente à Av. Principal"
+  },
+  "5d0a9dfe77d5384bc1f20ae8": {
+    "id": "AL-13",
+    "municipio": "Porto de Pedras",
+    "nome_api": "Praia de Porto de Pedras/Frente à Rua Principal"
+  },
+  "5d0a9dfe77d5384bc1f20ae7": {
+    "id": "AL-14",
+    "municipio": "Porto de Pedras",
+    "nome_api": "Rio Tatuamunha/Projeto Peixe Boi/Santuário"
+  },
+  "5d0a9dfe77d5384bc1f20ae6": {
+    "id": "AL-15",
+    "municipio": "São Miguel dos Milagres",
+    "nome_api": "Praia de Porto da Rua/Frente à Rua Principal"
+  },
+  "5d0a9dfe77d5384bc1f20ae5": {
+    "id": "AL-16",
+    "municipio": "São Miguel dos Milagres",
+    "nome_api": "Praia S. Miguel dos Milagres/Frente à Rua Principal"
+  },
+  "5d0a9dfe77d5384bc1f20ae4": {
+    "id": "AL-17",
+    "municipio": "Passo de Camaragibe",
+    "nome_api": "Praia de Barra de Camaragibe/Inicio da Rua Beira Mar"
+  },
+  "5d0a9dfe77d5384bc1f20ae3": {
+    "id": "AL-18",
+    "municipio": "Barra de Santo Antônio",
+    "nome_api": "Praia de Maré Mansa/Barra de Santo Antônio"
+  },
+  "5d0a9dfe77d5384bc1f20ae2": {
+    "id": "AL-19",
+    "municipio": "Barra de Santo Antônio",
+    "nome_api": "Praia de Barra de Santo Antônio/Frente à entrada do Loteamento Tabuba"
+  },
+  "5d0a9dfe77d5384bc1f20ae1": {
+    "id": "AL-20",
+    "municipio": "Paripueira",
+    "nome_api": "Praia de Sonho Verde/Frente à Av. Principal"
+  },
+  "5d0a9dfe77d5384bc1f20ae0": {
+    "id": "AL-21",
+    "municipio": "Paripueira",
+    "nome_api": "Praia de Paripueira/Av. Beira Mar,  lado esquerdo, ± 900 m da rua principal de acesso"
+  },
+  "5d0a9dfe77d5384bc1f20adf": {
+    "id": "AL-22",
+    "municipio": "Paripueira",
+    "nome_api": "Praia de Paripueira/Av. Beira Mar, lado direito, ± 250 m da rua principal de acesso"
+  },
+  "5d0a9dfe77d5384bc1f20ade": {
+    "id": "AL-23",
+    "municipio": "Maceió",
+    "nome_api": "Praia de Ipioca/Frente à rua de principal acesso"
+  },
+  "5d0a9dfe77d5384bc1f20add": {
+    "id": "AL-24",
+    "municipio": "Maceió",
+    "nome_api": "Praia do Mirante/Frente à rua principal acesso"
+  },
+  "5d0a9dfe77d5384bc1f20adc": {
+    "id": "AL-25",
+    "municipio": "Maceió",
+    "nome_api": "Foz do rio Pratagy/Ponte AL 101 Norte"
+  },
+  "5d0a9dfe77d5384bc1f20adb": {
+    "id": "AL-26",
+    "municipio": "Maceió",
+    "nome_api": "Praia de Garça Torta/Frente à rua principal perpendicular à Rua São Pedro"
+  },
+  "5d0a9dfe77d5384bc1f20ada": {
+    "id": "AL-27",
+    "municipio": "Maceió",
+    "nome_api": "Praia de Guaxuma/Frente à entrada principal de acesso"
+  },
+  "5d0a9dfe77d5384bc1f20ad9": {
+    "id": "AL-28",
+    "municipio": "Maceió",
+    "nome_api": "Praia de Jacarecica/Frente à rua “A”"
+  },
+  "5d0a9dfe77d5384bc1f20ad8": {
+    "id": "AL-29",
+    "municipio": "Maceió",
+    "nome_api": "Praia de Cruz das Almas/Av. Brigadeiro Eustáquio Gomes, entre as ruas Mauro Machado Costa e Sen. Ezequias da Rocha"
+  },
+  "5d0a9dfe77d5384bc1f20ad7": {
+    "id": "AL-30",
+    "municipio": "Maceió",
+    "nome_api": "Praia de Cruz das Almas/ Av. Brigadeiro Eustáquio Gomes, entre as ruas Padre Luiz Américo Galvão e Mauro Machado Costa"
+  },
+  "5d0a9dfe77d5384bc1f20ad6": {
+    "id": "AL-31",
+    "municipio": "Maceió",
+    "nome_api": "Praia de Cruz das Almas/Av. Brigadeiro Eustáquio Gomes, entre as ruas Mascarenhas de Brito e Padre Luiz Américo Galvão"
+  },
+  "64247791a04e4b0e85d7224a": {
+    "id": "AL-32",
+    "municipio": "Coqueiro Seco",
+    "nome_api": "Laguna Mundaú - Coqueiro Seco - Em frente à Prefeitura"
+  },
+  "64247725a04e4b0e85d72248": {
+    "id": "AL-33",
+    "municipio": "Santa Luzia do Norte",
+    "nome_api": "Laguna Mundaú - Santa Luzia do Norte - Ao lado do Sítio Recanto do Mundaú"
+  },
+  "5d0a9dfe77d5384bc1f20ad5": {
+    "id": "AL-34",
+    "municipio": "Maceió",
+    "nome_api": "Praia de Jatiúca/Av. Álvaro Otacílio, entre as Avenidas Antônio de Barros e Empresário Carlos da Silva Nogueira"
+  },
+  "5d0a9dfe77d5384bc1f20ad4": {
+    "id": "AL-35",
+    "municipio": "Maceió",
+    "nome_api": "Praia de Ponta Verde/Av. Álvaro Otacílio, entre as ruas General. Dr. João Saleiro Pitão e Dr. Rubens Canuto"
+  },
+  "642477bfa04e4b0e85d7224c": {
+    "id": "AL-36",
+    "municipio": "Coqueiro Seco",
+    "nome_api": "Laguna Mundaú - Coqueiro Seco - Cadoz - Próximo ao Bar do Renaldo"
+  },
+  "5d0a9dfe77d5384bc1f20ad3": {
+    "id": "AL-37",
+    "municipio": "Maceió",
+    "nome_api": "Praia de Ponta Verde/Av. Silvio Carlos Viana, interseção com à rua Profª Higia Vasconcelos"
+  },
+  "5d0a9dfe77d5384bc1f20ad2": {
+    "id": "AL-38",
+    "municipio": "Maceió",
+    "nome_api": "Praia da Pajuçara/Av. Dr. Antônio Gouveia, interseção com à rua Júlio Plech Filho"
+  },
+  "5d0a9dfe77d5384bc1f20ad0": {
+    "id": "AL-39",
+    "municipio": "Maceió",
+    "nome_api": "Praia da Avenida/Av. Assis Chateaubriand, interseção com à rua Barão de Anadia"
+  },
+  "5d0a9dfe77d5384bc1f20acf": {
+    "id": "AL-40",
+    "municipio": "Maceió",
+    "nome_api": "Praia da Avenida/Av. Assis Chateaubriand, interseção com à rua Dias Cabral"
+  },
+  "5d0a9dfe77d5384bc1f20ad1": {
+    "id": "AL-41",
+    "municipio": "Maceió",
+    "nome_api": "Praia de Pajuçara/Av. Dr. Antônio Gouveia, interseção com à rua João Carneiro"
+  },
+  "5d0a9dfe77d5384bc1f20ace": {
+    "id": "AL-42",
+    "municipio": "Maceió",
+    "nome_api": "Praia do Pontal da Barra/Av. Assis Chateaubriand, ± 500m ao norte do Emissário da CASAL"
+  },
+  "5d0a9dfe77d5384bc1f20acd": {
+    "id": "AL-43",
+    "municipio": "Maceió",
+    "nome_api": "Praia do Pontal da Barra/Av. Assis Chateaubriand, ± 500m ao sul do Emissário da CASAL"
+  },
+  "5d0a9dfe77d5384bc1f20acc": {
+    "id": "AL-44",
+    "municipio": "Maceió",
+    "nome_api": "Praia do Pontal da Barra/Av. Assis Chateaubriand, Sul emissário da BRASKEM"
+  },
+  "64247b27a04e4b0e85d7224e": {
+    "id": "AL-45",
+    "municipio": "Maceió",
+    "nome_api": "Laguna Mundaú - Maceió - Pontal da Barra - Orla Lagunar"
+  },
+  "5d0a9dfe77d5384bc1f20acb": {
+    "id": "AL-46",
+    "municipio": "Maceió",
+    "nome_api": "Praia do Pontal da Barra/Av. Assis Chateaubriand/Frente à entrada do DETRAN"
+  },
+  "6424884fa04e4b0e85d72250": {
+    "id": "AL-47",
+    "municipio": "Marechal Deodoro",
+    "nome_api": "Laguna Manguaba - Marechal Deodoro - Riacho Velho, Próximo a Igreja e Escola M. Jonas Oliveira Pinto"
+  },
+  "64247237a04e4b0e85d72246": {
+    "id": "AL-48",
+    "municipio": "Marechal Deodoro",
+    "nome_api": "Laguna Manguaba - Marechal Deodoro - Orla Lagunar - Centro Histórico, próximo ao Bar do Lourinho"
+  },
+  "642471c9a04e4b0e85d72244": {
+    "id": "AL-49",
+    "municipio": "Marechal Deodoro",
+    "nome_api": "Laguna Manguaba - Marechal Deodoro - Massagueira - Próximo ao Bar do Pato"
+  },
+  "6424719ba04e4b0e85d72242": {
+    "id": "AL-50",
+    "municipio": "Marechal Deodoro",
+    "nome_api": "Laguna Manguaba - Barra Nova - Orla Revitalização entre Pier 08 e Bar da Jana"
+  },
+  "5d0a9dfe77d5384bc1f20aca": {
+    "id": "AL-51",
+    "municipio": "Marechal Deodoro",
+    "nome_api": "Praia do Saco/Frente à rua principal"
+  },
+  "5d0a9dfe77d5384bc1f20ac9": {
+    "id": "AL-52",
+    "municipio": "Marechal Deodoro",
+    "nome_api": "Praia do Francês, ± 100m da última Barraca"
+  },
+  "5d0a9dfe77d5384bc1f20ac8": {
+    "id": "AL-53",
+    "municipio": "Marechal Deodoro",
+    "nome_api": "Praia do Francês/Av. Verdes Mares, interseção com à rua Massunim"
+  },
+  "5d0a9dfe77d5384bc1f20ac7": {
+    "id": "AL-54",
+    "municipio": "Marechal Deodoro",
+    "nome_api": "Praia do Francês/Av. Verdes Mares, interseção com à rua Arrecifes"
+  },
+  "5d0a9dfe77d5384bc1f20ac6": {
+    "id": "AL-55",
+    "municipio": "Barra de São Miguel",
+    "nome_api": "Rio Niquim/Ponte AL 101, Sul"
+  },
+  "642470c7a04e4b0e85d72240": {
+    "id": "AL-56",
+    "municipio": "Roteiro",
+    "nome_api": "Laguna de Roteiro - Em frente ao Restaurante Chácaras Beach Club"
+  },
+  "5d0a9dfe77d5384bc1f20ac4": {
+    "id": "AL-57",
+    "municipio": "Barra de São Miguel",
+    "nome_api": "Praia da Barra de São Miguel/Frente à rua Edson Frazão"
+  },
+  "5d0a9dfe77d5384bc1f20ac5": {
+    "id": "AL-58",
+    "municipio": "Barra de São Miguel",
+    "nome_api": "Rio Niquim/ ± 300m da Foz"
+  },
+  "5d0a9dfe77d5384bc1f20ac3": {
+    "id": "AL-59",
+    "municipio": "Barra de São Miguel",
+    "nome_api": "Praia de Atalaia/Barra de São Miguel/Frente à rua principal"
+  },
+  "5d0a9dfe77d5384bc1f20ac2": {
+    "id": "AL-60",
+    "municipio": "Roteiro",
+    "nome_api": "Praia do Gunga/Estuário da lagoa do Roteiro, ± 200m da foz"
+  },
+  "5d0a9dfe77d5384bc1f20ac1": {
+    "id": "AL-61",
+    "municipio": "Roteiro",
+    "nome_api": "Praia do Gunga/± 200m da foz da lagoa do Roteiro"
+  },
+  "5d0a9dfe77d5384bc1f20ac0": {
+    "id": "AL-62",
+    "municipio": "Jequiá da Praia",
+    "nome_api": "Praia de Lagoa Azeda/Frente da Escola Municipal Eutíquio Quintela"
+  },
+  "5d0a9dfe77d5384bc1f20abe": {
+    "id": "AL-63",
+    "municipio": "Jequiá da Praia",
+    "nome_api": "Prainha da Laguna de Juquiá da Praia"
+  },
+  "5d0a9dfe77d5384bc1f20abf": {
+    "id": "AL-64",
+    "municipio": "Jequiá da Praia",
+    "nome_api": "Praia de Duas Barras/Foz do rio juquiá"
+  },
+  "5d0a9dfe77d5384bc1f20abd": {
+    "id": "AL-65",
+    "municipio": "Coruripe",
+    "nome_api": "Praia de Duas Barras/± 200m ao Sul da foz do rio Jequiá"
+  },
+  "5d0a9dfe77d5384bc1f20abc": {
+    "id": "AL-66",
+    "municipio": "Coruripe",
+    "nome_api": "Praia de Lagoa do Pau/Frente da Barraca Carraspana"
+  },
+  "5d0a9dfe77d5384bc1f20abb": {
+    "id": "AL-67",
+    "municipio": "Coruripe",
+    "nome_api": "Praia do Pontal do Coruripe/Frente ao Farol"
+  },
+  "5d0a9dfe77d5384bc1f20aba": {
+    "id": "AL-68",
+    "municipio": "Coruripe",
+    "nome_api": "Praia de Miai de Cima/Frente à rua da Praia"
+  },
+  "5d0a9dfe77d5384bc1f20ab9": {
+    "id": "AL-69",
+    "municipio": "Coruripe",
+    "nome_api": "Praia de Miai de Baixo/Frente à rua de acesso principal"
+  },
+  "5d0a9dfe77d5384bc1f20ab8": {
+    "id": "AL-70",
+    "municipio": "Feliz Deserto",
+    "nome_api": "Praia de Feliz Deserto/Frente à rua de acesso principal"
+  },
+  "5d0a9dfe77d5384bc1f20ab5": {
+    "id": "AL-71",
+    "municipio": "Feliz Deserto",
+    "nome_api": "Praia do Pontal do Peba/Feliz Deserto - Frente à rua de acesso principal"
+  },
+  "5d0a9dfe77d5384bc1f20ab7": {
+    "id": "AL-72",
+    "municipio": "Piaçabuçu",
+    "nome_api": "Rio São Francisco/Piaçabuçu - AL 225,Sul/Frente ao restaurante Boca do Rio"
+  },
+  "5d0a9dfe77d5384bc1f20ab6": {
+    "id": "AL-73",
+    "municipio": "Piaçabuçu",
+    "nome_api": "Rio São Francisco/Piaçabuçú - Rua Artur de Farias Lôbo /Frente ao Terminal Turístico de Artesanato"
+  }
+}

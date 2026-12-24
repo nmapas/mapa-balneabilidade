@@ -3,106 +3,145 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f8fafc">
-  <title>Balneabilidade das Praias - Consulta Pública</title>
-  <meta name="description" content="Consulta leve e gratuita dos boletins oficiais de balneabilidade das praias, com lista por município, mapa interativo e faixa de 100 m para trechos impróprios.">
+  <meta name="theme-color" content="#ffffff">
+  <title>Balneabilidade das Praias - Mapa Público</title>
+  <meta name="description" content="Mapa leve e gratuito dos boletins oficiais de balneabilidade das praias da Paraíba e de Alagoas, com busca e localização.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Balneabilidade das Praias - Consulta Pública">
-  <meta property="og:description" content="Veja quais trechos de praia estão próprios ou impróprios para banho, com base nos boletins semanais oficiais do órgão ambiental.">
+  <meta property="og:title" content="Balneabilidade das Praias - Mapa Público">
+  <meta property="og:description" content="Consulte no mapa quais pontos de praia estão próprios ou impróprios para banho, com base nos boletins oficiais dos órgãos ambientais.">
   <meta name="twitter:card" content="summary">
+  <link rel="preload" href="fonts/figtree-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" onerror="this.onerror=null;this.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'">
   <link rel="stylesheet" href="css/estilo.css">
 </head>
 <body>
-  <header class="topo">
-    <div class="container topo-inner">
-      <div class="topo-titulo-linha">
-        <h1>Balneabilidade das Praias</h1>
-        <label class="sr-only" for="seletor-estado">Selecionar estado</label>
-        <select id="seletor-estado" class="seletor-estado" aria-label="Selecionar estado"></select>
-      </div>
-      <p id="resumo-boletim" class="resumo-boletim">Carregando boletim oficial...</p>
+  <main class="app">
+    <div id="mapa-container" class="mapa-container" role="region" aria-label="Mapa de balneabilidade das praias"></div>
+    <div id="mapa-erro" class="mapa-erro" role="alert" hidden>
+      <p>Não foi possível carregar o mapa agora. Você ainda pode consultar qualquer praia pela busca acima.</p>
     </div>
-  </header>
 
-  <div id="banner-validade" class="banner-validade" role="status" hidden></div>
-
-  <nav class="controles" aria-label="Filtros e visualização">
-    <div class="container controles-inner">
-      <div class="barra-superior">
-        <div class="abas" role="tablist" aria-label="Modo de visualização">
-          <button id="aba-lista" class="aba ativa" role="tab" aria-selected="true" aria-controls="painel-lista" type="button">Lista</button>
-          <button id="aba-mapa" class="aba" role="tab" aria-selected="false" aria-controls="painel-mapa" type="button">Mapa</button>
+    <div class="painel-flutuante" id="painel-flutuante">
+      <div class="busca-wrap">
+        <div class="busca-caixa">
+          <svg class="ico-busca" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/>
+            <line x1="16.5" y1="16.5" x2="21" y2="21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+          <label class="sr-only" for="campo-busca">Buscar praia, rua ou cidade</label>
+          <input id="campo-busca" class="campo-busca" type="search" placeholder="Buscar praia, rua ou cidade" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="lista-sugestoes" aria-autocomplete="list">
+          <button id="btn-limpar-busca" class="btn-icone" type="button" aria-label="Limpar busca" hidden>
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          </button>
+          <button id="btn-sobre" class="btn-icone btn-sobre" type="button" aria-label="Sobre, metodologia e fontes oficiais" title="Sobre e fontes">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+              <circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/>
+              <line x1="12" y1="10.5" x2="12" y2="16.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+              <circle cx="12" cy="7.3" r="1.2" fill="currentColor"/>
+            </svg>
+          </button>
         </div>
-        <button id="btn-gps" class="btn-gps" type="button" aria-pressed="false">Perto de mim</button>
+        <ul id="lista-sugestoes" class="lista-sugestoes" role="listbox" aria-label="Resultados da busca" hidden></ul>
       </div>
 
-      <div class="busca-linha">
-        <label class="sr-only" for="campo-busca">Buscar praia, rua ou município</label>
-        <input id="campo-busca" class="campo-busca" type="search" placeholder="Buscar praia, rua ou município" autocomplete="off">
-        <button id="btn-limpar-busca" class="btn-limpar" type="button" aria-label="Limpar busca" hidden>Limpar</button>
+      <div id="barra-filtros" class="barra-filtros" role="group" aria-label="Filtrar por situação">
+        <button class="pilula ativa" data-filtro="todas" type="button">Todas</button>
+        <button class="pilula" data-filtro="impropria" type="button">
+          <span class="mini-forma mini-imp" aria-hidden="true">
+            <svg viewBox="0 0 12 12" width="9" height="9"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+          </span>
+          Impróprias
+        </button>
+        <button class="pilula" data-filtro="propria" type="button">
+          <span class="mini-forma mini-prop" aria-hidden="true">
+            <svg viewBox="0 0 12 12" width="9" height="9"><path d="M2.2 6.3l2.4 2.5 5.2-5.4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          Próprias
+        </button>
+        <button id="pilula-sem-dado" class="pilula" data-filtro="sem_dado" type="button" hidden>
+          <span class="mini-forma mini-sem" aria-hidden="true">?</span>
+          Sem dado
+        </button>
       </div>
 
-      <div class="filtros" role="group" aria-label="Filtrar por situação">
-        <button class="pilula ativa" data-filtro="todas" type="button">Todas <span id="cnt-todas">0</span></button>
-        <button class="pilula pilula-imp" data-filtro="impropria" type="button">Impróprias <span id="cnt-imp">0</span></button>
-        <button class="pilula pilula-prop" data-filtro="propria" type="button">Próprias <span id="cnt-prop">0</span></button>
-        <button id="pilula-sem-dado" class="pilula pilula-sem" data-filtro="sem_dado" type="button" hidden>Sem dado <span id="cnt-sem">0</span></button>
-      </div>
+      <aside id="ficha-ponto" class="ficha-ponto" role="dialog" aria-modal="false" aria-labelledby="ficha-titulo" hidden>
+        <div class="ficha-topo">
+          <div class="ficha-titulos">
+            <h2 id="ficha-titulo"></h2>
+            <p id="ficha-sub" class="ficha-sub"></p>
+          </div>
+          <button id="ficha-fechar" class="btn-icone btn-fechar" type="button" aria-label="Fechar ficha">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+
+        <p id="ficha-status" class="ficha-status"></p>
+        <p id="ficha-restricao" class="ficha-restricao" hidden></p>
+        <p id="ficha-fonte" class="ficha-fonte"></p>
+
+        <details class="ficha-detalhes">
+          <summary>Detalhes</summary>
+          <p id="ficha-detalhes-texto"></p>
+        </details>
+
+        <div class="ficha-acoes">
+          <a id="ficha-rota" class="btn-acao btn-primario" href="#" target="_blank" rel="noopener noreferrer">Como chegar</a>
+          <button id="ficha-compartilhar" class="btn-acao" type="button">Compartilhar</button>
+        </div>
+      </aside>
     </div>
-  </nav>
 
-  <main>
-    <div id="aviso-link" class="container aviso-link" hidden></div>
-
-    <section id="painel-lista" class="container painel-lista" role="tabpanel" aria-labelledby="aba-lista">
-      <div id="lista-conteudo" class="lista-conteudo">
-        <p class="estado-vazio">Carregando pontos de coleta...</p>
+    <div class="acoes-mapa" id="acoes-mapa">
+      <div class="zoom-desktop" aria-label="Controle de zoom">
+        <button id="btn-zoom-in" class="btn-flutuante btn-zoom" type="button" aria-label="Aproximar mapa">+</button>
+        <button id="btn-zoom-out" class="btn-flutuante btn-zoom" type="button" aria-label="Afastar mapa">-</button>
       </div>
-    </section>
+      <button id="btn-gps" class="btn-flutuante btn-gps" type="button" aria-label="Perto de mim" title="Perto de mim">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2.2"/>
+          <circle cx="12" cy="12" r="1.5" fill="currentColor"/>
+          <path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
 
-    <section id="painel-mapa" class="painel-mapa" role="tabpanel" aria-labelledby="aba-mapa" hidden>
-      <div id="mapa-status" class="mapa-status" hidden></div>
-      <div id="mapa-container" class="mapa-container" aria-label="Mapa de pontos de balneabilidade"></div>
-      <div id="legenda-mapa" class="legenda-mapa" aria-label="Legenda do mapa">
-        <span><i class="dot dot-prop" aria-hidden="true">✓</i> Própria</span>
-        <span><i class="dot dot-imp" aria-hidden="true">✕</i> Imprópria (100 m)</span>
-        <span id="leg-sem" hidden><i class="dot dot-sem" aria-hidden="true">?</i> Sem dado</span>
+    <button id="faixa-estado" class="faixa-estado" type="button" aria-haspopup="dialog" aria-expanded="false">
+      <div class="faixa-textos">
+        <strong id="faixa-titulo">Carregando estados...</strong>
+        <span id="faixa-sub">Consultando boletins oficiais</span>
       </div>
-    </section>
+      <svg class="faixa-seta" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+        <path d="M7 14l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
   </main>
 
-  <aside id="ficha-ponto" class="ficha-ponto" role="dialog" aria-modal="false" aria-labelledby="ficha-titulo" hidden>
-    <div class="ficha-barra" aria-hidden="true"></div>
-    <div class="ficha-topo">
-      <div>
-        <span id="ficha-selo" class="selo"></span>
-        <h2 id="ficha-titulo"></h2>
-        <p id="ficha-local" class="ficha-local"></p>
-      </div>
-      <button id="ficha-fechar" class="ficha-fechar" type="button" aria-label="Fechar ficha">✕</button>
-    </div>
-    <p id="ficha-ref" class="ficha-ref"></p>
-    <p id="ficha-alerta-raio" class="ficha-alerta-raio" hidden></p>
-    <p id="ficha-meta" class="ficha-meta"></p>
-    <div class="ficha-acoes">
-      <a id="ficha-pdf" class="btn-acao btn-primario" href="#" target="_blank" rel="noopener noreferrer">PDF oficial</a>
-      <a id="ficha-rota" class="btn-acao" href="#" target="_blank" rel="noopener noreferrer">Como chegar</a>
-      <button id="ficha-compartilhar" class="btn-acao" type="button">Compartilhar</button>
-    </div>
-  </aside>
+  <div id="backdrop" class="backdrop" hidden></div>
 
-  <footer class="rodape">
-    <div class="container">
-      <details id="sobre-detalhes" class="sobre-detalhes">
-        <summary>Sobre, metodologia e avisos</summary>
-        <div id="sobre-conteudo" class="sobre-conteudo"></div>
-      </details>
-      <p class="rodape-nota">Iniciativa independente e gratuita de utilidade pública. Os dados pertencem ao respectivo órgão ambiental oficial.</p>
+  <section id="folha-estados" class="folha-modal" role="dialog" aria-modal="true" aria-labelledby="titulo-estados" hidden>
+    <div class="folha-topo">
+      <h2 id="titulo-estados">Estados monitorados</h2>
+      <button class="btn-icone btn-fechar" data-fechar-modal type="button" aria-label="Fechar lista de estados">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </button>
     </div>
-  </footer>
+    <div id="lista-estados-modal" class="lista-estados-modal"></div>
+    <p id="estados-em-breve" class="nota-em-breve"></p>
+  </section>
+
+  <section id="folha-sobre" class="folha-modal" role="dialog" aria-modal="true" aria-labelledby="titulo-sobre" hidden>
+    <div class="folha-topo">
+      <h2 id="titulo-sobre">Sobre, metodologia e avisos</h2>
+      <button class="btn-icone btn-fechar" data-fechar-modal type="button" aria-label="Fechar sobre">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div id="sobre-conteudo" class="sobre-conteudo"></div>
+  </section>
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
+  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" onerror="this.onerror=null;this.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'"></script>
   <script src="js/app.js" defer></script>
 </body>
 </html>

@@ -1,78 +1,71 @@
 (function () {
   "use strict";
 
-  const LEAFLET_VERSION = "1.9.4";
-  const LEAFLET_CSS_URLS = [
-    `https://cdn.jsdelivr.net/npm/leaflet@${LEAFLET_VERSION}/dist/leaflet.css`,
-    `https://unpkg.com/leaflet@${LEAFLET_VERSION}/dist/leaflet.css`
-  ];
-  const LEAFLET_JS_URLS = [
-    `https://cdn.jsdelivr.net/npm/leaflet@${LEAFLET_VERSION}/dist/leaflet.js`,
-    `https://unpkg.com/leaflet@${LEAFLET_VERSION}/dist/leaflet.js`
-  ];
+  const STORAGE_UF = "balneabilidade_ultima_uf";
 
-  const STATUS_INFO = {
-    propria: { label: "Própria", icone: "✓", cls: "propria" },
-    impropria: { label: "Imprópria", icone: "✕", cls: "impropria" },
-    sem_dado: { label: "Sem dado", icone: "?", cls: "sem_dado" }
+  const SVG_CHECK = `<svg viewBox="0 0 14 14" width="12" height="12" aria-hidden="true"><path d="M2.5 7.2l3 3.1 6-6.3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  const SVG_CROSS = `<svg viewBox="0 0 14 14" width="12" height="12" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>`;
+
+  const STATUS_META = {
+    propria: { label: "Própria para banho", curto: "Própria", cls: "propria", mkCls: "mk-prop", miniCls: "mini-prop", svg: SVG_CHECK, z: 100 },
+    impropria: { label: "Imprópria para banho", curto: "Imprópria", cls: "impropria", mkCls: "mk-imp", miniCls: "mini-imp", svg: SVG_CROSS, z: 1000 },
+    sem_dado: { label: "Sem dado recente", curto: "Sem dado", cls: "sem_dado", mkCls: "mk-sem", miniCls: "mini-sem", svg: "?", z: 500 }
   };
 
-  const estadoApp = {
+  const app = {
     catalogo: null,
-    estadoMeta: null,
-    dados: null,
+    estados: new Map(), // uf -> { meta, dados, vencido, diasAtraso }
+    pontos: [],
+    ufAtual: "PB",
     filtro: "todas",
     busca: "",
-    aba: "lista",
     gps: null,
-    pontoDestaque: null,
-    leafletPronto: false,
-    leafletCarregando: null,
+    mkUsuario: null,
     mapa: null,
     camadaPontos: null,
     camadaRaios: null,
-    marcadoresPorId: new Map(),
-    pontoAberto: null
+    pontoAberto: null,
+    sugestoesAtuais: [],
+    sugIndex: -1
   };
 
   const el = {
-    seletorEstado: document.getElementById("seletor-estado"),
-    resumoBoletim: document.getElementById("resumo-boletim"),
-    bannerValidade: document.getElementById("banner-validade"),
-    abaLista: document.getElementById("aba-lista"),
-    abaMapa: document.getElementById("aba-mapa"),
-    painelLista: document.getElementById("painel-lista"),
-    painelMapa: document.getElementById("painel-mapa"),
-    mapaStatus: document.getElementById("mapa-status"),
     mapaContainer: document.getElementById("mapa-container"),
-    legSem: document.getElementById("leg-sem"),
-    btnGps: document.getElementById("btn-gps"),
+    mapaErro: document.getElementById("mapa-erro"),
     campoBusca: document.getElementById("campo-busca"),
     btnLimparBusca: document.getElementById("btn-limpar-busca"),
+    btnSobre: document.getElementById("btn-sobre"),
+    listaSugestoes: document.getElementById("lista-sugestoes"),
+    barraFiltros: document.getElementById("barra-filtros"),
     pilulas: Array.from(document.querySelectorAll(".pilula")),
     pilulaSemDado: document.getElementById("pilula-sem-dado"),
-    cntTodas: document.getElementById("cnt-todas"),
-    cntImp: document.getElementById("cnt-imp"),
-    cntProp: document.getElementById("cnt-prop"),
-    cntSem: document.getElementById("cnt-sem"),
-    avisoLink: document.getElementById("aviso-link"),
-    listaConteudo: document.getElementById("lista-conteudo"),
     ficha: document.getElementById("ficha-ponto"),
-    fichaSelo: document.getElementById("ficha-selo"),
     fichaTitulo: document.getElementById("ficha-titulo"),
-    fichaLocal: document.getElementById("ficha-local"),
-    fichaRef: document.getElementById("ficha-ref"),
-    fichaAlertaRaio: document.getElementById("ficha-alerta-raio"),
-    fichaMeta: document.getElementById("ficha-meta"),
-    fichaPdf: document.getElementById("ficha-pdf"),
+    fichaSub: document.getElementById("ficha-sub"),
+    fichaStatus: document.getElementById("ficha-status"),
+    fichaRestricao: document.getElementById("ficha-restricao"),
+    fichaFonte: document.getElementById("ficha-fonte"),
+    fichaDetalhesTexto: document.getElementById("ficha-detalhes-texto"),
     fichaRota: document.getElementById("ficha-rota"),
     fichaCompartilhar: document.getElementById("ficha-compartilhar"),
     fichaFechar: document.getElementById("ficha-fechar"),
+    acoesMapa: document.getElementById("acoes-mapa"),
+    btnGps: document.getElementById("btn-gps"),
+    btnZoomIn: document.getElementById("btn-zoom-in"),
+    btnZoomOut: document.getElementById("btn-zoom-out"),
+    faixaEstado: document.getElementById("faixa-estado"),
+    faixaTitulo: document.getElementById("faixa-titulo"),
+    faixaSub: document.getElementById("faixa-sub"),
+    backdrop: document.getElementById("backdrop"),
+    folhaEstados: document.getElementById("folha-estados"),
+    listaEstadosModal: document.getElementById("lista-estados-modal"),
+    estadosEmBreve: document.getElementById("estados-em-breve"),
+    folhaSobre: document.getElementById("folha-sobre"),
     sobreConteudo: document.getElementById("sobre-conteudo"),
     toast: document.getElementById("toast")
   };
 
-  function normalizarTexto(txt) {
+  function normalizar(txt) {
     return (txt || "")
       .toString()
       .normalize("NFD")
@@ -81,28 +74,32 @@
       .trim();
   }
 
-  function escaparHtml(txt) {
-    const div = document.createElement("div");
-    div.textContent = txt == null ? "" : String(txt);
-    return div.innerHTML;
+  function escapar(txt) {
+    const d = document.createElement("div");
+    d.textContent = txt == null ? "" : String(txt);
+    return d.innerHTML;
   }
 
-  function formatarDataBr(iso) {
+  function localTexto(ponto) {
+    return [ponto.referencia, ponto.municipio].filter(Boolean).join(", ");
+  }
+
+  function dataBr(iso, curto) {
     if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return iso || "";
     const [a, m, d] = iso.split("-");
-    return `${d}/${m}/${a}`;
+    return curto ? `${d}/${m}` : `${d}/${m}/${a}`;
   }
 
-  function formatarPeriodo(ini, fim) {
+  function periodoTexto(ini, fim) {
     if (!ini && !fim) return "";
-    if (ini === fim) return formatarDataBr(ini);
+    if (ini === fim) return dataBr(ini, true);
     if (ini && fim && ini.slice(0, 7) === fim.slice(0, 7)) {
-      return `${ini.slice(8, 10)} a ${formatarDataBr(fim)}`;
+      return `${ini.slice(8, 10)} a ${dataBr(fim, true)}`;
     }
-    return `${formatarDataBr(ini)} a ${formatarDataBr(fim)}`;
+    return `${dataBr(ini, true)} a ${dataBr(fim, true)}`;
   }
 
-  function distanciaKm(lat1, lon1, lat2, lon2) {
+  function distKm(lat1, lon1, lat2, lon2) {
     const R = 6371;
     const dLat = ((lat2 - lat1) * Math.PI) / 180;
     const dLon = ((lon2 - lon1) * Math.PI) / 180;
@@ -115,9 +112,24 @@
     return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
   }
 
-  function formatarDistancia(km) {
-    if (km < 1) return `${Math.round(km * 1000)} m`;
-    return `${km.toFixed(1).replace(".", ",")} km`;
+  function avaliarValidade(boletim) {
+    const hoje = new Date();
+    const hojeUtc = Date.UTC(hoje.getFullYear(), hoje.getMonth(), hoje.getDate());
+    const limite = Number(boletim.validade_dias_alerta || 10);
+    let diasEmissao = 0;
+    if (boletim.emissao) {
+      const [a, m, d] = boletim.emissao.split("-").map(Number);
+      diasEmissao = Math.floor((hojeUtc - Date.UTC(a, m - 1, d)) / 86400000);
+    }
+    let diasProx = -1;
+    if (boletim.proximo_boletim) {
+      const [a, m, d] = boletim.proximo_boletim.split("-").map(Number);
+      diasProx = Math.floor((hojeUtc - Date.UTC(a, m - 1, d)) / 86400000);
+    }
+    return {
+      vencido: diasProx > 0 || diasEmissao > limite,
+      diasEmissao
+    };
   }
 
   let toastTimer = null;
@@ -130,7 +142,11 @@
     }, 2400);
   }
 
-  function lerParametrosUrl() {
+  function ehDesktop() {
+    return window.innerWidth >= 900;
+  }
+
+  function lerParamsUrl() {
     const q = new URLSearchParams(window.location.search);
     const h = new URLSearchParams(window.location.hash.replace(/^#/, ""));
     return {
@@ -139,26 +155,228 @@
     };
   }
 
-  function montarUrlCompartilhamento(ponto) {
-    const base = window.location.origin + window.location.pathname;
-    return `${base}#uf=${encodeURIComponent(ponto.uf)}&ponto=${encodeURIComponent(ponto.id)}`;
+  function salvarUfLocal(uf) {
+    try { localStorage.setItem(STORAGE_UF, uf); } catch {}
+  }
+
+  function lerUfLocal() {
+    try { return (localStorage.getItem(STORAGE_UF) || "").toUpperCase(); } catch { return ""; }
+  }
+
+  function pontoPorId(id) {
+    const alvo = (id || "").toUpperCase();
+    return app.pontos.find((p) => p.id.toUpperCase() === alvo) || null;
+  }
+
+  function obterEstadoDoPonto(ponto) {
+    return app.estados.get(ponto.uf);
+  }
+
+  function pontosVisiveis() {
+    if (app.filtro === "todas") return app.pontos;
+    return app.pontos.filter((p) => p.status === app.filtro);
+  }
+
+  function criarIconeMarcador(ponto, zoom, vencido) {
+    const st = STATUS_META[ponto.status] || STATUS_META.sem_dado;
+    const pequeno = zoom <= 12;
+    let tam = 26;
+    let mostrarSvg = true;
+
+    if (pequeno) {
+      if (ponto.status === "impropria") {
+        tam = 20;
+        mostrarSvg = true;
+      } else if (ponto.status === "sem_dado") {
+        tam = 14;
+        mostrarSvg = false;
+      } else {
+        tam = 12;
+        mostrarSvg = false;
+      }
+    } else {
+      tam = ponto.status === "impropria" ? 30 : 26;
+    }
+
+    const corIcone = vencido ? "currentColor" : "#ffffff";
+    const svgHtml = mostrarSvg
+      ? (st.svg === "?" ? `<span style="font-size:13px;line-height:1">?</span>` : st.svg)
+      : "";
+    const vencCls = vencido ? " mk-vencido" : "";
+    const boxSize = Math.max(tam + 8, 24);
+    const aria = escapar(`${ponto.praia}, ${localTexto(ponto)}, ${st.curto.toLowerCase()}`);
+
+    return window.L.divIcon({
+      className: "mk-wrap",
+      html: `<div class="mk-forma ${st.mkCls}${vencCls}" style="width:${tam}px;height:${tam}px;color:${corIcone}" role="button" aria-label="${aria}">${svgHtml}</div>`,
+      iconSize: [boxSize, boxSize],
+      iconAnchor: [boxSize / 2, boxSize / 2]
+    });
+  }
+
+  function atualizarMarcadores() {
+    if (!app.mapa || !window.L) return;
+    const L = window.L;
+    const zoom = app.mapa.getZoom();
+    app.camadaPontos.clearLayers();
+    app.camadaRaios.clearLayers();
+
+    const lista = pontosVisiveis();
+
+    for (const p of lista) {
+      const est = obterEstadoDoPonto(p);
+      const vencido = est ? est.vencido : false;
+      const st = STATUS_META[p.status] || STATUS_META.sem_dado;
+
+      // Circulo de restricao somente a partir do zoom 15 e somente quando o estado/ponto define raio oficial
+      const raio = p.raio_restricao_m || (est && est.dados.boletim.raio_restricao_m) || null;
+      if (p.status === "impropria" && raio && zoom >= 15) {
+        L.circle([p.lat, p.lon], {
+          radius: Number(raio),
+          color: "#C2260C",
+          weight: 2,
+          dashArray: "6 5",
+          fillColor: "#C2260C",
+          fillOpacity: 0.12,
+          interactive: false
+        }).addTo(app.camadaRaios);
+      }
+
+      const mk = L.marker([p.lat, p.lon], {
+        icon: criarIconeMarcador(p, zoom, vencido),
+        zIndexOffset: st.z,
+        keyboard: true,
+        alt: `${p.praia}, ${localTexto(p)}, ${st.curto.toLowerCase()}`
+      });
+
+      mk.on("click", (ev) => {
+        L.DomEvent.stopPropagation(ev);
+        tratarToqueNoPonto(p);
+      });
+      mk.addTo(app.camadaPontos);
+    }
+  }
+
+  function tratarToqueNoPonto(ponto) {
+    if (!app.mapa) {
+      abrirFicha(ponto, true);
+      return;
+    }
+    const zoom = app.mapa.getZoom();
+    // Em zoom baixo, se houver outros pontos visiveis num raio de 22px, aproxima para evitar erro de toque
+    if (zoom < 13) {
+      const ptPx = app.mapa.latLngToContainerPoint([ponto.lat, ponto.lon]);
+      const vizinhos = pontosVisiveis().filter((o) => {
+        if (o.id === ponto.id) return false;
+        const oPx = app.mapa.latLngToContainerPoint([o.lat, o.lon]);
+        return ptPx.distanceTo(oPx) <= 22;
+      });
+      if (vizinhos.length > 0 && ponto.status !== "impropria") {
+        app.mapa.setView([ponto.lat, ponto.lon], Math.min(zoom + 3, 14), { animate: true });
+        return;
+      }
+    }
+    focarEAbrirPonto(ponto, true);
+  }
+
+  function focarEAbrirPonto(ponto, pushHistory) {
+    fecharSugestoes();
+    abrirFicha(ponto, pushHistory);
+    if (!app.mapa) return;
+
+    const zAlvo = Math.max(app.mapa.getZoom(), 16);
+    if (ehDesktop()) {
+      // Compensa painel esquerdo de 360px
+      const alvoPx = app.mapa.project([ponto.lat, ponto.lon], zAlvo);
+      const deslocado = app.mapa.unproject([alvoPx.x - 180, alvoPx.y], zAlvo);
+      app.mapa.setView(deslocado, zAlvo, { animate: true });
+    } else {
+      // Compensa ficha inferior (~246px) para o ponto aparecer centralizado na area livre acima dela
+      const alvoPx = app.mapa.project([ponto.lat, ponto.lon], zAlvo);
+      const deslocado = app.mapa.unproject([alvoPx.x, alvoPx.y + 95], zAlvo);
+      app.mapa.setView(deslocado, zAlvo, { animate: true });
+    }
+  }
+
+  function abrirFicha(ponto, pushHistory) {
+    app.pontoAberto = ponto;
+    const est = obterEstadoDoPonto(ponto);
+    const d = est.dados;
+    const bol = d.boletim;
+    const st = STATUS_META[ponto.status] || STATUS_META.sem_dado;
+
+    el.fichaTitulo.textContent = ponto.praia;
+    el.fichaSub.textContent = `${localTexto(ponto)} (${ponto.uf})`;
+
+    el.fichaStatus.className = `ficha-status ${st.cls}`;
+    const formaCls = st.miniCls;
+    const innerIco = st.svg === "?" ? "?" : st.svg;
+    el.fichaStatus.innerHTML = `<span class="mini-forma ${formaCls}" aria-hidden="true">${innerIco}</span> ${escapar(st.label)}`;
+
+    const fraseRest = ponto.status === "impropria" ? bol.frase_restricao : null;
+    if (fraseRest) {
+      el.fichaRestricao.textContent = fraseRest;
+      el.fichaRestricao.hidden = false;
+    } else {
+      el.fichaRestricao.hidden = true;
+    }
+
+    const periodo = periodoTexto(bol.coleta_inicio, bol.coleta_fim);
+    const linkFonte = escapar(bol.pdf_url || d.orgao.portal_url);
+    const rotuloLink = (bol.pdf_url || "").toLowerCase().endsWith(".pdf") ? "ver PDF" : "ver fonte";
+    const avisoVenc = est.vencido ? " (boletim vencido)" : "";
+    el.fichaFonte.innerHTML =
+      `${escapar(d.orgao.sigla)} ${escapar(bol.numero)}, coleta ${escapar(periodo)}${escapar(avisoVenc)}, ` +
+      `<a href="${linkFonte}" target="_blank" rel="noopener noreferrer">${rotuloLink}</a>`;
+
+    const precTxt = ponto.precisao_coord === "oficial"
+      ? "Coordenada oficial do órgão ambiental."
+      : "Posição aproximada georreferenciada sobre mapa aberto.";
+    el.fichaDetalhesTexto.textContent = `Ponto ${ponto.id}. ${ponto.nota_posicao || precTxt}`;
+
+    el.fichaRota.href = `https://www.google.com/maps/search/?api=1&query=${ponto.lat},${ponto.lon}`;
+    el.ficha.hidden = false;
+
+    if (!ehDesktop()) {
+      el.barraFiltros.hidden = true;
+      el.faixaEstado.hidden = true;
+      el.acoesMapa.hidden = true;
+    }
+
+    if (pushHistory) {
+      const novoHash = `#uf=${encodeURIComponent(ponto.uf)}&ponto=${encodeURIComponent(ponto.id)}`;
+      if (window.location.hash !== novoHash) {
+        try { history.pushState({ pontoId: ponto.id }, "", novoHash); } catch {}
+      }
+    }
+  }
+
+  function fecharFicha(porPopState) {
+    if (!app.pontoAberto) return;
+    app.pontoAberto = null;
+    el.ficha.hidden = true;
+    el.barraFiltros.hidden = false;
+    el.faixaEstado.hidden = false;
+    el.acoesMapa.hidden = false;
+    if (!porPopState && window.location.hash.includes("ponto=")) {
+      try { history.replaceState(null, "", window.location.pathname + window.location.search); } catch {}
+    }
   }
 
   async function compartilharPonto(ponto) {
-    const st = STATUS_INFO[ponto.status] || STATUS_INFO.sem_dado;
-    const url = montarUrlCompartilhamento(ponto);
-    const bol = estadoApp.dados.boletim;
-    const texto = `${ponto.praia} (${ponto.municipio}/${ponto.uf}) - ${st.label}. Ref.: ${ponto.referencia}. Fonte: ${estadoApp.dados.orgao.sigla} ${bol.numero}.`;
+    const st = STATUS_META[ponto.status] || STATUS_META.sem_dado;
+    const est = obterEstadoDoPonto(ponto);
+    const url = `${window.location.origin}${window.location.pathname}#uf=${encodeURIComponent(ponto.uf)}&ponto=${encodeURIComponent(ponto.id)}`;
+    const texto = `${ponto.praia} (${ponto.municipio}/${ponto.uf}) - ${st.label}. ${ponto.referencia ? `Ref.: ${ponto.referencia}. ` : ""}Fonte: ${est.dados.orgao.sigla} ${est.dados.boletim.numero}.`;
 
     if (navigator.share) {
       try {
         await navigator.share({ title: `Balneabilidade: ${ponto.praia}`, text: texto, url });
         return;
-      } catch (err) {
-        if (err && err.name === "AbortError") return;
+      } catch (e) {
+        if (e && e.name === "AbortError") return;
       }
     }
-
     try {
       await navigator.clipboard.writeText(`${texto} ${url}`);
       mostrarToast("Link copiado para compartilhar");
@@ -167,564 +385,372 @@
     }
   }
 
-  function verificarValidade(boletim) {
-    const hoje = new Date();
-    const hojeUtc = Date.UTC(hoje.getFullYear(), hoje.getMonth(), hoje.getDate());
-    const limiteAlerta = Number(boletim.validade_dias_alerta || 10);
-
-    let diasDesdeEmissao = 0;
-    if (boletim.emissao) {
-      const [ae, me, de] = boletim.emissao.split("-").map(Number);
-      diasDesdeEmissao = Math.floor((hojeUtc - Date.UTC(ae, me - 1, de)) / 86400000);
-    }
-
-    let diasAposProximo = -1;
-    if (boletim.proximo_boletim) {
-      const [ap, mp, dp] = boletim.proximo_boletim.split("-").map(Number);
-      diasAposProximo = Math.floor((hojeUtc - Date.UTC(ap, mp - 1, dp)) / 86400000);
-    }
-
-    if (diasDesdeEmissao > limiteAlerta) {
-      el.bannerValidade.className = "banner-validade critico";
-      el.bannerValidade.textContent = `Boletim desatualizado: emitido há ${diasDesdeEmissao} dias. Confirme a situação atual no PDF oficial do órgão ambiental.`;
-      el.bannerValidade.hidden = false;
-    } else if (diasAposProximo > 0) {
-      el.bannerValidade.className = "banner-validade";
-      el.bannerValidade.textContent = `Boletim vencido: a nova edição estava prevista para ${formatarDataBr(boletim.proximo_boletim)}. Confirme no PDF oficial antes do banho.`;
-      el.bannerValidade.hidden = false;
-    } else {
-      el.bannerValidade.hidden = true;
-    }
-  }
-
-  function preencherSeletorEstados() {
-    el.seletorEstado.innerHTML = "";
-    for (const st of estadoApp.catalogo.estados) {
-      const opt = document.createElement("option");
-      opt.value = st.uf;
-      opt.textContent = `${st.nome} - ${st.orgao}`;
-      if (estadoApp.estadoMeta && st.uf === estadoApp.estadoMeta.uf) opt.selected = true;
-      el.seletorEstado.appendChild(opt);
-    }
-    for (const breve of estadoApp.catalogo.em_breve || []) {
-      const opt = document.createElement("option");
-      opt.value = "";
-      opt.disabled = true;
-      opt.textContent = `${breve} (em breve)`;
-      el.seletorEstado.appendChild(opt);
-    }
-  }
-
-  function renderizarCabecalho() {
-    const d = estadoApp.dados;
+  function atualizarFaixaEstado(uf) {
+    const est = app.estados.get(uf);
+    if (!est) return;
+    app.ufAtual = uf;
+    const d = est.dados;
     const bol = d.boletim;
-    const periodo = formatarPeriodo(bol.coleta_inicio, bol.coleta_fim);
-    const prox = bol.proximo_boletim ? ` - Próximo previsto: ${formatarDataBr(bol.proximo_boletim)}` : "";
-    const urlPdf = escaparHtml(bol.pdf_url || d.orgao.portal_url);
-    el.resumoBoletim.innerHTML =
-      `Relatório ${escaparHtml(bol.numero)} - Coleta ${escaparHtml(periodo)}${escaparHtml(prox)} - ` +
-      `<a href="${urlPdf}" target="_blank" rel="noopener noreferrer">PDF oficial</a>`;
-
-    verificarValidade(bol);
-
-    el.cntTodas.textContent = d.resumo.total;
-    el.cntImp.textContent = d.resumo.impropria;
-    el.cntProp.textContent = d.resumo.propria;
-    el.cntSem.textContent = d.resumo.sem_dado;
-    const temSem = d.resumo.sem_dado > 0;
-    el.pilulaSemDado.hidden = !temSem;
-    el.legSem.hidden = !temSem;
-  }
-
-  function renderizarSobre() {
-    const d = estadoApp.dados;
-    const org = d.orgao;
-    const bol = d.boletim;
-    const notas = d.notas;
-    el.sobreConteudo.innerHTML = `
-      <h3>Fonte oficial</h3>
-      <p>${escaparHtml(org.nome)} (${escaparHtml(org.sigla)}), ${escaparHtml(org.coordenadoria)}. Relatório ${escaparHtml(bol.numero)}, emitido em ${escaparHtml(formatarDataBr(bol.emissao))}.
-      <a href="${escaparHtml(bol.pdf_url)}" target="_blank" rel="noopener noreferrer">Abrir PDF oficial</a> |
-      <a href="${escaparHtml(org.portal_url)}" target="_blank" rel="noopener noreferrer">Portal de balneabilidade</a>.</p>
-      <p>Denúncias de esgoto irregular ou resíduos: Ouvidoria ${escaparHtml(org.sigla)} pelo telefone ${escaparHtml(org.ouvidoria_telefone)} ou e-mail ${escaparHtml(org.ouvidoria_email)}.</p>
-
-      <h3>Regra da faixa de 100 metros</h3>
-      <p>${escaparHtml(notas.regra_restricao_oficial)}</p>
-
-      <h3>Critério federal (Resolução CONAMA nº 274/2000)</h3>
-      <p>As águas são classificadas como próprias (excelente, muito boa ou satisfatória) ou impróprias, conforme a presença de indicadores fecais nas cinco semanas anteriores e eventos como extravasamento de esgoto, óleo, resíduos ou floração de algas.</p>
-
-      <div class="box-chuva">
-        <strong>Atenção à chuva:</strong> ${escaparHtml(notas.aviso_chuva_geral)}
-      </div>
-
-      <h3>Posição dos pontos no mapa</h3>
-      <p>${escaparHtml(notas.aviso_coordenadas)}</p>
-
-      <h3>Aviso de responsabilidade</h3>
-      <p>${escaparHtml(notas.aviso_responsabilidade)}</p>
-    `;
-  }
-
-  function pontosFiltrados() {
-    const termo = normalizarTexto(estadoApp.busca);
-    let lista = estadoApp.dados.pontos.map((p) => {
-      const dist = estadoApp.gps ? distanciaKm(estadoApp.gps.lat, estadoApp.gps.lon, p.lat, p.lon) : null;
-      return { ...p, distKm: dist };
-    });
-
-    if (estadoApp.filtro !== "todas") {
-      lista = lista.filter((p) => p.status === estadoApp.filtro);
-    }
-
-    if (termo) {
-      lista = lista.filter((p) => {
-        const alvo = normalizarTexto(`${p.praia} ${p.municipio} ${p.referencia} ${p.id}`);
-        return alvo.includes(termo);
-      });
-    }
-
-    if (estadoApp.gps) {
-      lista.sort((a, b) => a.distKm - b.distKm);
+    el.faixaEstado.classList.toggle("vencido", est.vencido);
+    el.faixaTitulo.textContent = `${d.estado}, ${d.resumo.impropria} de ${d.resumo.total} impróprias`;
+    if (est.vencido) {
+      el.faixaSub.textContent = `Boletim vencido (${d.orgao.sigla} ${bol.numero}), confirme na fonte oficial`;
     } else {
-      lista.sort((a, b) => a.ordem - b.ordem);
+      el.faixaSub.textContent = `${d.orgao.sigla} ${bol.numero}, coleta ${periodoTexto(bol.coleta_inicio, bol.coleta_fim)}`;
     }
-    return lista;
   }
 
-  function criarHtmlCard(p) {
-    const st = STATUS_INFO[p.status] || STATUS_INFO.sem_dado;
-    const destacado = estadoApp.pontoDestaque === p.id ? " destacado" : "";
-    const impCls = p.status === "impropria" ? " impropria" : "";
-    const distHtml = p.distKm != null ? `<span class="card-dist">${formatarDistancia(p.distKm)}</span>` : "";
-    const subLocal = estadoApp.gps ? `${escaparHtml(p.municipio)} - ${escaparHtml(p.referencia)}` : escaparHtml(p.referencia);
-    const avisoRaio = p.status === "impropria"
-      ? `<p class="card-aviso-raio">Restrição de 100 m para cada lado deste ponto</p>`
-      : "";
-
-    return `
-      <article class="card${impCls}${destacado}" data-id="${escaparHtml(p.id)}">
-        <div class="card-topo">
-          <div>
-            <h3 class="card-praia">${escaparHtml(p.praia)}</h3>
-            <p class="card-ref">${subLocal}</p>
-          </div>
-          <span class="selo ${st.cls}"><span aria-hidden="true">${st.icone}</span> ${st.label}</span>
-        </div>
-        ${avisoRaio}
-        ${distHtml}
-        <div class="card-acoes">
-          <button class="btn-card" data-acao="mapa" data-id="${escaparHtml(p.id)}" type="button">Ver no mapa</button>
-          <button class="btn-card" data-acao="compartilhar" data-id="${escaparHtml(p.id)}" type="button">Compartilhar</button>
-        </div>
-      </article>
-    `;
-  }
-
-  function renderizarLista() {
-    const lista = pontosFiltrados();
-    if (!lista.length) {
-      el.listaConteudo.innerHTML = `<p class="estado-vazio">Nenhum ponto encontrado para o filtro atual.</p>`;
-      return;
-    }
-
-    if (estadoApp.gps) {
-      el.listaConteudo.innerHTML = `
-        <section class="grupo-municipio">
-          <h2 class="grupo-titulo">
-            <span>Ordenado por proximidade</span>
-            <span class="grupo-contagem">${lista.length} ponto${lista.length > 1 ? "s" : ""}</span>
-          </h2>
-          <div class="grade-cards">${lista.map(criarHtmlCard).join("")}</div>
-        </section>
-      `;
-      return;
-    }
-
-    const grupos = new Map();
-    for (const p of lista) {
-      if (!grupos.has(p.municipio)) grupos.set(p.municipio, []);
-      grupos.get(p.municipio).push(p);
-    }
-
-    let html = "";
-    for (const [mun, pts] of grupos.entries()) {
-      const imp = pts.filter((x) => x.status === "impropria").length;
-      const resumo = imp > 0
-        ? `${pts.length} ponto${pts.length > 1 ? "s" : ""} - ${imp} impróprio${imp > 1 ? "s" : ""}`
-        : `${pts.length} ponto${pts.length > 1 ? "s" : ""}`;
-      html += `
-        <section class="grupo-municipio">
-          <h2 class="grupo-titulo">
-            <span>${escaparHtml(mun)}</span>
-            <span class="grupo-contagem">${resumo}</span>
-          </h2>
-          <div class="grade-cards">${pts.map(criarHtmlCard).join("")}</div>
-        </section>
-      `;
-    }
-    el.listaConteudo.innerHTML = html;
-  }
-
-  function carregarCssComFallback(urls) {
-    return new Promise((resolve, reject) => {
-      let i = 0;
-      const tentar = () => {
-        if (i >= urls.length) {
-          reject(new Error("Falha ao carregar estilo do mapa"));
-          return;
-        }
-        const link = document.createElement("link");
-        link.rel = "stylesheet";
-        link.href = urls[i++];
-        link.onload = () => resolve();
-        link.onerror = () => {
-          link.remove();
-          tentar();
-        };
-        document.head.appendChild(link);
-      };
-      tentar();
-    });
-  }
-
-  function carregarScriptComFallback(urls) {
-    return new Promise((resolve, reject) => {
-      let i = 0;
-      const tentar = () => {
-        if (i >= urls.length) {
-          reject(new Error("Falha ao carregar script do mapa"));
-          return;
-        }
-        const sc = document.createElement("script");
-        sc.src = urls[i++];
-        sc.async = true;
-        sc.onload = () => resolve();
-        sc.onerror = () => {
-          sc.remove();
-          tentar();
-        };
-        document.head.appendChild(sc);
-      };
-      tentar();
-    });
-  }
-
-  function garantirLeaflet() {
-    if (estadoApp.leafletPronto && window.L) return Promise.resolve();
-    if (estadoApp.leafletCarregando) return estadoApp.leafletCarregando;
-
-    el.mapaStatus.innerHTML = "<p>Carregando mapa leve...</p>";
-    el.mapaStatus.hidden = false;
-
-    estadoApp.leafletCarregando = Promise.all([
-      carregarCssComFallback(LEAFLET_CSS_URLS),
-      carregarScriptComFallback(LEAFLET_JS_URLS)
-    ])
-      .then(() => {
-        estadoApp.leafletPronto = true;
-        el.mapaStatus.hidden = true;
-        inicializarMapa();
-      })
-      .catch(() => {
-        estadoApp.leafletCarregando = null;
-        el.mapaStatus.innerHTML =
-          `<p>Não foi possível carregar o mapa agora (verifique sua conexão).</p>` +
-          `<button class="btn-acao btn-primario" type="button" id="btn-voltar-lista">Voltar para a Lista</button>`;
-        const btn = document.getElementById("btn-voltar-lista");
-        if (btn) btn.addEventListener("click", () => trocarAba("lista"));
-        throw new Error("Leaflet indisponivel");
-      });
-
-    return estadoApp.leafletCarregando;
-  }
-
-  function inicializarMapa() {
-    const L = window.L;
-    const meta = estadoApp.estadoMeta;
-    const mapa = L.map(el.mapaContainer, {
-      center: meta.centro,
-      zoom: meta.zoom,
-      zoomControl: true
-    });
-
-    const osm = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors',
-      maxZoom: 19
-    }).addTo(mapa);
-
-    let errosTile = 0;
-    let avisoTileMostrado = false;
-    osm.on("tileerror", () => {
-      errosTile += 1;
-      if (!avisoTileMostrado && errosTile >= 4) {
-        avisoTileMostrado = true;
-        mostrarToast("Falha ao carregar o mapa de fundo. Verifique sua conexão.");
+  function detectarEstadoDoCentro() {
+    if (!app.mapa || !app.pontos.length) return;
+    const c = app.mapa.getCenter();
+    let melhorUf = app.ufAtual;
+    let menorD = Infinity;
+    for (const p of app.pontos) {
+      const d = distKm(c.lat, c.lng, p.lat, p.lon);
+      if (d < menorD) {
+        menorD = d;
+        melhorUf = p.uf;
       }
-    });
-
-    estadoApp.mapa = mapa;
-    estadoApp.camadaRaios = L.layerGroup().addTo(mapa);
-    estadoApp.camadaPontos = L.layerGroup().addTo(mapa);
-
-    mapa.on("click", () => fecharFicha());
-    atualizarCamadaMapa(true);
+    }
+    if (melhorUf !== app.ufAtual) {
+      atualizarFaixaEstado(melhorUf);
+    }
   }
 
-  function atualizarCamadaMapa(ajustarVisao) {
-    if (!estadoApp.mapa || !window.L) return;
-    const L = window.L;
-    estadoApp.camadaPontos.clearLayers();
-    estadoApp.camadaRaios.clearLayers();
-    estadoApp.marcadoresPorId.clear();
-
-    const lista = pontosFiltrados();
-    const bounds = [];
-
-    for (const p of lista) {
-      const st = STATUS_INFO[p.status] || STATUS_INFO.sem_dado;
-      if (p.status === "impropria") {
-        L.circle([p.lat, p.lon], {
-          radius: p.raio_restricao_m || 100,
-          color: "#991b1b",
-          weight: 1.5,
-          fillColor: "#dc2626",
-          fillOpacity: 0.25,
-          interactive: false
-        }).addTo(estadoApp.camadaRaios);
-      }
-
-      const tam = p.status === "impropria" ? 30 : 26;
-      const icon = L.divIcon({
-        className: "",
-        html: `<div class="marcador-balne ${st.cls}" title="${escaparHtml(p.praia)} - ${st.label}">${st.icone}</div>`,
-        iconSize: [tam, tam],
-        iconAnchor: [tam / 2, tam / 2]
-      });
-
-      const mk = L.marker([p.lat, p.lon], { icon, title: `${p.praia} (${st.label})` });
-      mk.on("click", (ev) => {
-        L.DomEvent.stopPropagation(ev);
-        abrirFicha(p);
-      });
-      mk.addTo(estadoApp.camadaPontos);
-      estadoApp.marcadoresPorId.set(p.id, mk);
-      bounds.push([p.lat, p.lon]);
-    }
-
-    if (ajustarVisao && bounds.length) {
-      if (bounds.length === 1) {
-        estadoApp.mapa.setView(bounds[0], 15);
+  function calcularSugestoes() {
+    const termo = normalizar(app.busca);
+    let lista = [];
+    if (!termo) {
+      if (app.gps) {
+        lista = app.pontos
+          .map((p) => ({ p, d: distKm(app.gps.lat, app.gps.lon, p.lat, p.lon) }))
+          .sort((a, b) => a.d - b.d)
+          .slice(0, 6)
+          .map((x) => x.p);
       } else {
-        estadoApp.mapa.fitBounds(bounds, { padding: [30, 30], maxZoom: 14 });
+        const impsEstado = app.pontos.filter((p) => p.uf === app.ufAtual && p.status === "impropria");
+        const demaisEstado = app.pontos.filter((p) => p.uf === app.ufAtual && p.status !== "impropria");
+        lista = [...impsEstado, ...demaisEstado].slice(0, 6);
       }
-    }
-  }
-
-  function abrirFicha(ponto) {
-    estadoApp.pontoAberto = ponto;
-    const st = STATUS_INFO[ponto.status] || STATUS_INFO.sem_dado;
-    const bol = estadoApp.dados.boletim;
-
-    el.fichaSelo.className = `selo ${st.cls}`;
-    el.fichaSelo.innerHTML = `<span aria-hidden="true">${st.icone}</span> ${st.label}`;
-    el.fichaTitulo.textContent = ponto.praia;
-    el.fichaLocal.textContent = `${ponto.municipio} - ${ponto.uf} (${ponto.id})`;
-    el.fichaRef.textContent = `Referência oficial: ${ponto.referencia}`;
-
-    if (ponto.status === "impropria") {
-      el.fichaAlertaRaio.textContent = "Atenção: a restrição de banho vale para os 100 metros à direita e à esquerda deste ponto (círculo vermelho no mapa).";
-      el.fichaAlertaRaio.hidden = false;
     } else {
-      el.fichaAlertaRaio.hidden = true;
+      lista = app.pontos
+        .filter((p) => normalizar(`${p.praia} ${p.referencia} ${p.municipio} ${p.uf} ${p.id}`).includes(termo))
+        .slice(0, 6);
     }
-
-    const mapaConfianca = {
-      alta: "alta",
-      media: "média",
-      "média": "média",
-      baixa: "baixa",
-      oficial: "oficial",
-      verificada: "verificada"
-    };
-    const precisaoTxt = ponto.precisao_coord === "oficial" ? "Posição oficial" : "Posição aproximada";
-    const confRaw = (ponto.confianca || "").toString().trim().toLowerCase();
-    const confLabel = mapaConfianca[confRaw] || (ponto.confianca ? String(ponto.confianca).trim() : "");
-    const posTxt = confLabel && ponto.precisao_coord !== "oficial"
-      ? `${precisaoTxt} (confiança ${confLabel})`
-      : precisaoTxt;
-    el.fichaMeta.textContent =
-      `Fonte: ${estadoApp.dados.orgao.sigla} ${bol.numero} - Coleta ${formatarPeriodo(bol.coleta_inicio, bol.coleta_fim)} - ${posTxt}.`;
-    el.fichaPdf.href = bol.pdf_url || estadoApp.dados.orgao.portal_url;
-    el.fichaRota.href = `https://www.google.com/maps/search/?api=1&query=${ponto.lat},${ponto.lon}`;
-    el.ficha.hidden = false;
+    app.sugestoesAtuais = lista;
+    app.sugIndex = -1;
+    renderizarSugestoes();
   }
 
-  function fecharFicha() {
-    estadoApp.pontoAberto = null;
-    el.ficha.hidden = true;
-  }
-
-  async function trocarAba(aba) {
-    estadoApp.aba = aba;
-    const modoMapa = aba === "mapa";
-    el.abaLista.classList.toggle("ativa", !modoMapa);
-    el.abaLista.setAttribute("aria-selected", String(!modoMapa));
-    el.abaMapa.classList.toggle("ativa", modoMapa);
-    el.abaMapa.setAttribute("aria-selected", String(modoMapa));
-    el.painelLista.hidden = modoMapa;
-    el.painelMapa.hidden = !modoMapa;
-    if (!modoMapa) {
-      fecharFicha();
+  function renderizarSugestoes() {
+    if (!app.sugestoesAtuais.length) {
+      el.listaSugestoes.innerHTML = `<li class="sug-vazio">Nenhuma praia encontrada</li>`;
+      el.listaSugestoes.hidden = false;
+      el.campoBusca.setAttribute("aria-expanded", "true");
       return;
     }
-    try {
-      await garantirLeaflet();
-      setTimeout(() => {
-        if (estadoApp.mapa) {
-          estadoApp.mapa.invalidateSize();
-          atualizarCamadaMapa(false);
-        }
-      }, 60);
-    } catch {
-      // Erro ja exibido dentro de mapa-status
-    }
+
+    el.listaSugestoes.innerHTML = app.sugestoesAtuais
+      .map((p, idx) => {
+        const st = STATUS_META[p.status] || STATUS_META.sem_dado;
+        const inner = st.svg === "?" ? "?" : st.svg;
+        const sel = idx === app.sugIndex ? ' aria-selected="true"' : ' aria-selected="false"';
+        return `<li class="sug-item" role="option" data-idx="${idx}"${sel}>
+          <span class="mini-forma ${st.miniCls}" aria-hidden="true">${inner}</span>
+          <span class="sug-textos">
+            <span class="sug-titulo">${escapar(p.praia)}</span>
+            <span class="sug-meta">${escapar(localTexto(p))}/${escapar(p.uf)}</span>
+          </span>
+        </li>`;
+      })
+      .join("");
+    el.listaSugestoes.hidden = false;
+    el.campoBusca.setAttribute("aria-expanded", "true");
   }
 
-  async function focarPontoNoMapa(ponto) {
-    if (estadoApp.filtro !== "todas" && estadoApp.filtro !== ponto.status) {
-      aplicarFiltro("todas");
-    }
-    await trocarAba("mapa");
-    if (estadoApp.mapa) {
-      estadoApp.mapa.setView([ponto.lat, ponto.lon], 16);
-      abrirFicha(ponto);
-    }
+  function fecharSugestoes() {
+    el.listaSugestoes.hidden = true;
+    el.campoBusca.setAttribute("aria-expanded", "false");
+    app.sugIndex = -1;
   }
 
   function aplicarFiltro(filtro) {
-    estadoApp.filtro = filtro;
+    app.filtro = filtro;
     for (const btn of el.pilulas) {
       btn.classList.toggle("ativa", btn.dataset.filtro === filtro);
     }
-    renderizarLista();
-    if (estadoApp.mapa) atualizarCamadaMapa(false);
+    atualizarMarcadores();
   }
 
-  function alternarGps() {
-    if (estadoApp.gps) {
-      estadoApp.gps = null;
-      el.btnGps.classList.remove("ativo");
-      el.btnGps.setAttribute("aria-pressed", "false");
-      el.btnGps.textContent = "Perto de mim";
-      renderizarLista();
+  function ativarPertoDeMim() {
+    if (app.gps && app.mapa) {
+      enquadrarMaisProximos(app.gps.lat, app.gps.lon);
       return;
     }
     if (!navigator.geolocation) {
       mostrarToast("Seu navegador não oferece localização");
       return;
     }
-    el.btnGps.textContent = "Localizando...";
+    mostrarToast("Buscando sua posição...");
     navigator.geolocation.getCurrentPosition(
       (pos) => {
-        estadoApp.gps = { lat: pos.coords.latitude, lon: pos.coords.longitude };
+        app.gps = { lat: pos.coords.latitude, lon: pos.coords.longitude };
         el.btnGps.classList.add("ativo");
-        el.btnGps.setAttribute("aria-pressed", "true");
-        el.btnGps.textContent = "Por distância ✕";
-        renderizarLista();
-        if (estadoApp.mapa) {
-          estadoApp.mapa.setView([estadoApp.gps.lat, estadoApp.gps.lon], 13);
+        if (app.mapa && window.L) {
+          if (app.mkUsuario) app.mkUsuario.remove();
+          app.mkUsuario = window.L.marker([app.gps.lat, app.gps.lon], {
+            icon: window.L.divIcon({
+              className: "",
+              html: `<div class="mk-usuario" aria-label="Sua localização"></div>`,
+              iconSize: [18, 18],
+              iconAnchor: [9, 9]
+            }),
+            zIndexOffset: 2000,
+            interactive: false
+          }).addTo(app.mapa);
+          enquadrarMaisProximos(app.gps.lat, app.gps.lon);
         }
-        mostrarToast("Pontos ordenados do mais próximo ao mais distante");
       },
       () => {
-        el.btnGps.textContent = "Perto de mim";
         mostrarToast("Permissão de localização negada ou indisponível");
       },
       { enableHighAccuracy: false, timeout: 8000, maximumAge: 120000 }
     );
   }
 
-  function destacarDeepLink(codigo) {
-    if (!codigo) return;
-    const ponto = estadoApp.dados.pontos.find((p) => p.id.toUpperCase() === codigo);
-    if (!ponto) return;
-    estadoApp.pontoDestaque = ponto.id;
-    renderizarLista();
-    const st = STATUS_INFO[ponto.status] || STATUS_INFO.sem_dado;
-    el.avisoLink.innerHTML =
-      `<span><strong>${escaparHtml(ponto.praia)}</strong> (${escaparHtml(ponto.municipio)}): ${st.icone} ${st.label}.</span>` +
-      `<button class="btn-card" type="button" id="btn-link-mapa">Ver no mapa</button>`;
-    el.avisoLink.hidden = false;
-    const btn = document.getElementById("btn-link-mapa");
-    if (btn) btn.addEventListener("click", () => focarPontoNoMapa(ponto));
-    setTimeout(() => {
-      const card = el.listaConteudo.querySelector(`[data-id="${ponto.id}"]`);
-      if (card) card.scrollIntoView({ behavior: "smooth", block: "center" });
-    }, 120);
+  function enquadrarMaisProximos(lat, lon) {
+    if (!app.mapa || !app.pontos.length) return;
+    const top3 = app.pontos
+      .map((p) => ({ p, d: distKm(lat, lon, p.lat, p.lon) }))
+      .sort((a, b) => a.d - b.d)
+      .slice(0, 3);
+    const bounds = [[lat, lon], ...top3.map((x) => [x.p.lat, x.p.lon])];
+    app.mapa.fitBounds(bounds, { padding: [70, 90], maxZoom: 15 });
+    mostrarToast(`Mais próxima: ${top3[0].p.praia} (${top3[0].d.toFixed(1).replace(".", ",")} km)`);
   }
 
-  async function carregarEstado(uf) {
-    const meta = estadoApp.catalogo.estados.find((e) => e.uf === uf) || estadoApp.catalogo.estados[0];
-    estadoApp.estadoMeta = meta;
-    const resp = await fetch(meta.arquivo, { cache: "no-store" });
-    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-    estadoApp.dados = await resp.json();
-    preencherSeletorEstados();
-    renderizarCabecalho();
-    renderizarSobre();
-    renderizarLista();
-    if (estadoApp.mapa) atualizarCamadaMapa(true);
+  function abrirModal(qual) {
+    fecharSugestoes();
+    el.backdrop.hidden = false;
+    el.folhaEstados.hidden = qual !== "estados";
+    el.folhaSobre.hidden = qual !== "sobre";
+    el.faixaEstado.setAttribute("aria-expanded", String(qual === "estados"));
+  }
+
+  function fecharModais() {
+    el.backdrop.hidden = true;
+    el.folhaEstados.hidden = true;
+    el.folhaSobre.hidden = true;
+    el.faixaEstado.setAttribute("aria-expanded", "false");
+  }
+
+  function renderizarModalEstados() {
+    const cards = [];
+    for (const [uf, est] of app.estados.entries()) {
+      const d = est.dados;
+      const bol = d.boletim;
+      const ativoCls = uf === app.ufAtual ? " ativo" : "";
+      const vencCls = est.vencido ? " vencido" : "";
+      const statusVal = est.vencido ? "Boletim vencido" : "Em dia";
+      const linkFonte = escapar(bol.pdf_url || d.orgao.portal_url);
+      cards.push(`
+        <div class="estado-card${ativoCls}${vencCls}" data-escolher-uf="${escapar(uf)}" role="button" tabindex="0">
+          <div class="estado-card-topo">
+            <strong>${escapar(d.estado)} (${escapar(d.orgao.sigla)})</strong>
+            <span>${d.resumo.impropria} de ${d.resumo.total} impróprias</span>
+          </div>
+          <span class="estado-card-meta">${escapar(bol.numero)}, coleta ${escapar(periodoTexto(bol.coleta_inicio, bol.coleta_fim))} - ${statusVal}</span>
+          <a class="estado-card-link" href="${linkFonte}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Abrir fonte oficial</a>
+        </div>
+      `);
+    }
+    el.listaEstadosModal.innerHTML = cards.join("");
+    const breve = app.catalogo.em_breve || [];
+    el.estadosEmBreve.textContent = breve.length ? `Em breve: ${breve.join(", ")}.` : "";
+  }
+
+  function renderizarSobre() {
+    const blocosEstados = [];
+    for (const [, est] of app.estados.entries()) {
+      const d = est.dados;
+      const bol = d.boletim;
+      const link = escapar(bol.pdf_url || d.orgao.portal_url);
+      blocosEstados.push(`
+        <h3>${escapar(d.estado)} - ${escapar(d.orgao.sigla)}</h3>
+        <p>${escapar(d.orgao.nome)} (${escapar(d.orgao.coordenadoria)}). Boletim ${escapar(bol.numero)}, coleta ${escapar(periodoTexto(bol.coleta_inicio, bol.coleta_fim))}.
+        <a href="${link}" target="_blank" rel="noopener noreferrer">Abrir boletim oficial</a>.</p>
+        <p>${escapar(d.notas.regra_restricao_oficial)}</p>
+        <p>${escapar(d.notas.aviso_coordenadas)}</p>
+      `);
+    }
+
+    el.sobreConteudo.innerHTML = `
+      <h3>Como ler os símbolos</h3>
+      <div class="legenda-sobre">
+        <div class="legenda-sobre-item"><span class="mini-forma mini-prop" aria-hidden="true">${SVG_CHECK}</span> Círculo azul: ponto próprio para banho</div>
+        <div class="legenda-sobre-item"><span class="mini-forma mini-imp" aria-hidden="true">${SVG_CROSS}</span> Losango vermelho: ponto impróprio para banho</div>
+        <div class="legenda-sobre-item"><span class="mini-forma mini-sem" aria-hidden="true">?</span> Quadrado cinza: sem dado recente</div>
+      </div>
+      <p>Quando o boletim de um estado passa da data prevista de atualização, ou completa mais de 10 dias da publicação, os marcadores daquele estado aparecem vazados (fundo branco com contorno colorido) como alerta visual.</p>
+
+      <h3>Critério federal (Resolução CONAMA nº 274/2000)</h3>
+      <p>As águas para recreação de contato primário são classificadas como próprias ou impróprias conforme a concentração de bactérias indicadoras nas cinco semanas anteriores e eventos como esgoto, óleo, resíduos ou floração de algas.</p>
+
+      <div class="box-chuva">
+        <strong>Atenção após chuvas fortes:</strong> evite o banho de mar nas 24 horas seguintes a chuvas intensas e perto de galerias pluviais ou desembocaduras de rios. É uma orientação geral de saúde ambiental, que não consta nos boletins da SUDEMA e do IMA-AL.
+      </div>
+
+      ${blocosEstados.join("")}
+
+      <h3>Aviso de responsabilidade</h3>
+      <p>Iniciativa independente e gratuita de utilidade pública, sem vínculo com os órgãos ambientais. Reproduz informações oficiais com link para a fonte e não substitui a sinalização nas praias nem orientações de guarda-vidas.</p>
+    `;
+  }
+
+  function voarParaEstado(uf) {
+    const est = app.estados.get(uf);
+    if (!est) return;
+    fecharModais();
+    fecharFicha(false);
+    salvarUfLocal(uf);
+    atualizarFaixaEstado(uf);
+    if (app.mapa) {
+      app.mapa.setView(est.meta.centro, est.meta.zoom, { animate: true });
+    }
+  }
+
+  function inicializarMapa(ufInicial) {
+    if (!window.L) {
+      el.mapaErro.hidden = false;
+      return;
+    }
+    const L = window.L;
+    const estIni = app.estados.get(ufInicial) || app.estados.values().next().value;
+    const mapa = L.map(el.mapaContainer, {
+      center: estIni.meta.centro,
+      zoom: estIni.meta.zoom,
+      zoomControl: false,
+      attributionControl: true
+    });
+
+    const tiles = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution: "&copy; OpenStreetMap",
+      maxZoom: 19
+    }).addTo(mapa);
+
+    tiles.on("tileerror", () => {
+      // Silencioso em falhas pontuais de bloco
+    });
+
+    app.mapa = mapa;
+    app.camadaRaios = L.layerGroup().addTo(mapa);
+    app.camadaPontos = L.layerGroup().addTo(mapa);
+
+    mapa.on("click", () => {
+      fecharSugestoes();
+      fecharFicha(false);
+    });
+    mapa.on("zoomend", atualizarMarcadores);
+    mapa.on("moveend", detectarEstadoDoCentro);
+
+    atualizarMarcadores();
   }
 
   function conectarEventos() {
-    el.abaLista.addEventListener("click", () => trocarAba("lista"));
-    el.abaMapa.addEventListener("click", () => trocarAba("mapa"));
-    el.btnGps.addEventListener("click", alternarGps);
-    el.fichaFechar.addEventListener("click", fecharFicha);
-    el.fichaCompartilhar.addEventListener("click", () => {
-      if (estadoApp.pontoAberto) compartilharPonto(estadoApp.pontoAberto);
+    el.campoBusca.addEventListener("focus", calcularSugestoes);
+    el.campoBusca.addEventListener("input", () => {
+      app.busca = el.campoBusca.value;
+      el.btnLimparBusca.hidden = !app.busca;
+      calcularSugestoes();
     });
 
-    el.campoBusca.addEventListener("input", () => {
-      estadoApp.busca = el.campoBusca.value;
-      el.btnLimparBusca.hidden = !estadoApp.busca;
-      renderizarLista();
-      if (estadoApp.mapa) atualizarCamadaMapa(false);
+    el.campoBusca.addEventListener("keydown", (ev) => {
+      if (el.listaSugestoes.hidden) return;
+      if (ev.key === "ArrowDown") {
+        ev.preventDefault();
+        app.sugIndex = Math.min(app.sugIndex + 1, app.sugestoesAtuais.length - 1);
+        renderizarSugestoes();
+      } else if (ev.key === "ArrowUp") {
+        ev.preventDefault();
+        app.sugIndex = Math.max(app.sugIndex - 1, 0);
+        renderizarSugestoes();
+      } else if (ev.key === "Enter" && app.sugestoesAtuais.length) {
+        ev.preventDefault();
+        const escolhido = app.sugestoesAtuais[app.sugIndex >= 0 ? app.sugIndex : 0];
+        if (escolhido) focarEAbrirPonto(escolhido, true);
+      } else if (ev.key === "Escape") {
+        fecharSugestoes();
+      }
     });
 
     el.btnLimparBusca.addEventListener("click", () => {
-      estadoApp.busca = "";
+      app.busca = "";
       el.campoBusca.value = "";
       el.btnLimparBusca.hidden = true;
-      renderizarLista();
-      if (estadoApp.mapa) atualizarCamadaMapa(false);
+      calcularSugestoes();
       el.campoBusca.focus();
+    });
+
+    el.listaSugestoes.addEventListener("click", (ev) => {
+      const li = ev.target.closest(".sug-item");
+      if (!li) return;
+      const p = app.sugestoesAtuais[Number(li.dataset.idx)];
+      if (p) focarEAbrirPonto(p, true);
     });
 
     for (const btn of el.pilulas) {
       btn.addEventListener("click", () => aplicarFiltro(btn.dataset.filtro));
     }
 
-    el.seletorEstado.addEventListener("change", () => {
-      if (el.seletorEstado.value) carregarEstado(el.seletorEstado.value);
+    el.btnGps.addEventListener("click", ativarPertoDeMim);
+    el.btnZoomIn.addEventListener("click", () => { if (app.mapa) app.mapa.zoomIn(); });
+    el.btnZoomOut.addEventListener("click", () => { if (app.mapa) app.mapa.zoomOut(); });
+    el.fichaFechar.addEventListener("click", () => fecharFicha(false));
+    el.fichaCompartilhar.addEventListener("click", () => {
+      if (app.pontoAberto) compartilharPonto(app.pontoAberto);
     });
 
-    el.listaConteudo.addEventListener("click", (ev) => {
-      const btn = ev.target.closest("button[data-acao]");
-      if (!btn) return;
-      const id = btn.dataset.id;
-      const ponto = estadoApp.dados.pontos.find((p) => p.id === id);
-      if (!ponto) return;
-      if (btn.dataset.acao === "mapa") {
-        focarPontoNoMapa(ponto);
-      } else if (btn.dataset.acao === "compartilhar") {
-        compartilharPonto(ponto);
+    el.faixaEstado.addEventListener("click", () => {
+      renderizarModalEstados();
+      abrirModal("estados");
+    });
+
+    el.btnSobre.addEventListener("click", () => abrirModal("sobre"));
+    el.backdrop.addEventListener("click", fecharModais);
+    for (const b of document.querySelectorAll("[data-fechar-modal]")) {
+      b.addEventListener("click", fecharModais);
+    }
+
+    el.listaEstadosModal.addEventListener("click", (ev) => {
+      const card = ev.target.closest("[data-escolher-uf]");
+      if (card) voarParaEstado(card.dataset.escolherUf);
+    });
+    el.listaEstadosModal.addEventListener("keydown", (ev) => {
+      if (ev.key === "Enter" || ev.key === " ") {
+        const card = ev.target.closest("[data-escolher-uf]");
+        if (card) {
+          ev.preventDefault();
+          voarParaEstado(card.dataset.escolherUf);
+        }
       }
     });
 
     document.addEventListener("keydown", (ev) => {
-      if (ev.key === "Escape" && !el.ficha.hidden) fecharFicha();
+      if (ev.key === "Escape") {
+        fecharSugestoes();
+        fecharModais();
+        fecharFicha(false);
+      }
+    });
+
+    window.addEventListener("popstate", () => {
+      const params = lerParamsUrl();
+      if (params.ponto) {
+        const p = pontoPorId(params.ponto);
+        if (p) focarEAbrirPonto(p, false);
+      } else {
+        fecharFicha(true);
+      }
     });
   }
 
@@ -733,18 +759,48 @@
     try {
       const resp = await fetch("dados/estados.json", { cache: "no-store" });
       if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-      estadoApp.catalogo = await resp.json();
-      const params = lerParametrosUrl();
+      app.catalogo = await resp.json();
+
+      const ativos = app.catalogo.estados.filter((e) => e.ativo);
+      const carregados = await Promise.all(
+        ativos.map(async (meta) => {
+          const r = await fetch(meta.arquivo, { cache: "no-store" });
+          if (!r.ok) throw new Error(`Erro ao ler ${meta.arquivo}`);
+          const dados = await r.json();
+          const val = avaliarValidade(dados.boletim);
+          return { meta, dados, vencido: val.vencido, diasEmissao: val.diasEmissao };
+        })
+      );
+
+      let temSemDado = false;
+      for (const item of carregados) {
+        app.estados.set(item.meta.uf, item);
+        for (const pt of item.dados.pontos) {
+          app.pontos.push(pt);
+          if (pt.status === "sem_dado") temSemDado = true;
+        }
+      }
+      el.pilulaSemDado.hidden = !temSemDado;
+
+      const params = lerParamsUrl();
+      const pontoLink = params.ponto ? pontoPorId(params.ponto) : null;
+      const ufSalva = lerUfLocal();
       const ufInicial =
-        estadoApp.catalogo.estados.some((e) => e.uf === params.uf)
-          ? params.uf
-          : estadoApp.catalogo.padrao;
-      await carregarEstado(ufInicial);
-      if (params.ponto) destacarDeepLink(params.ponto);
+        (pontoLink && pontoLink.uf) ||
+        (app.estados.has(params.uf) && params.uf) ||
+        (app.estados.has(ufSalva) && ufSalva) ||
+        app.catalogo.padrao;
+
+      atualizarFaixaEstado(ufInicial);
+      renderizarSobre();
+      inicializarMapa(ufInicial);
+
+      if (pontoLink) {
+        focarEAbrirPonto(pontoLink, false);
+      }
     } catch {
-      el.resumoBoletim.textContent = "Não foi possível carregar os dados.";
-      el.listaConteudo.innerHTML =
-        `<p class="estado-vazio">Erro ao ler os arquivos de dados. Se você abriu o arquivo direto do computador, use um servidor local (veja o LEIA-ME.md).</p>`;
+      el.faixaTitulo.textContent = "Erro ao carregar dados";
+      el.faixaSub.textContent = "Verifique sua conexão e tente novamente";
     }
   }
 
