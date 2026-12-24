@@ -25,6 +25,7 @@
     filtro: "todas",
     busca: "",
     gps: null,
+    gpsPedido: 0, // horario da busca de posicao em andamento
     mkUsuario: null,
     mapa: null,
     camadaPontos: null,
@@ -565,39 +566,56 @@
     atualizarMarcadores();
   }
 
+  // Cada toque pede uma posicao nova. Enquanto uma busca esta em andamento, novos toques nao abrem outra
+  // (o limite de 15 s evita que um pedido de permissao ignorado trave o botao).
   function ativarPertoDeMim() {
-    if (app.gps && app.mapa) {
-      enquadrarMaisProximos(app.gps.lat, app.gps.lon);
-      return;
-    }
     if (!navigator.geolocation) {
       mostrarToast("Seu navegador não oferece localização");
       return;
     }
     mostrarToast("Buscando sua posição...");
+    const agora = Date.now();
+    if (app.gpsPedido && agora - app.gpsPedido < 15000) return;
+    app.gpsPedido = agora;
+
     navigator.geolocation.getCurrentPosition(
       (pos) => {
+        if (app.gpsPedido !== agora) return;
+        app.gpsPedido = 0;
         app.gps = { lat: pos.coords.latitude, lon: pos.coords.longitude };
         if (app.mapa && window.L) {
-          if (app.mkUsuario) app.mkUsuario.remove();
-          app.mkUsuario = window.L.marker([app.gps.lat, app.gps.lon], {
-            icon: window.L.divIcon({
-              className: "",
-              html: `<div class="mk-usuario" aria-label="Sua localização"></div>`,
-              iconSize: [18, 18],
-              iconAnchor: [9, 9]
-            }),
-            zIndexOffset: 2000,
-            interactive: false
-          }).addTo(app.mapa);
+          mostrarUsuario();
           enquadrarMaisProximos(app.gps.lat, app.gps.lon);
         }
       },
       () => {
-        mostrarToast("Permissão de localização negada ou indisponível");
+        if (app.gpsPedido !== agora) return;
+        app.gpsPedido = 0;
+        const tinhaPosicao = Boolean(app.gps);
+        // A posicao antiga sai do mapa e da busca para nao passar por atual
+        app.gps = null;
+        if (app.mkUsuario) app.mkUsuario.remove();
+        app.mkUsuario = null;
+        mostrarToast(tinhaPosicao
+          ? "Não foi possível atualizar sua posição"
+          : "Permissão de localização negada ou indisponível");
       },
-      { enableHighAccuracy: false, timeout: 8000, maximumAge: 120000 }
+      { enableHighAccuracy: false, timeout: 8000, maximumAge: 0 }
     );
+  }
+
+  function mostrarUsuario() {
+    if (app.mkUsuario) app.mkUsuario.remove();
+    app.mkUsuario = window.L.marker([app.gps.lat, app.gps.lon], {
+      icon: window.L.divIcon({
+        className: "",
+        html: `<div class="mk-usuario" aria-label="Sua localização"></div>`,
+        iconSize: [18, 18],
+        iconAnchor: [9, 9]
+      }),
+      zIndexOffset: 2000,
+      interactive: false
+    }).addTo(app.mapa);
   }
 
   function enquadrarMaisProximos(lat, lon) {
