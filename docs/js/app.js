@@ -3,6 +3,11 @@
 
   const STORAGE_UF = "balneabilidade_ultima_uf";
 
+  const BUSCA_REPOUSO = "Buscar praia";
+  const BUSCA_ABERTA = "Buscar praia, rua ou cidade";
+  const IDX_LOCAL = -2; // app.sugIndex: -2 = "Usar minha localização", -1 = nenhum item, 0 em diante = praias
+
+  const SVG_MIRA = `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>`;
   const SVG_CHECK = `<svg viewBox="0 0 14 14" width="12" height="12" aria-hidden="true"><path d="M2.5 7.2l3 3.1 6-6.3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   const SVG_CROSS = `<svg viewBox="0 0 14 14" width="12" height="12" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>`;
 
@@ -32,6 +37,8 @@
   const el = {
     mapaContainer: document.getElementById("mapa-container"),
     mapaErro: document.getElementById("mapa-erro"),
+    painel: document.getElementById("painel-flutuante"),
+    linhaTopo: document.getElementById("linha-topo"),
     campoBusca: document.getElementById("campo-busca"),
     btnLimparBusca: document.getElementById("btn-limpar-busca"),
     btnSobre: document.getElementById("btn-sobre"),
@@ -146,6 +153,40 @@
     return window.innerWidth >= 900;
   }
 
+  // Parte da tela coberta pelo topo, pelo painel e pelo rodape: os enquadramentos usam so a area livre
+  function margensDoMapa() {
+    if (ehDesktop()) {
+      return { esq: el.painel.getBoundingClientRect().right, topo: 0, baixo: 0 };
+    }
+    const topo = el.barraFiltros.hidden ? el.linhaTopo : el.barraFiltros;
+    const rodape = el.ficha.hidden ? el.faixaEstado : el.ficha;
+    return { esq: 0, topo: topo.getBoundingClientRect().bottom, baixo: rodape.offsetHeight };
+  }
+
+  function centralizarPonto(ponto, zoom) {
+    const m = margensDoMapa();
+    const px = app.mapa.project([ponto.lat, ponto.lon], zoom);
+    const centro = app.mapa.unproject([px.x - m.esq / 2, px.y + (m.baixo - m.topo) / 2], zoom);
+    app.mapa.setView(centro, zoom, { animate: true });
+  }
+
+  function enquadrarPontos(coords, opcoes) {
+    const m = margensDoMapa();
+    const tam = app.mapa.getSize();
+    // Folga em volta dos marcadores, menor quando a area livre e pequena
+    const fx = Math.max(0, Math.min(36, (tam.x - m.esq) / 6));
+    const fy = Math.max(0, Math.min(36, (tam.y - m.topo - m.baixo) / 6));
+    app.mapa.fitBounds(coords, {
+      paddingTopLeft: [m.esq + fx, m.topo + fy],
+      paddingBottomRight: [fx, m.baixo + fy],
+      ...opcoes
+    });
+  }
+
+  function coordsDoEstado(est) {
+    return est.dados.pontos.map((p) => [p.lat, p.lon]);
+  }
+
   function lerParamsUrl() {
     const q = new URLSearchParams(window.location.search);
     const h = new URLSearchParams(window.location.hash.replace(/^#/, ""));
@@ -258,6 +299,7 @@
   }
 
   function tratarToqueNoPonto(ponto) {
+    fecharSugestoes();
     if (!app.mapa) {
       abrirFicha(ponto, true);
       return;
@@ -272,7 +314,7 @@
         return ptPx.distanceTo(oPx) <= 22;
       });
       if (vizinhos.length > 0 && ponto.status !== "impropria") {
-        app.mapa.setView([ponto.lat, ponto.lon], Math.min(zoom + 3, 14), { animate: true });
+        centralizarPonto(ponto, Math.min(zoom + 3, 14));
         return;
       }
     }
@@ -285,17 +327,7 @@
     if (!app.mapa) return;
 
     const zAlvo = Math.max(app.mapa.getZoom(), 16);
-    if (ehDesktop()) {
-      // Compensa painel esquerdo de 360px
-      const alvoPx = app.mapa.project([ponto.lat, ponto.lon], zAlvo);
-      const deslocado = app.mapa.unproject([alvoPx.x - 180, alvoPx.y], zAlvo);
-      app.mapa.setView(deslocado, zAlvo, { animate: true });
-    } else {
-      // Compensa ficha inferior (~246px) para o ponto aparecer centralizado na area livre acima dela
-      const alvoPx = app.mapa.project([ponto.lat, ponto.lon], zAlvo);
-      const deslocado = app.mapa.unproject([alvoPx.x, alvoPx.y + 95], zAlvo);
-      app.mapa.setView(deslocado, zAlvo, { animate: true });
-    }
+    centralizarPonto(ponto, zAlvo);
   }
 
   function abrirFicha(ponto, pushHistory) {
@@ -336,6 +368,7 @@
 
     el.fichaRota.href = `https://www.google.com/maps/search/?api=1&query=${ponto.lat},${ponto.lon}`;
     el.ficha.hidden = false;
+    el.painel.classList.add("ficha-aberta");
 
     if (!ehDesktop()) {
       el.barraFiltros.hidden = true;
@@ -355,6 +388,7 @@
     if (!app.pontoAberto) return;
     app.pontoAberto = null;
     el.ficha.hidden = true;
+    el.painel.classList.remove("ficha-aberta");
     el.barraFiltros.hidden = false;
     el.faixaEstado.hidden = false;
     el.acoesMapa.hidden = false;
@@ -443,19 +477,15 @@
   }
 
   function renderizarSugestoes() {
-    if (!app.sugestoesAtuais.length) {
-      el.listaSugestoes.innerHTML = `<li class="sug-vazio">Nenhuma praia encontrada</li>`;
-      el.listaSugestoes.hidden = false;
-      el.campoBusca.setAttribute("aria-expanded", "true");
-      return;
-    }
-
-    el.listaSugestoes.innerHTML = app.sugestoesAtuais
+    const linhaLocal = temLinhaLocal()
+      ? `<li id="sug-local" class="sug-item sug-local" role="option" aria-selected="${app.sugIndex === IDX_LOCAL}">${SVG_MIRA} Usar minha localização</li>`
+      : "";
+    const praias = app.sugestoesAtuais
       .map((p, idx) => {
         const st = STATUS_META[p.status] || STATUS_META.sem_dado;
         const inner = st.svg === "?" ? "?" : st.svg;
         const sel = idx === app.sugIndex ? ' aria-selected="true"' : ' aria-selected="false"';
-        return `<li class="sug-item" role="option" data-idx="${idx}"${sel}>
+        return `<li id="sug-${idx}" class="sug-item" role="option" data-idx="${idx}"${sel}>
           <span class="mini-forma ${st.miniCls}" aria-hidden="true">${inner}</span>
           <span class="sug-textos">
             <span class="sug-titulo">${escapar(p.praia)}</span>
@@ -464,20 +494,73 @@
         </li>`;
       })
       .join("");
+    el.listaSugestoes.innerHTML = linhaLocal + praias || `<li class="sug-vazio">Nenhuma praia encontrada</li>`;
     el.listaSugestoes.hidden = false;
     el.campoBusca.setAttribute("aria-expanded", "true");
+
+    const sel = el.listaSugestoes.querySelector('[aria-selected="true"]');
+    if (sel) {
+      el.campoBusca.setAttribute("aria-activedescendant", sel.id);
+      sel.scrollIntoView({ block: "nearest" });
+    } else {
+      el.campoBusca.removeAttribute("aria-activedescendant");
+    }
   }
 
+  function temLinhaLocal() {
+    return !normalizar(app.busca);
+  }
+
+  function moverSelecao(passo) {
+    const extra = temLinhaLocal() ? 1 : 0;
+    const total = app.sugestoesAtuais.length + extra;
+    if (!total) return;
+    const atual = app.sugIndex === IDX_LOCAL ? 0 : app.sugIndex < 0 ? -1 : app.sugIndex + extra;
+    const novo = Math.max(0, Math.min(atual + passo, total - 1));
+    app.sugIndex = extra && novo === 0 ? IDX_LOCAL : novo - extra;
+    renderizarSugestoes();
+  }
+
+  function definirBusca(texto) {
+    app.busca = texto;
+    if (el.campoBusca.value !== texto) el.campoBusca.value = texto;
+    el.btnLimparBusca.setAttribute("aria-label", texto ? "Limpar busca" : "Fechar busca");
+  }
+
+  function abrirBusca() {
+    el.linhaTopo.classList.add("aberta");
+    el.painel.classList.add("busca-aberta");
+    el.campoBusca.placeholder = BUSCA_ABERTA;
+    el.btnLimparBusca.hidden = false;
+    definirBusca(el.campoBusca.value);
+    calcularSugestoes();
+  }
+
+  // Volta a busca ao repouso. Tira o foco do campo para um novo toque reabrir a lista.
   function fecharSugestoes() {
     el.listaSugestoes.hidden = true;
     el.campoBusca.setAttribute("aria-expanded", "false");
+    el.campoBusca.removeAttribute("aria-activedescendant");
     app.sugIndex = -1;
+    definirBusca("");
+    el.campoBusca.blur();
+    el.campoBusca.placeholder = BUSCA_REPOUSO;
+    el.btnLimparBusca.hidden = true;
+    el.linhaTopo.classList.remove("aberta");
+    el.painel.classList.remove("busca-aberta");
+  }
+
+  function usarMinhaLocalizacao() {
+    fecharSugestoes();
+    ativarPertoDeMim();
   }
 
   function aplicarFiltro(filtro) {
     app.filtro = filtro;
     for (const btn of el.pilulas) {
-      btn.classList.toggle("ativa", btn.dataset.filtro === filtro);
+      const ativa = btn.dataset.filtro === filtro;
+      btn.classList.toggle("ativa", ativa);
+      btn.setAttribute("aria-pressed", String(ativa));
     }
     atualizarMarcadores();
   }
@@ -495,7 +578,6 @@
     navigator.geolocation.getCurrentPosition(
       (pos) => {
         app.gps = { lat: pos.coords.latitude, lon: pos.coords.longitude };
-        el.btnGps.classList.add("ativo");
         if (app.mapa && window.L) {
           if (app.mkUsuario) app.mkUsuario.remove();
           app.mkUsuario = window.L.marker([app.gps.lat, app.gps.lon], {
@@ -520,12 +602,13 @@
 
   function enquadrarMaisProximos(lat, lon) {
     if (!app.mapa || !app.pontos.length) return;
+    if (!ehDesktop()) fecharFicha(false); // no celular a ficha cobriria os pontos proximos
     const top3 = app.pontos
       .map((p) => ({ p, d: distKm(lat, lon, p.lat, p.lon) }))
       .sort((a, b) => a.d - b.d)
       .slice(0, 3);
     const bounds = [[lat, lon], ...top3.map((x) => [x.p.lat, x.p.lon])];
-    app.mapa.fitBounds(bounds, { padding: [70, 90], maxZoom: 15 });
+    enquadrarPontos(bounds, { maxZoom: 15 });
     mostrarToast(`Mais próxima: ${top3[0].p.praia} (${top3[0].d.toFixed(1).replace(".", ",")} km)`);
   }
 
@@ -615,7 +698,7 @@
     salvarUfLocal(uf);
     atualizarFaixaEstado(uf);
     if (app.mapa) {
-      app.mapa.setView(est.meta.centro, est.meta.zoom, { animate: true });
+      enquadrarPontos(coordsDoEstado(est), { animate: true });
     }
   }
 
@@ -653,27 +736,50 @@
     mapa.on("zoomend", atualizarMarcadores);
     mapa.on("moveend", detectarEstadoDoCentro);
 
+    enquadrarPontos(coordsDoEstado(estIni), { animate: false });
     atualizarMarcadores();
   }
 
+  // Altura do que esta no rodape do celular (faixa ou ficha): o credito do mapa fica sempre acima
+  function medirRodape() {
+    const alvo = el.ficha.hidden ? el.faixaEstado : el.ficha;
+    document.documentElement.style.setProperty("--rodape", `${alvo.offsetHeight}px`);
+  }
+
   function conectarEventos() {
-    el.campoBusca.addEventListener("focus", calcularSugestoes);
+    if (window.visualViewport) {
+      const medirAltura = () =>
+        document.documentElement.style.setProperty("--altura-visivel", `${Math.round(window.visualViewport.height)}px`);
+      window.visualViewport.addEventListener("resize", medirAltura);
+      medirAltura();
+    }
+
+    if (window.ResizeObserver) {
+      const obs = new ResizeObserver(medirRodape);
+      obs.observe(el.faixaEstado);
+      obs.observe(el.ficha);
+    }
+
+    el.campoBusca.addEventListener("focus", abrirBusca);
     el.campoBusca.addEventListener("input", () => {
-      app.busca = el.campoBusca.value;
-      el.btnLimparBusca.hidden = !app.busca;
+      definirBusca(el.campoBusca.value);
       calcularSugestoes();
+    });
+    el.campoBusca.parentElement.addEventListener("click", (ev) => {
+      if (!ev.target.closest("button")) el.campoBusca.focus();
     });
 
     el.campoBusca.addEventListener("keydown", (ev) => {
       if (el.listaSugestoes.hidden) return;
       if (ev.key === "ArrowDown") {
         ev.preventDefault();
-        app.sugIndex = Math.min(app.sugIndex + 1, app.sugestoesAtuais.length - 1);
-        renderizarSugestoes();
+        moverSelecao(1);
       } else if (ev.key === "ArrowUp") {
         ev.preventDefault();
-        app.sugIndex = Math.max(app.sugIndex - 1, 0);
-        renderizarSugestoes();
+        moverSelecao(-1);
+      } else if (ev.key === "Enter" && app.sugIndex === IDX_LOCAL) {
+        ev.preventDefault();
+        usarMinhaLocalizacao();
       } else if (ev.key === "Enter" && app.sugestoesAtuais.length) {
         ev.preventDefault();
         const escolhido = app.sugestoesAtuais[app.sugIndex >= 0 ? app.sugIndex : 0];
@@ -684,16 +790,27 @@
     });
 
     el.btnLimparBusca.addEventListener("click", () => {
-      app.busca = "";
-      el.campoBusca.value = "";
-      el.btnLimparBusca.hidden = true;
+      if (!app.busca) {
+        fecharSugestoes();
+        return;
+      }
+      definirBusca("");
       calcularSugestoes();
       el.campoBusca.focus();
+    });
+    // Saida pelo teclado: Tab para fora da busca tambem recolhe
+    document.addEventListener("keyup", (ev) => {
+      if (ev.key !== "Tab" || !el.linhaTopo.classList.contains("aberta")) return;
+      if (!el.linhaTopo.contains(document.activeElement)) fecharSugestoes();
     });
 
     el.listaSugestoes.addEventListener("click", (ev) => {
       const li = ev.target.closest(".sug-item");
       if (!li) return;
+      if (li.classList.contains("sug-local")) {
+        usarMinhaLocalizacao();
+        return;
+      }
       const p = app.sugestoesAtuais[Number(li.dataset.idx)];
       if (p) focarEAbrirPonto(p, true);
     });

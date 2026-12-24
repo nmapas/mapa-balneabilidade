@@ -100,7 +100,7 @@ summary:focus-visible {
   background: rgba(255, 255, 255, 0.88) !important;
   color: var(--muted) !important;
   padding: 2px 6px !important;
-  margin-bottom: 72px !important;
+  margin-bottom: calc(var(--rodape, 67px) + 5px) !important; /* --rodape: altura da faixa ou da ficha, medida no app.js */
   border-radius: 6px 0 0 0;
 }
 
@@ -124,13 +124,12 @@ summary:focus-visible {
 /* Controles flutuantes no topo (mobile) */
 .painel-flutuante {
   position: absolute;
-  top: max(12px, env(safe-area-inset-top, 12px));
-  left: 12px;
-  right: 12px;
+  top: 0;
+  left: 0;
+  right: 0;
   z-index: 500;
   display: flex;
   flex-direction: column;
-  gap: 8px;
   pointer-events: none;
 }
 
@@ -138,18 +137,84 @@ summary:focus-visible {
   pointer-events: auto;
 }
 
+/* Titulo da pagina: faixa no topo (celular) ou bloco no painel (desktop) */
+.faixa-topo {
+  min-height: calc(56px + env(safe-area-inset-top, 0px));
+  padding: env(safe-area-inset-top, 0px) 14px 0;
+  border-bottom: 1.5px solid var(--border-soft);
+  background: var(--surface);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.faixa-topo-textos {
+  min-width: 0;
+}
+
+.faixa-topo h1 {
+  margin: 0;
+  font-size: 18px;
+  line-height: 22px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.faixa-topo p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 18px;
+  color: var(--muted);
+}
+
+/* Busca e "Perto de mim" lado a lado; com a busca aberta, ela ocupa a linha toda */
+.linha-topo {
+  margin: 10px 12px 0;
+  flex-shrink: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
 .busca-wrap {
   position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+.btn-perto {
+  height: 48px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--text);
+  color: #ffffff;
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+  cursor: pointer;
+  flex-shrink: 0;
+  box-shadow: var(--shadow-sm);
+}
+
+.linha-topo.aberta .btn-perto {
+  display: none;
 }
 
 .busca-caixa {
   display: flex;
   align-items: center;
-  height: 52px;
+  height: 48px;
   background: var(--surface);
   border: 1.5px solid var(--border);
   border-radius: var(--radius);
-  padding: 0 6px 0 14px;
+  padding: 0 12px;
   gap: 6px;
   box-shadow: var(--shadow-sm);
 }
@@ -168,6 +233,14 @@ summary:focus-visible {
   font-size: 17px;
   line-height: 24px;
   color: var(--text);
+}
+
+.campo-busca::-webkit-search-cancel-button {
+  display: none;
+}
+
+.linha-topo.aberta .busca-caixa {
+  padding-right: 2px;
 }
 
 .campo-busca:focus-visible {
@@ -211,7 +284,7 @@ summary:focus-visible {
   border: 1.5px solid var(--border);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
-  max-height: 320px;
+  max-height: min(320px, calc(var(--altura-visivel, 100vh) - 80px)); /* --altura-visivel: tela livre acima do teclado, medida no app.js */
   overflow-y: auto;
 }
 
@@ -232,6 +305,16 @@ summary:focus-visible {
 .sug-item:hover,
 .sug-item[aria-selected="true"] {
   background: var(--bg-soft);
+}
+
+.sug-local {
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.sug-local svg {
+  flex-shrink: 0;
 }
 
 .sug-textos {
@@ -267,6 +350,8 @@ summary:focus-visible {
 
 /* Filtros */
 .barra-filtros {
+  margin: 8px 12px 0;
+  flex-shrink: 0;
   display: flex;
   gap: 8px;
   overflow-x: auto;
@@ -297,10 +382,18 @@ summary:focus-visible {
   flex-shrink: 0;
 }
 
+/* Borda de 2 px: 1.5 px da pilula + sombra interna, para o tamanho nao mudar ao alternar */
 .pilula.ativa {
-  background: var(--text);
+  background: #e3e8ed;
   border-color: var(--text);
-  color: #ffffff;
+  color: var(--text);
+  box-shadow: inset 0 0 0 0.5px var(--text), var(--shadow-sm);
+}
+
+@media (max-resolution: 1.99dppx) {
+  .pilula.ativa {
+    box-shadow: inset 0 0 0 1px var(--text), var(--shadow-sm);
+  }
 }
 
 /* Mini formas acessiveis (circulo azul, losango vermelho, quadrado cinza) */
@@ -407,7 +500,7 @@ summary:focus-visible {
   box-shadow: 0 0 0 6px rgba(16, 24, 32, 0.22);
 }
 
-/* Acoes flutuantes no canto inferior direito */
+/* Zoom no canto inferior direito (so desktop) */
 .acoes-mapa {
   position: absolute;
   right: 12px;
@@ -436,12 +529,6 @@ summary:focus-visible {
   justify-content: center;
   cursor: pointer;
   box-shadow: var(--shadow-sm);
-}
-
-.btn-gps.ativo {
-  background: var(--text);
-  border-color: var(--text);
-  color: #ffffff;
 }
 
 /* Faixa inferior do estado */
@@ -506,6 +593,9 @@ summary:focus-visible {
   left: 0;
   right: 0;
   bottom: 0;
+  max-height: calc(100vh - 76px);
+  max-height: calc(100dvh - 76px);
+  overflow-y: auto;
   z-index: 600;
   background: var(--surface);
   border-top: 1.5px solid var(--border-soft);
@@ -793,7 +883,7 @@ summary:focus-visible {
 .toast {
   position: fixed;
   left: 50%;
-  bottom: 84px;
+  bottom: calc(var(--rodape, 67px) + 36px); /* acima do credito do mapa */
   transform: translateX(-50%);
   z-index: 950;
   background: var(--text);
@@ -815,8 +905,31 @@ summary:focus-visible {
     max-height: calc(100vh - 104px);
   }
 
+  .faixa-topo {
+    min-height: 56px;
+    padding: 6px 6px 6px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .linha-topo {
+    margin: 8px 0 0;
+  }
+
+  .barra-filtros {
+    margin: 8px 0 0;
+  }
+
+  .lista-sugestoes {
+    max-height: min(320px, calc(100vh - 160px));
+  }
+
   .ficha-ponto {
     position: static;
+    margin-top: 8px;
+    max-height: none;
+    min-height: 0;
     border: 1.5px solid var(--border);
     border-radius: var(--radius);
     box-shadow: var(--shadow);
@@ -854,10 +967,93 @@ summary:focus-visible {
     margin-bottom: 0 !important;
   }
 
+  .toast {
+    bottom: 84px;
+  }
+
   .folha-modal {
     bottom: auto;
     top: 50%;
     transform: translate(-50%, -50%);
     border-radius: 16px;
+  }
+}
+
+/* Celular: com a busca aberta (ou com a ficha aberta em tela baixa) a faixa do titulo sai de cena.
+   O h1 continua no leitor de tela. */
+@media (max-width: 899px) {
+  .painel-flutuante.busca-aberta .faixa-topo {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+
+  .painel-flutuante.busca-aberta .btn-sobre {
+    display: none;
+  }
+
+  .painel-flutuante.busca-aberta .linha-topo {
+    margin-top: max(12px, env(safe-area-inset-top, 0px));
+  }
+}
+
+@media (max-width: 899px) and (max-height: 520px) {
+  .painel-flutuante.ficha-aberta .faixa-topo {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+
+  .painel-flutuante.ficha-aberta .btn-sobre {
+    display: none;
+  }
+}
+
+/* Celular deitado: busca e filtros na mesma linha para sobrar mapa */
+@media (min-width: 560px) and (max-width: 899px) and (max-height: 520px) {
+  .painel-flutuante {
+    flex-flow: row wrap;
+    align-items: flex-start;
+  }
+
+  .faixa-topo {
+    flex: 0 0 100%;
+  }
+
+  .linha-topo {
+    flex: 1 0 280px;
+    margin-right: 0;
+  }
+
+  .barra-filtros {
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: calc(100% - 312px);
+    margin: 10px 12px 0 8px;
+  }
+
+  .painel-flutuante.busca-aberta .linha-topo,
+  .painel-flutuante.ficha-aberta .linha-topo {
+    flex-basis: calc(100% - 24px);
+    margin-right: 12px;
+  }
+}
+
+/* Telas de ate 359 px: a lupa sai para "Buscar praia" caber inteiro ao lado do botao */
+@media (max-width: 359px) {
+  .linha-topo:not(.aberta) .ico-busca {
+    display: none;
   }
 }
