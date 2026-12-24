@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f8fafc">
+  <title>Balneabilidade das Praias - Consulta Pública</title>
+  <meta name="description" content="Consulta leve e gratuita dos boletins oficiais de balneabilidade das praias, com lista por município, mapa interativo e faixa de 100 m para trechos impróprios.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Balneabilidade das Praias - Consulta Pública">
+  <meta property="og:description" content="Veja quais trechos de praia estão próprios ou impróprios para banho, com base nos boletins semanais oficiais do órgão ambiental.">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="container topo-inner">
+      <div class="topo-titulo-linha">
+        <h1>Balneabilidade das Praias</h1>
+        <label class="sr-only" for="seletor-estado">Selecionar estado</label>
+        <select id="seletor-estado" class="seletor-estado" aria-label="Selecionar estado"></select>
+      </div>
+      <p id="resumo-boletim" class="resumo-boletim">Carregando boletim oficial...</p>
+    </div>
+  </header>
+
+  <div id="banner-validade" class="banner-validade" role="status" hidden></div>
+
+  <nav class="controles" aria-label="Filtros e visualização">
+    <div class="container controles-inner">
+      <div class="barra-superior">
+        <div class="abas" role="tablist" aria-label="Modo de visualização">
+          <button id="aba-lista" class="aba ativa" role="tab" aria-selected="true" aria-controls="painel-lista" type="button">Lista</button>
+          <button id="aba-mapa" class="aba" role="tab" aria-selected="false" aria-controls="painel-mapa" type="button">Mapa</button>
+        </div>
+        <button id="btn-gps" class="btn-gps" type="button" aria-pressed="false">Perto de mim</button>
+      </div>
+
+      <div class="busca-linha">
+        <label class="sr-only" for="campo-busca">Buscar praia, rua ou município</label>
+        <input id="campo-busca" class="campo-busca" type="search" placeholder="Buscar praia, rua ou município" autocomplete="off">
+        <button id="btn-limpar-busca" class="btn-limpar" type="button" aria-label="Limpar busca" hidden>Limpar</button>
+      </div>
+
+      <div class="filtros" role="group" aria-label="Filtrar por situação">
+        <button class="pilula ativa" data-filtro="todas" type="button">Todas <span id="cnt-todas">0</span></button>
+        <button class="pilula pilula-imp" data-filtro="impropria" type="button">Impróprias <span id="cnt-imp">0</span></button>
+        <button class="pilula pilula-prop" data-filtro="propria" type="button">Próprias <span id="cnt-prop">0</span></button>
+        <button id="pilula-sem-dado" class="pilula pilula-sem" data-filtro="sem_dado" type="button" hidden>Sem dado <span id="cnt-sem">0</span></button>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <div id="aviso-link" class="container aviso-link" hidden></div>
+
+    <section id="painel-lista" class="container painel-lista" role="tabpanel" aria-labelledby="aba-lista">
+      <div id="lista-conteudo" class="lista-conteudo">
+        <p class="estado-vazio">Carregando pontos de coleta...</p>
+      </div>
+    </section>
+
+    <section id="painel-mapa" class="painel-mapa" role="tabpanel" aria-labelledby="aba-mapa" hidden>
+      <div id="mapa-status" class="mapa-status" hidden></div>
+      <div id="mapa-container" class="mapa-container" aria-label="Mapa de pontos de balneabilidade"></div>
+      <div id="legenda-mapa" class="legenda-mapa" aria-label="Legenda do mapa">
+        <span><i class="dot dot-prop" aria-hidden="true">✓</i> Própria</span>
+        <span><i class="dot dot-imp" aria-hidden="true">✕</i> Imprópria (100 m)</span>
+        <span id="leg-sem" hidden><i class="dot dot-sem" aria-hidden="true">?</i> Sem dado</span>
+      </div>
+    </section>
+  </main>
+
+  <aside id="ficha-ponto" class="ficha-ponto" role="dialog" aria-modal="false" aria-labelledby="ficha-titulo" hidden>
+    <div class="ficha-barra" aria-hidden="true"></div>
+    <div class="ficha-topo">
+      <div>
+        <span id="ficha-selo" class="selo"></span>
+        <h2 id="ficha-titulo"></h2>
+        <p id="ficha-local" class="ficha-local"></p>
+      </div>
+      <button id="ficha-fechar" class="ficha-fechar" type="button" aria-label="Fechar ficha">✕</button>
+    </div>
+    <p id="ficha-ref" class="ficha-ref"></p>
+    <p id="ficha-alerta-raio" class="ficha-alerta-raio" hidden></p>
+    <p id="ficha-meta" class="ficha-meta"></p>
+    <div class="ficha-acoes">
+      <a id="ficha-pdf" class="btn-acao btn-primario" href="#" target="_blank" rel="noopener noreferrer">PDF oficial</a>
+      <a id="ficha-rota" class="btn-acao" href="#" target="_blank" rel="noopener noreferrer">Como chegar</a>
+      <button id="ficha-compartilhar" class="btn-acao" type="button">Compartilhar</button>
+    </div>
+  </aside>
+
+  <footer class="rodape">
+    <div class="container">
+      <details id="sobre-detalhes" class="sobre-detalhes">
+        <summary>Sobre, metodologia e avisos</summary>
+        <div id="sobre-conteudo" class="sobre-conteudo"></div>
+      </details>
+      <p class="rodape-nota">Iniciativa independente e gratuita de utilidade pública. Os dados pertencem ao respectivo órgão ambiental oficial.</p>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="js/app.js" defer></script>
+</body>
+</html>

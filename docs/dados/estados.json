@@ -1,0 +1,20 @@
+{
+  "schema_versao": "1.0",
+  "padrao": "PB",
+  "estados": [
+    {
+      "uf": "PB",
+      "nome": "Paraíba",
+      "orgao": "SUDEMA",
+      "arquivo": "dados/pb_sudema.json",
+      "centro": [-7.05, -34.86],
+      "zoom": 9,
+      "ativo": true
+    }
+  ],
+  "em_breve": [
+    "Pernambuco - CPRH",
+    "Rio Grande do Norte - IDEMA",
+    "Alagoas - IMA"
+  ]
+}

@@ -1,0 +1,18 @@
+# PDFs originais pesados ficam apenas localmente
+boletins/**/*.pdf
+
+# Relatorios locais de conferencia visual
+revisao_*.html
+
+# Cache Python e temporarios
+**/__pycache__/
+*.pyc
+*.tmp
+.venv/
+venv/
+.DS_Store
+Thumbs.db
+
+# Configuracao deste computador (caminhos locais)
+config_local.bat
+tmp/
