@@ -1,0 +1,1632 @@
+{
+  "type": "FeatureCollection",
+  "name": "pb_sudema_pontos_v02",
+  "crs": {
+    "type": "name",
+    "properties": {
+      "name": "urn:ogc:def:crs:OGC:1.3:CRS84"
+    }
+  },
+  "metadata": {
+    "versao": "v02",
+    "data_geracao": "2026-12-24",
+    "fonte_base": "SUDEMA-PB Boletim 51/2026 (pranchas 1:10.000) + Planilha de Classificacao 44/2025 + OpenStreetMap",
+    "metodo": "Georreferenciamento das 33 pranchas oficiais do b51.pdf sobre malha viaria e linha de costa OSM, com conferencia visual de todas as pranchas",
+    "precisao_estimada": "aproximada (10 a 30 m em areas urbanas; 30 a 80 m em trechos rurais), sujeita a substituicao pelas coordenadas oficiais da SUDEMA via e-SIC",
+    "total_pontos": 62
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PB-01",
+        "estacao_sudema": "01.01",
+        "pagina_pdf": 2,
+        "municipio": "Mataraca",
+        "praia": "Barra do Guajú",
+        "referencia": "Divisa RN/PB",
+        "local_planilha_2025": "Em frente a desembocadura do Rio Guajú",
+        "metodo": "prancha_b51_georref_osm",
+        "feicao_osm": "Rio Guaju",
+        "dist_orig_costa_m": 0.0,
+        "confianca": "media",
+        "observacao": "Ajustado ao icone da prancha p02 (b51/2026) sobre trilhas e costa OSM; trecho rural com poucas vias (deslocamento 281 m da v01)",
+        "precisao": "aproximada",
+        "deslocamento_v01_m": 281
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.968126,
+          -6.490561
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PB-02",
+        "estacao_sudema": "01.00",
+        "pagina_pdf": 3,
+        "municipio": "Mataraca",
+        "praia": "Pavuna",
+        "referencia": "Lagoa da Pavuna",
+        "local_planilha_2025": "Em frente a Lagoa da Pavuna",
+        "metodo": "prancha_b51_georref_osm",
+        "feicao_osm": "Praia da Pavuna (OSM)",
+        "dist_orig_costa_m": 33.0,
+        "confianca": "media",
+        "observacao": "Ajustado ao icone da prancha p03 (b51/2026) sobre trilhas e costa OSM; trecho rural com poucas vias (deslocamento 929 m da v01)",
+        "precisao": "aproximada",
+        "deslocamento_v01_m": 929
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.966713,
+          -6.543884
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PB-03",
+        "estacao_sudema": "01.01A",
+        "pagina_pdf": 4,
+        "municipio": "Mataraca",
+        "praia": "Baleia",
+        "referencia": "Rua Valfredo Medeiro",
+        "local_planilha_2025": "No final do acesso à praia da Rua Valfredo Medeiros",
+        "metodo": "prancha_b51_georref_osm",
+        "feicao_osm": "Praia da Baleia (OSM)",
+        "dist_orig_costa_m": 18.1,
+        "confianca": "alta",
+        "observacao": "Ajustado ao icone da prancha p04 (b51/2026, escala 1.00x) sobre vias e costa OSM, conferido visualmente (deslocamento 204 m da v01)",
+        "precisao": "aproximada",
+        "deslocamento_v01_m": 204
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.966334,
+          -6.595585
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PB-04",
+        "estacao_sudema": "01.02",
+        "pagina_pdf": 4,
+        "municipio": "Mataraca",
+        "praia": "Barra de Camaratuba",
+        "referencia": "Foz do Rio Camaratuba",
+        "local_planilha_2025": "Foz do Rio Camaratuba",
+        "metodo": "prancha_b51_georref_osm",
+        "feicao_osm": "Rio Camaratuba",
+        "dist_orig_costa_m": 0.0,
+        "confianca": "alta",
+        "observacao": "Ajustado ao icone da prancha p04 (b51/2026, escala 1.00x) sobre vias e costa OSM, conferido visualmente (deslocamento 103 m da v01)",
+        "precisao": "aproximada",
+        "deslocamento_v01_m": 103
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.96553,
+          -6.601892
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PB-05",
+        "estacao_sudema": "02.00A",
+        "pagina_pdf": 5,
+        "municipio": "Baía da Traição",
+        "praia": "Tambá",
+        "referencia": "PB-008",
+        "local_planilha_2025": "Final do acesso à praia na Aldeia Galego",
+        "metodo": "prancha_b51_georref_osm",
+        "feicao_osm": "Aldeia do Galego (projecao costa)",
+        "dist_orig_costa_m": 0.0,
+        "confianca": "alta",
+        "observacao": "Ajustado ao icone da prancha p05 (b51/2026, escala 1.00x) sobre vias e costa OSM, conferido visualmente (deslocamento 1123 m da v01)",
+        "precisao": "aproximada",
+        "deslocamento_v01_m": 1123
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.95631,
+          -6.664225
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PB-06",
+        "estacao_sudema": "02.01",
+        "pagina_pdf": 5,
+        "municipio": "Baía da Traição",
+        "praia": "Praia do Forte",
+        "referencia": "Rua Matias Freire",
+        "local_planilha_2025": "No final da Rua Don Pedro II",
+        "metodo": "prancha_b51_georref_osm",
+        "feicao_osm": "Rua Matias Freire",
+        "dist_orig_costa_m": 119.7,
+        "confianca": "alta",
+        "observacao": "Ajustado ao icone da prancha p05 (b51/2026, escala 1.00x) sobre vias e costa OSM, conferido visualmente (deslocamento 1061 m da v01)",
+        "precisao": "aproximada",
+        "deslocamento_v01_m": 1061
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.952931,
+          -6.673112
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PB-07",
+        "estacao_sudema": "02.02",
+        "pagina_pdf": 6,
+        "municipio": "Baía da Traição",
+        "praia": "Baía da Traição",
+        "referencia": "Final da Rua Osvaldo Trigueiro",
+        "local_planilha_2025": "No final da Rua Siqueira Campos",
+        "metodo": "prancha_b51_georref_osm",
+        "feicao_osm": "Rua Osvaldo Trigueiro",
+        "dist_orig_costa_m": 84.0,
+        "confianca": "alta",
+        "observacao": "Ajustado ao icone da prancha p06 (b51/2026, escala 1.00x) sobre vias e costa OSM, conferido visualmente (deslocamento 53 m da v01)",
+        "precisao": "aproximada",
+        "deslocamento_v01_m": 53
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.933593,
+          -6.68801
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PB-08",
+        "estacao_sudema": "02.03",
+        "pagina_pdf": 6,
+        "municipio": "Baía da Traição",
+        "praia": "Trincheiras",
+        "referencia": "Próximo a Barreira de Corais da Praia de Baía da Traição",
+        "local_planilha_2025": "No final da Rua José Edmilson de Medeiros",
+        "metodo": "prancha_b51_georref_osm",
+        "feicao_osm": "Rua Siqueira Campos / Trincheiras",
+        "dist_orig_costa_m": 0.0,
+        "confianca": "alta",
+        "observacao": "Ajustado ao icone da prancha p06 (b51/2026, escala 1.00x) sobre vias e costa OSM, conferido visualmente (deslocamento 45 m da v01)",
+        "precisao": "aproximada",
+        "deslocamento_v01_m": 45
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.931007,
+          -6.69051
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PB-09",
+        "estacao_sudema": "02.04",
+        "pagina_pdf": 6,
+        "municipio": "Baía da Traição",
+        "praia": "Acajutibiró",
+        "referencia": "Rua da Prainha",
+        "local_planilha_2025": "No final da Rua Projetada Seis",
+        "metodo": "prancha_b51_georref_osm",
+        "feicao_osm": "Aldeia Acajutibiro",
+        "dist_orig_costa_m": 154.9,
+        "confianca": "alta",
+        "observacao": "Ajustado ao icone da prancha p06 (b51/2026, escala 1.00x) sobre vias e costa OSM, conferido visualmente (deslocamento 848 m da v01)",
+        "precisao": "aproximada",
+        "deslocamento_v01_m": 848
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.933834,
+          -6.697746
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PB-10",
+        "estacao_sudema": "03.01",
+        "pagina_pdf": 7,
+        "municipio": "Rio Tinto",
+        "praia": "Barra de Mamanguape",
+        "referencia": "Rua Pôr do Sol",
+        "local_planilha_2025": "Foz do rio Mamanguape",
+        "metodo": "prancha_b51_georref_osm",
+        "feicao_osm": "Rio Mamanguape",
+        "dist_orig_costa_m": 0.0,
+        "confianca": "alta",
+        "observacao": "Ajustado ao icone da prancha p07 (b51/2026, escala 1.00x) sobre vias e costa OSM, conferido visualmente (deslocamento 3470 m da v01)",
+        "precisao": "aproximada",
+        "deslocamento_v01_m": 3470
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.91503,
+          -6.795835
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PB-11",
+        "estacao_sudema": "03.02",
+        "pagina_pdf": 7,
+        "municipio": "Rio Tinto",
+        "praia": "Praia de Campina",
+        "referencia": "PB 008",
+        "local_planilha_2025": "No final da PB 008",
+        "metodo": "prancha_b51_georref_osm",
+        "feicao_osm": "Praia de Campina",
+        "dist_orig_costa_m": 248.0,
+        "confianca": "alta",
+        "observacao": "Ajustado ao icone da prancha p07 (b51/2026, escala 1.00x) sobre vias e costa OSM, conferido visualmente (deslocamento 500 m da v01)",
+        "precisao": "aproximada",
+        "deslocamento_v01_m": 500
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.91357,
+          -6.811947
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PB-12",
+        "estacao_sudema": "03.03",
+        "pagina_pdf": 8,
+        "municipio": "Rio Tinto",
+        "praia": "Praia de Oiteiro",
+        "referencia": "PB 008",
+        "local_planilha_2025": "Trechos próximos a foz do Rio Miriri",
+        "metodo": "prancha_b51_georref_osm",
+        "feicao_osm": "Rio Miriri",
+        "dist_orig_costa_m": 0.0,
+        "confianca": "alta",
+        "observacao": "Ajustado ao icone da prancha p08 (b51/2026, escala 1.00x) sobre vias e costa OSM, conferido visualmente (deslocamento 4002 m da v01)",
+        "precisao": "aproximada",
+        "deslocamento_v01_m": 4002
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.909734,
+          -6.833437
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PB-13",
+        "estacao_sudema": "04.00",
+        "pagina_pdf": 9,
+        "municipio": "Lucena",
+        "praia": "Bonsucesso",
+        "referencia": "Rua Mariano de Souza Falcão",
+        "local_planilha_2025": "No final da Rua Mariano de Souza Falcão",
+        "metodo": "prancha_b51_georref_osm",
+        "feicao_osm": "Rua Mariano de Souza Falcão",
+        "dist_orig_costa_m": 136.3,
+        "confianca": "alta",
+        "observacao": "Ajustado ao icone da prancha p09 (b51/2026, escala 1.00x) sobre vias e costa OSM, conferido visualmente (deslocamento 158 m da v01)",
+        "precisao": "aproximada",
+        "deslocamento_v01_m": 158
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.884186,
+          -6.887246
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PB-14",
+        "estacao_sudema": "04.01",
+        "pagina_pdf": 9,
+        "municipio": "Lucena",
+        "praia": "Lucena",
+        "referencia": "Rua Otávio M. Falcão",
+        "local_planilha_2025": "Em frente a desembocadura do Riacho Bonsucesso",
+        "metodo": "prancha_b51_georref_osm",
+        "feicao_osm": "Rua Otavio Monteiro Falcão",
+        "dist_orig_costa_m": 94.4,
+        "confianca": "alta",
+        "observacao": "Ajustado ao icone da prancha p09 (b51/2026, escala 1.00x) sobre vias e costa OSM, conferido visualmente (deslocamento 247 m da v01)",
+        "precisao": "aproximada",
+        "deslocamento_v01_m": 247
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.875816,
+          -6.893897
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PB-15",
+        "estacao_sudema": "04.01A",
+        "pagina_pdf": 10,
+        "municipio": "Lucena",
+        "praia": "Ponta de Lucena",
+        "referencia": "Rua Eugênio de Souza Falcão",
+        "local_planilha_2025": "Na desembocadura da Camboa em Ponta de Lucena",
+        "metodo": "prancha_b51_georref_osm",
+        "feicao_osm": "Rua Eugenio de Souza Falção",
+        "dist_orig_costa_m": 143.4,
+        "confianca": "alta",
+        "observacao": "Ajustado ao icone da prancha p10 (b51/2026, escala 1.00x) sobre vias e costa OSM, conferido visualmente (deslocamento 2133 m da v01)",
+        "precisao": "aproximada",
+        "deslocamento_v01_m": 2133
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.861353,
+          -6.899716
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PB-16",
+        "estacao_sudema": "04.01B",
+        "pagina_pdf": 11,
+        "municipio": "Lucena",
+        "praia": "Gameleira",
+        "referencia": "Rua Porfírio Guedes Lucena",
+        "local_planilha_2025": "Em frente a desembocadura do Riacho Araçá",
+        "metodo": "prancha_b51_georref_osm",
+        "feicao_osm": "Rua Porfilnio Guedes (OSM)",
+        "dist_orig_costa_m": 0.0,
+        "confianca": "alta",
+        "observacao": "Ajustado ao icone da prancha p11 (b51/2026, escala 1.00x) sobre vias e costa OSM, conferido visualmente (deslocamento 604 m da v01)",
+        "precisao": "aproximada",
+        "deslocamento_v01_m": 604
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.863642,
+          -6.920799
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PB-17",
+        "estacao_sudema": "04.01C",
+        "pagina_pdf": 11,
+        "municipio": "Lucena",
+        "praia": "Fagundes",
+        "referencia": "Rua Gilberto da São Patrício",
+        "local_planilha_2025": "No final da Travessa São José",
+        "metodo": "prancha_b51_georref_osm",
+        "feicao_osm": "Rua Gilberto da S Patricio",
+        "dist_orig_costa_m": 106.1,
+        "confianca": "alta",
+        "observacao": "Ajustado ao icone da prancha p11 (b51/2026, escala 1.00x) sobre vias e costa OSM, conferido visualmente (deslocamento 46 m da v01)",
+        "precisao": "aproximada",
+        "deslocamento_v01_m": 46
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.865505,
+          -6.93917
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PB-18",
+        "estacao_sudema": "04.02",
+        "pagina_pdf": 12,
+        "municipio": "Lucena",
+        "praia": "Costinha",
+        "referencia": "Rua Santo Antônio",
+        "local_planilha_2025": "No final da Rua Ubiratan Galvão",
+        "metodo": "prancha_b51_georref_osm",
+        "feicao_osm": "Vila Santo Antônio",
+        "dist_orig_costa_m": 261.5,
+        "confianca": "alta",
+        "observacao": "Ajustado ao icone da prancha p12 (b51/2026, escala 1.00x) sobre vias e costa OSM, conferido visualmente (deslocamento 345 m da v01)",
+        "precisao": "aproximada",
+        "deslocamento_v01_m": 345
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.855231,
+          -6.964685
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PB-19",
+        "estacao_sudema": "05.01",
+        "pagina_pdf": 13,
+        "municipio": "Cabedelo",
+        "praia": "Miramar",
+        "referencia": "Rua da Onda",
+        "local_planilha_2025": "No final da Av. Cassiano da Cunha Nóbrega",
+        "metodo": "prancha_b51_georref_osm",
+        "feicao_osm": "Avenida Cassiano da Cunha Nóbrega",
+        "dist_orig_costa_m": 24.2,
+        "confianca": "alta",
+        "observacao": "Ajustado ao icone da prancha p13 (b51/2026, escala 1.00x) sobre vias e costa OSM, conferido visualmente (deslocamento 748 m da v01)",
+        "precisao": "aproximada",
+        "deslocamento_v01_m": 748
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.833603,
+          -6.964696
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PB-20",
+        "estacao_sudema": "05.02",
+        "pagina_pdf": 13,
+        "municipio": "Cabedelo",
+        "praia": "Ponta de Mato",
+        "referencia": "Avenida Oceano Atlântico",
+        "local_planilha_2025": "No final da Rua Nossa senhora dos Navegantes",
+        "metodo": "prancha_b51_georref_osm",
+        "feicao_osm": "Rua Nossa Senhora dos Navegantes",
+        "dist_orig_costa_m": 0.0,
+        "confianca": "alta",
+        "observacao": "Ajustado ao icone da prancha p13 (b51/2026, escala 1.00x) sobre vias e costa OSM, conferido visualmente (deslocamento 17 m da v01)",
+        "precisao": "aproximada",
+        "deslocamento_v01_m": 17
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.828279,
+          -6.971071
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PB-21",
+        "estacao_sudema": "05.02A",
+        "pagina_pdf": 13,
+        "municipio": "Cabedelo",
+        "praia": "Formosa",
+        "referencia": "Rua Joarez Távora",
+        "local_planilha_2025": "No final da Rua Monsenhor José Coutinho da silva",
+        "metodo": "prancha_b51_georref_osm",
+        "feicao_osm": "Rua Monsenhor José Coutinho da Silva",
+        "dist_orig_costa_m": 33.4,
+        "confianca": "alta",
+        "observacao": "Ajustado ao icone da prancha p13 (b51/2026, escala 1.00x) sobre vias e costa OSM, conferido visualmente (deslocamento 639 m da v01)",
+        "precisao": "aproximada",
+        "deslocamento_v01_m": 639
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.827417,
+          -6.978869
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PB-22",
+        "estacao_sudema": "05.02B",
+        "pagina_pdf": 14,
+        "municipio": "Cabedelo",
+        "praia": "Areia Dourada",
+        "referencia": "Rua Zilda Pessoa Barredo",
+        "local_planilha_2025": "No final da Rua Projetada",
+        "metodo": "prancha_b51_georref_osm",
+        "feicao_osm": "Rua Zilda Pessoa Barreto",
+        "dist_orig_costa_m": 0.1,
+        "confianca": "alta",
+        "observacao": "Ajustado ao icone da prancha p14 (b51/2026, escala 1.00x) sobre vias e costa OSM, conferido visualmente (deslocamento 433 m da v01)",
+        "precisao": "aproximada",
+        "deslocamento_v01_m": 433
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.826409,
+          -6.994974
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PB-23",
+        "estacao_sudema": "05.03",
+        "pagina_pdf": 14,
+        "municipio": "Cabedelo",
+        "praia": "Camboinha",
+        "referencia": "Rua Maria Fernandes Viana",
+        "local_planilha_2025": "No final da Rua Benício de Oliveira",
+        "metodo": "prancha_b51_georref_osm",
+        "feicao_osm": "Rua Benício de Oliveira Lima",
+        "dist_orig_costa_m": 98.4,
+        "confianca": "alta",
+        "observacao": "Ajustado ao icone da prancha p14 (b51/2026, escala 1.00x) sobre vias e costa OSM, conferido visualmente (deslocamento 166 m da v01)",
+        "precisao": "aproximada",
+        "deslocamento_v01_m": 166
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.827444,
+          -7.01276
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PB-24",
+        "estacao_sudema": "05.04",
+        "pagina_pdf": 15,
+        "municipio": "Cabedelo",
+        "praia": "Poço",
+        "referencia": "Rua Santa Cavalcante",
+        "local_planilha_2025": "No final da Rua Santa Cavalcante",
+        "metodo": "prancha_b51_georref_osm",
+        "feicao_osm": "Rua Santa Cavalcante",
+        "dist_orig_costa_m": 86.9,
+        "confianca": "alta",
+        "observacao": "Ajustado ao icone da prancha p15 (b51/2026, escala 1.00x) sobre vias e costa OSM, conferido visualmente (deslocamento 106 m da v01)",
+        "precisao": "aproximada",
+        "deslocamento_v01_m": 106
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.829672,
+          -7.025529
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PB-25",
+        "estacao_sudema": "05.04A",
+        "pagina_pdf": 15,
+        "municipio": "Cabedelo",
+        "praia": "Ponta de Campina",
+        "referencia": "Rua Henrique Siqueira",
+        "local_planilha_2025": "Em frente a galeria de águas pluviais",
+        "metodo": "prancha_b51_georref_osm",
+        "feicao_osm": "Rua Henrique Siqueira",
+        "dist_orig_costa_m": 111.3,
+        "confianca": "alta",
+        "observacao": "Ajustado ao icone da prancha p15 (b51/2026, escala 1.00x) sobre vias e costa OSM, conferido visualmente (deslocamento 53 m da v01)",
+        "precisao": "aproximada",
+        "deslocamento_v01_m": 53
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.830764,
+          -7.032203
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PB-26",
+        "estacao_sudema": "05.05",
+        "pagina_pdf": 16,
+        "municipio": "Cabedelo",
+        "praia": "Intermares",
+        "referencia": "Avenida Mar Vermelho",
+        "local_planilha_2025": "Em frente ao Maceió de intermares",
+        "metodo": "prancha_b51_georref_osm",
+        "feicao_osm": "Avenida Mar Vermelho",
+        "dist_orig_costa_m": 86.5,
+        "confianca": "alta",
+        "observacao": "Ajustado ao icone da prancha p16 (b51/2026, escala 1.00x) sobre vias e costa OSM, conferido visualmente (deslocamento 63 m da v01)",
+        "precisao": "aproximada",
+        "deslocamento_v01_m": 63
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.841321,
+          -7.046077
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PB-27",
+        "estacao_sudema": "06.01",
+        "pagina_pdf": 17,
+        "municipio": "João Pessoa",
+        "praia": "Bessa I",
+        "referencia": "Avenida Arthur Monteiro de Paiva",
+        "local_planilha_2025": "Em frente a desembocadura do Maceió do Bessa",
+        "metodo": "prancha_b51_georref_osm",
+        "feicao_osm": "Avenida Arthur Monteiro de Paiva",
+        "dist_orig_costa_m": 103.8,
+        "confianca": "alta",
+        "observacao": "Ajustado ao icone da prancha p17 (b51/2026, escala 1.00x) sobre vias e costa OSM, conferido visualmente (deslocamento 476 m da v01)",
+        "precisao": "aproximada",
+        "deslocamento_v01_m": 476
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.83881,
+          -7.065745
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PB-28",
+        "estacao_sudema": "06.01.1",
+        "pagina_pdf": 17,
+        "municipio": "João Pessoa",
+        "praia": "Bessa",
+        "referencia": "Rua Severino Nicolau de Melo",
+        "local_planilha_2025": "No final da Rua Dr. Abel Beltrão",
+        "metodo": "prancha_b51_georref_osm",
+        "feicao_osm": "Rua Doutor Abel Beltrão",
+        "dist_orig_costa_m": 50.8,
+        "confianca": "alta",
+        "observacao": "Ajustado ao icone da prancha p17 (b51/2026, escala 1.00x) sobre vias e costa OSM, conferido visualmente (deslocamento 211 m da v01)",
+        "precisao": "aproximada",
+        "deslocamento_v01_m": 211
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.829276,
+          -7.074758
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PB-29",
+        "estacao_sudema": "06.01A",
+        "pagina_pdf": 18,
+        "municipio": "João Pessoa",
+        "praia": "Bessa II",
+        "referencia": "Rua Antônio Batista de Araújo",
+        "local_planilha_2025": "Final da Av. Gov. Flávio Ribeiro Coutinho",
+        "metodo": "prancha_b51_georref_osm",
+        "feicao_osm": "Avenida Governador Flavio Ribeiro Coutinho",
+        "dist_orig_costa_m": 0.0,
+        "confianca": "alta",
+        "observacao": "Ajustado ao icone da prancha p18 (b51/2026, escala 1.00x) sobre vias e costa OSM, conferido visualmente (deslocamento 340 m da v01)",
+        "precisao": "aproximada",
+        "deslocamento_v01_m": 340
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.833596,
+          -7.09397
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PB-30",
+        "estacao_sudema": "06.02B3",
+        "pagina_pdf": 19,
+        "municipio": "João Pessoa",
+        "praia": "Manaíra",
+        "referencia": "Avenida João Maurício",
+        "local_planilha_2025": "Em frente ao N° 1461 da Av. João Maurício",
+        "metodo": "prancha_b51_georref_osm",
+        "feicao_osm": "Av. Joao Mauricio (trecho norte / n 1461)",
+        "dist_orig_costa_m": 0.0,
+        "confianca": "alta",
+        "observacao": "Ajustado ao icone da prancha p19 (b51/2026, escala 1.00x) sobre vias e costa OSM, conferido visualmente (deslocamento 100 m da v01)",
+        "precisao": "aproximada",
+        "deslocamento_v01_m": 100
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.831846,
+          -7.09927
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PB-31",
+        "estacao_sudema": "06.02B",
+        "pagina_pdf": 19,
+        "municipio": "João Pessoa",
+        "praia": "Manaíra",
+        "referencia": "Avenida Manoel Moraes",
+        "local_planilha_2025": "Em frente a quadra de Manaíra",
+        "metodo": "prancha_b51_georref_osm",
+        "feicao_osm": "Avenida Manoel Morais",
+        "dist_orig_costa_m": 0.0,
+        "confianca": "alta",
+        "observacao": "Ajustado ao icone da prancha p19 (b51/2026, escala 1.00x) sobre vias e costa OSM, conferido visualmente (deslocamento 37 m da v01)",
+        "precisao": "aproximada",
+        "deslocamento_v01_m": 37
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.82805,
+          -7.104947
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PB-32",
+        "estacao_sudema": "06.02C1",
+        "pagina_pdf": 19,
+        "municipio": "João Pessoa",
+        "praia": "Manaíra",
+        "referencia": "Rua Geraldo Costa",
+        "local_planilha_2025": "Em frente ao N° 315 da Av. João Maurício",
+        "metodo": "prancha_b51_georref_osm",
+        "feicao_osm": "Av. Joao Mauricio 315 / Rua Geraldo Costa",
+        "dist_orig_costa_m": 81.7,
+        "confianca": "alta",
+        "observacao": "Ajustado ao icone da prancha p19 (b51/2026, escala 1.00x) sobre vias e costa OSM, conferido visualmente (deslocamento 33 m da v01)",
+        "precisao": "aproximada",
+        "deslocamento_v01_m": 33
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.825451,
+          -7.107447
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PB-33",
+        "estacao_sudema": "06.02C",
+        "pagina_pdf": 19,
+        "municipio": "João Pessoa",
+        "praia": "Manaíra / Tambaú",
+        "referencia": "Avenida Senador Ruy Carneiro",
+        "local_planilha_2025": "No final da Av. Ruy Carneiro",
+        "metodo": "prancha_b51_georref_osm",
+        "feicao_osm": "Avenida Senador Ruy Carneiro",
+        "dist_orig_costa_m": 75.5,
+        "confianca": "alta",
+        "observacao": "Ajustado ao icone da prancha p19 (b51/2026, escala 1.00x) sobre vias e costa OSM, conferido visualmente (deslocamento 33 m da v01)",
+        "precisao": "aproximada",
+        "deslocamento_v01_m": 33
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.823231,
+          -7.109258
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PB-34",
+        "estacao_sudema": "06.03A",
+        "pagina_pdf": 19,
+        "municipio": "João Pessoa",
+        "praia": "Tambaú",
+        "referencia": "Rua José Augusto Trindade",
+        "local_planilha_2025": "Em frente ao busto de Tamandaré",
+        "metodo": "prancha_b51_georref_osm",
+        "feicao_osm": "Busto de Tamandare",
+        "dist_orig_costa_m": 93.2,
+        "confianca": "alta",
+        "observacao": "Ajustado ao icone da prancha p19 (b51/2026, escala 1.00x) sobre vias e costa OSM, conferido visualmente (deslocamento 62 m da v01)",
+        "precisao": "aproximada",
+        "deslocamento_v01_m": 62
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.822299,
+          -7.119029
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PB-35",
+        "estacao_sudema": "06.04A",
+        "pagina_pdf": 20,
+        "municipio": "João Pessoa",
+        "praia": "Cabo Branco",
+        "referencia": "Avenida Monsenhor Odilon Coutinho",
+        "local_planilha_2025": "No final da Av. Monsenhor Odilon Coutinho",
+        "metodo": "prancha_b51_georref_osm",
+        "feicao_osm": "Avenida Monsenhor Odilon Coutinho",
+        "dist_orig_costa_m": 125.1,
+        "confianca": "alta",
+        "observacao": "Ajustado ao icone da prancha p20 (b51/2026, escala 1.04x) sobre vias e costa OSM, conferido visualmente (deslocamento 91 m da v01)",
+        "precisao": "aproximada",
+        "deslocamento_v01_m": 91
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.823557,
+          -7.12473
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PB-36",
+        "estacao_sudema": "06.04.1A",
+        "pagina_pdf": 20,
+        "municipio": "João Pessoa",
+        "praia": "Cabo Branco",
+        "referencia": "Avenida Cabo Branco (Trecho Norte)",
+        "local_planilha_2025": "No final da Rua Gregorio Pessoa de Oliveira",
+        "metodo": "prancha_b51_georref_osm",
+        "feicao_osm": "Rua Gregorio Pessoa de Oliveira",
+        "dist_orig_costa_m": 0.0,
+        "confianca": "alta",
+        "observacao": "Ajustado ao icone da prancha p20 (b51/2026, escala 1.04x) sobre vias e costa OSM, conferido visualmente (deslocamento 286 m da v01)",
+        "precisao": "aproximada",
+        "deslocamento_v01_m": 286
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.820555,
+          -7.134533
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PB-37",
+        "estacao_sudema": "06.04B",
+        "pagina_pdf": 20,
+        "municipio": "João Pessoa",
+        "praia": "Cabo Branco",
+        "referencia": "Rua Áurea",
+        "local_planilha_2025": "No final da Rua Áurea",
+        "metodo": "prancha_b51_georref_osm",
+        "feicao_osm": "Rua Áurea",
+        "dist_orig_costa_m": 78.9,
+        "confianca": "alta",
+        "observacao": "Ajustado ao icone da prancha p20 (b51/2026, escala 1.04x) sobre vias e costa OSM, conferido visualmente (deslocamento 101 m da v01)",
+        "precisao": "aproximada",
+        "deslocamento_v01_m": 101
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.815482,
+          -7.14151
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PB-38",
+        "estacao_sudema": "06.04C",
+        "pagina_pdf": 20,
+        "municipio": "João Pessoa",
+        "praia": "Cabo Branco",
+        "referencia": "Avenida Cabo Branco (Trecho Sul)",
+        "local_planilha_2025": "Em frente a rotatória do Cabo Branco",
+        "metodo": "prancha_b51_georref_osm",
+        "feicao_osm": "Avenida Cabo Branco (Rotatoria / Trecho Sul)",
+        "dist_orig_costa_m": 0.0,
+        "confianca": "alta",
+        "observacao": "Ajustado ao icone da prancha p20 (b51/2026, escala 1.04x) sobre vias e costa OSM, conferido visualmente (deslocamento 444 m da v01)",
+        "precisao": "aproximada",
+        "deslocamento_v01_m": 444
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.809369,
+          -7.146292
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PB-39",
+        "estacao_sudema": "06.05A",
+        "pagina_pdf": 21,
+        "municipio": "João Pessoa",
+        "praia": "Seixas",
+        "referencia": "Rua dos Pescadores",
+        "local_planilha_2025": "Em frente a galeria de águas pluviais",
+        "metodo": "prancha_b51_georref_osm",
+        "feicao_osm": "Mirante Farol do Cabo Branco / Ponta do Seixas",
+        "dist_orig_costa_m": 0.0,
+        "confianca": "alta",
+        "observacao": "Ajustado ao icone da prancha p21 (b51/2026, escala 1.00x) sobre vias e costa OSM, conferido visualmente (deslocamento 310 m da v01)",
+        "precisao": "aproximada",
+        "deslocamento_v01_m": 310
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.794967,
+          -7.151228
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PB-40",
+        "estacao_sudema": "06.05",
+        "pagina_pdf": 21,
+        "municipio": "João Pessoa",
+        "praia": "Seixas",
+        "referencia": "Rua das Jangadas",
+        "local_planilha_2025": "No final da Av. das Falésias",
+        "metodo": "prancha_b51_georref_osm",
+        "feicao_osm": "Rua das Jangadas",
+        "dist_orig_costa_m": 0.0,
+        "confianca": "alta",
+        "observacao": "Ajustado ao icone da prancha p21 (b51/2026, escala 1.00x) sobre vias e costa OSM, conferido visualmente (deslocamento 15 m da v01)",
+        "precisao": "aproximada",
+        "deslocamento_v01_m": 15
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.793368,
+          -7.154313
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PB-41",
+        "estacao_sudema": "06.06",
+        "pagina_pdf": 22,
+        "municipio": "João Pessoa",
+        "praia": "Penha",
+        "referencia": "Rua Ver. Mario Torres de Andrade",
+        "local_planilha_2025": "Em frente a desembocadura do Rio Cabelo",
+        "metodo": "prancha_b51_georref_osm",
+        "feicao_osm": "Rio Cabelo",
+        "dist_orig_costa_m": 0.0,
+        "confianca": "alta",
+        "observacao": "Ajustado ao icone da prancha p22 (b51/2026, escala 1.00x) sobre vias e costa OSM, conferido visualmente (deslocamento 310 m da v01)",
+        "precisao": "aproximada",
+        "deslocamento_v01_m": 310
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.794904,
+          -7.160282
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PB-42",
+        "estacao_sudema": "06.06A",
+        "pagina_pdf": 22,
+        "municipio": "João Pessoa",
+        "praia": "Penha",
+        "referencia": "Avenida Praia dos Pescadores",
+        "local_planilha_2025": "Em frente a desembocadura do Rio Aratu",
+        "metodo": "prancha_b51_georref_osm",
+        "feicao_osm": "Foz do Rio Aratu",
+        "dist_orig_costa_m": 0.0,
+        "confianca": "alta",
+        "observacao": "Ajustado ao icone da prancha p22 (b51/2026, escala 1.00x) sobre vias e costa OSM, conferido visualmente (deslocamento 1255 m da v01)",
+        "precisao": "aproximada",
+        "deslocamento_v01_m": 1255
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.795479,
+          -7.169444
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PB-43",
+        "estacao_sudema": "06.07A",
+        "pagina_pdf": 23,
+        "municipio": "João Pessoa",
+        "praia": "Jacarapé",
+        "referencia": "Rua Manoel Candido Soares",
+        "local_planilha_2025": "Ao final da Rua Manoel Cândido Soares",
+        "metodo": "prancha_b51_georref_osm",
+        "feicao_osm": "Rua Manoel Cândido Soares",
+        "dist_orig_costa_m": 20.6,
+        "confianca": "alta",
+        "observacao": "Ajustado ao icone da prancha p23 (b51/2026, escala 1.00x) sobre vias e costa OSM, conferido visualmente (deslocamento 32 m da v01)",
+        "precisao": "aproximada",
+        "deslocamento_v01_m": 32
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.798046,
+          -7.199223
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PB-44",
+        "estacao_sudema": "06.07",
+        "pagina_pdf": 23,
+        "municipio": "João Pessoa",
+        "praia": "Arraial",
+        "referencia": "Rua Geovane de Souza Cavalcanti",
+        "local_planilha_2025": "Em frente a desembocadura do Rio Cuiá",
+        "metodo": "prancha_b51_georref_osm",
+        "feicao_osm": "Rio Cuiá",
+        "dist_orig_costa_m": 0.0,
+        "confianca": "alta",
+        "observacao": "Ajustado ao icone da prancha p23 (b51/2026, escala 1.00x) sobre vias e costa OSM, conferido visualmente (deslocamento 752 m da v01)",
+        "precisao": "aproximada",
+        "deslocamento_v01_m": 752
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.803545,
+          -7.212731
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PB-45",
+        "estacao_sudema": "06.08",
+        "pagina_pdf": 23,
+        "municipio": "João Pessoa",
+        "praia": "Praia do Sol",
+        "referencia": "Rua Francisca Edite Fernandes Moreira",
+        "local_planilha_2025": "Em frente a desembocadura do Riacho Camurupim",
+        "metodo": "prancha_b51_georref_osm",
+        "feicao_osm": "Rua Francisca Edite Fernandes Moreira",
+        "dist_orig_costa_m": 24.0,
+        "confianca": "alta",
+        "observacao": "Ajustado ao icone da prancha p23 (b51/2026, escala 1.00x) sobre vias e costa OSM, conferido visualmente (deslocamento 204 m da v01)",
+        "precisao": "aproximada",
+        "deslocamento_v01_m": 204
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.804074,
+          -7.21616
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PB-46",
+        "estacao_sudema": "06.09",
+        "pagina_pdf": 24,
+        "municipio": "João Pessoa",
+        "praia": "Barra do Gramame",
+        "referencia": "Rua Gutemberg de Souza",
+        "local_planilha_2025": "Em frente a desembocadura do Rio Gramame",
+        "metodo": "prancha_b51_georref_osm",
+        "feicao_osm": "rua Gutemberg de Souza",
+        "dist_orig_costa_m": 111.5,
+        "confianca": "alta",
+        "observacao": "Ajustado ao icone da prancha p24 (b51/2026, escala 1.00x) sobre vias e costa OSM, conferido visualmente (deslocamento 602 m da v01)",
+        "precisao": "aproximada",
+        "deslocamento_v01_m": 602
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.805122,
+          -7.237716
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PB-47",
+        "estacao_sudema": "07.00A",
+        "pagina_pdf": 25,
+        "municipio": "Conde",
+        "praia": "Praia do Amor",
+        "referencia": "Acesso à Praia do Amor",
+        "local_planilha_2025": "Em frente a desembocadura do Rio Gurugi",
+        "metodo": "prancha_b51_georref_osm",
+        "feicao_osm": "Acesso a praia",
+        "dist_orig_costa_m": 24.6,
+        "confianca": "alta",
+        "observacao": "Ajustado ao icone da prancha p25 (b51/2026, escala 1.00x) sobre vias e costa OSM, conferido visualmente (deslocamento 286 m da v01)",
+        "precisao": "aproximada",
+        "deslocamento_v01_m": 286
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.801943,
+          -7.273932
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PB-48",
+        "estacao_sudema": "07.01",
+        "pagina_pdf": 25,
+        "municipio": "Conde",
+        "praia": "Jacumã",
+        "referencia": "Rua Dez de Janeiro Balneário",
+        "local_planilha_2025": "Em frente a desembocadura do maceió de Jacumã",
+        "metodo": "prancha_b51_georref_osm",
+        "feicao_osm": "Jacuma / Maceio de Jacuma",
+        "dist_orig_costa_m": 0.0,
+        "confianca": "alta",
+        "observacao": "Ajustado ao icone da prancha p25 (b51/2026, escala 1.00x) sobre vias e costa OSM, conferido visualmente (deslocamento 22 m da v01)",
+        "precisao": "aproximada",
+        "deslocamento_v01_m": 22
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.800159,
+          -7.285652
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PB-49",
+        "estacao_sudema": "07.00",
+        "pagina_pdf": 26,
+        "municipio": "Conde",
+        "praia": "Carapibús",
+        "referencia": "Avenida Beira Mar",
+        "local_planilha_2025": "No final da Rua Maria Carmelita Vasconselos",
+        "metodo": "prancha_b51_georref_osm",
+        "feicao_osm": "Sereia de Carapibus",
+        "dist_orig_costa_m": 177.7,
+        "confianca": "alta",
+        "observacao": "Ajustado ao icone da prancha p26 (b51/2026, escala 1.00x) sobre vias e costa OSM, conferido visualmente (deslocamento 801 m da v01)",
+        "precisao": "aproximada",
+        "deslocamento_v01_m": 801
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.801067,
+          -7.297199
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PB-50",
+        "estacao_sudema": "07.01A",
+        "pagina_pdf": 26,
+        "municipio": "Conde",
+        "praia": "Tabatinga",
+        "referencia": "Avenida Tabatinga I",
+        "local_planilha_2025": "Em frente a desembocadura do Maceió Bucatu",
+        "metodo": "prancha_b51_georref_osm",
+        "feicao_osm": "Praia de Tabatinga",
+        "dist_orig_costa_m": 22.3,
+        "confianca": "alta",
+        "observacao": "Ajustado ao icone da prancha p26 (b51/2026, escala 1.00x) sobre vias e costa OSM, conferido visualmente (deslocamento 200 m da v01)",
+        "precisao": "aproximada",
+        "deslocamento_v01_m": 200
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.801148,
+          -7.30877
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PB-51",
+        "estacao_sudema": "07.02",
+        "pagina_pdf": 27,
+        "municipio": "Conde",
+        "praia": "Coqueirinho",
+        "referencia": "Estrada para Coqueirinho",
+        "local_planilha_2025": "Enseada de Coqueirinho",
+        "metodo": "prancha_b51_georref_osm",
+        "feicao_osm": "Rua Coqueirinho",
+        "dist_orig_costa_m": 87.6,
+        "confianca": "alta",
+        "observacao": "Ajustado ao icone da prancha p27 (b51/2026, escala 1.00x) sobre vias e costa OSM, conferido visualmente (deslocamento 256 m da v01)",
+        "precisao": "aproximada",
+        "deslocamento_v01_m": 256
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.794892,
+          -7.330122
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PB-52",
+        "estacao_sudema": "07.03",
+        "pagina_pdf": 28,
+        "municipio": "Conde",
+        "praia": "Tambaba",
+        "referencia": "Pedra do Coqueiro de Tambaba",
+        "local_planilha_2025": "",
+        "metodo": "prancha_b51_georref_osm",
+        "feicao_osm": "Acesso a Tambaba",
+        "dist_orig_costa_m": 21.4,
+        "confianca": "alta",
+        "observacao": "Ajustado ao icone da prancha p28 (b51/2026, escala 1.00x) sobre vias e costa OSM, conferido visualmente (deslocamento 42 m da v01)",
+        "precisao": "aproximada",
+        "deslocamento_v01_m": 42
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.797677,
+          -7.365124
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PB-53",
+        "estacao_sudema": "07.04",
+        "pagina_pdf": 29,
+        "municipio": "Conde",
+        "praia": "Barra do Graú",
+        "referencia": "Avenida Rio Paraíba",
+        "local_planilha_2025": "Foz do Rio Graú",
+        "metodo": "prancha_b51_georref_osm",
+        "feicao_osm": "Avenida Rio Paraíba",
+        "dist_orig_costa_m": 290.7,
+        "confianca": "alta",
+        "observacao": "Ajustado ao icone da prancha p29 (b51/2026, escala 1.00x) sobre vias e costa OSM, conferido visualmente (deslocamento 342 m da v01)",
+        "precisao": "aproximada",
+        "deslocamento_v01_m": 342
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.80291,
+          -7.388825
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PB-54",
+        "estacao_sudema": "08.00A",
+        "pagina_pdf": 30,
+        "municipio": "Pitimbu",
+        "praia": "Praia Bela",
+        "referencia": "Avenida Oceano Atlântico",
+        "local_planilha_2025": "Em frente ao Maceió de Praia Bela",
+        "metodo": "prancha_b51_georref_osm",
+        "feicao_osm": "Acesso Praia Bela",
+        "dist_orig_costa_m": 124.9,
+        "confianca": "alta",
+        "observacao": "Ajustado ao icone da prancha p30 (b51/2026, escala 1.00x) sobre vias e costa OSM, conferido visualmente (deslocamento 121 m da v01)",
+        "precisao": "aproximada",
+        "deslocamento_v01_m": 121
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.804086,
+          -7.39793
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PB-55",
+        "estacao_sudema": "08.00B",
+        "pagina_pdf": 31,
+        "municipio": "Pitimbu",
+        "praia": "Barra do Abiaí",
+        "referencia": "Rio Abiaí",
+        "local_planilha_2025": "Foz do Rio Abiaí",
+        "metodo": "prancha_b51_georref_osm",
+        "feicao_osm": "Foz do Rio Abiai",
+        "dist_orig_costa_m": 0.0,
+        "confianca": "alta",
+        "observacao": "Ajustado ao icone da prancha p31 (b51/2026, escala 1.00x) sobre vias e costa OSM, conferido visualmente (deslocamento 1423 m da v01)",
+        "precisao": "aproximada",
+        "deslocamento_v01_m": 1423
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.807915,
+          -7.424668
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PB-56",
+        "estacao_sudema": "08.00",
+        "pagina_pdf": 32,
+        "municipio": "Pitimbu",
+        "praia": "Pitimbu",
+        "referencia": "Rua da Paz",
+        "local_planilha_2025": "No final da Rua da Paz",
+        "metodo": "prancha_b51_georref_osm",
+        "feicao_osm": "Rua da Paz",
+        "dist_orig_costa_m": 68.3,
+        "confianca": "alta",
+        "observacao": "Ajustado ao icone da prancha p32 (b51/2026, escala 1.00x) sobre vias e costa OSM, conferido visualmente (deslocamento 48 m da v01)",
+        "precisao": "aproximada",
+        "deslocamento_v01_m": 48
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.804233,
+          -7.471111
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PB-57",
+        "estacao_sudema": "08.01",
+        "pagina_pdf": 32,
+        "municipio": "Pitimbu",
+        "praia": "Maceió",
+        "referencia": "Avenida Beira Mar",
+        "local_planilha_2025": "Em frente a desembocadura do riacho Engenho Velho",
+        "metodo": "prancha_b51_georref_osm",
+        "feicao_osm": "Foz do Rio Maceio (Pitimbu)",
+        "dist_orig_costa_m": 0.0,
+        "confianca": "alta",
+        "observacao": "Ajustado ao icone da prancha p32 (b51/2026, escala 1.00x) sobre vias e costa OSM, conferido visualmente (deslocamento 18 m da v01)",
+        "precisao": "aproximada",
+        "deslocamento_v01_m": 18
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.80893,
+          -7.477705
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PB-58",
+        "estacao_sudema": "08.02",
+        "pagina_pdf": 32,
+        "municipio": "Pitimbu",
+        "praia": "Guarita",
+        "referencia": "Avenida Beira Mar",
+        "local_planilha_2025": "Em frente a desembocadura da Lagoa",
+        "metodo": "prancha_b51_georref_osm",
+        "feicao_osm": "Lagoa do Barandao / Av. Beira Mar (Guarita)",
+        "dist_orig_costa_m": 0.0,
+        "confianca": "alta",
+        "observacao": "Ajustado ao icone da prancha p32 (b51/2026, escala 1.00x) sobre vias e costa OSM, conferido visualmente (deslocamento 221 m da v01)",
+        "precisao": "aproximada",
+        "deslocamento_v01_m": 221
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.812383,
+          -7.48423
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PB-59",
+        "estacao_sudema": "08.03",
+        "pagina_pdf": 33,
+        "municipio": "Pitimbu",
+        "praia": "Praia Azul / Santa Rita",
+        "referencia": "Avenida Antônio Tavares",
+        "local_planilha_2025": "Em frente as galerias de águas pluviais",
+        "metodo": "prancha_b51_georref_osm",
+        "feicao_osm": "Rua Antonio Tavares (Praia Azul / Santa Rita)",
+        "dist_orig_costa_m": 0.0,
+        "confianca": "alta",
+        "observacao": "Ajustado ao icone da prancha p33 (b51/2026, escala 1.00x) sobre vias e costa OSM, conferido visualmente (deslocamento 25 m da v01)",
+        "precisao": "aproximada",
+        "deslocamento_v01_m": 25
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.809015,
+          -7.510111
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PB-60",
+        "estacao_sudema": "08.04",
+        "pagina_pdf": 33,
+        "municipio": "Pitimbu",
+        "praia": "Coqueiros",
+        "referencia": "Rua da Praia",
+        "local_planilha_2025": "No final da Rua Almirante Tamandaré",
+        "metodo": "prancha_b51_georref_osm",
+        "feicao_osm": "Trecho Coqueiros / Rua da Praia (p.33 b51)",
+        "dist_orig_costa_m": 0.1,
+        "confianca": "alta",
+        "observacao": "Ajustado ao icone da prancha p33 (b51/2026, escala 1.00x) sobre vias e costa OSM, conferido visualmente (deslocamento 52 m da v01)",
+        "precisao": "aproximada",
+        "deslocamento_v01_m": 52
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.817073,
+          -7.524205
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PB-61",
+        "estacao_sudema": "08.04A",
+        "pagina_pdf": 34,
+        "municipio": "Pitimbu",
+        "praia": "Ponta dos Coqueiros",
+        "referencia": "Rua Almirante Tamandaré",
+        "local_planilha_2025": "Em frente a desembocadura da Lagoa",
+        "metodo": "prancha_b51_georref_osm",
+        "feicao_osm": "Rua Almirante Tamandare (Ponta dos Coqueiros)",
+        "dist_orig_costa_m": 0.0,
+        "confianca": "alta",
+        "observacao": "Ajustado ao icone da prancha p34 (b51/2026, escala 1.00x) sobre vias e costa OSM, conferido visualmente (deslocamento 59 m da v01)",
+        "precisao": "aproximada",
+        "deslocamento_v01_m": 59
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.822523,
+          -7.536879
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PB-62",
+        "estacao_sudema": "08.05",
+        "pagina_pdf": 34,
+        "municipio": "Pitimbu",
+        "praia": "Acaú / Pontinha",
+        "referencia": "Rua Projetada 5",
+        "local_planilha_2025": "Em frente a desembocadura do Rio Goiana",
+        "metodo": "prancha_b51_georref_osm",
+        "feicao_osm": "Foz do Rio Goiana / Acau-Pontinha",
+        "dist_orig_costa_m": 0.0,
+        "confianca": "alta",
+        "observacao": "Ajustado ao icone da prancha p34 (b51/2026, escala 1.00x) sobre vias e costa OSM, conferido visualmente (deslocamento 476 m da v01)",
+        "precisao": "aproximada",
+        "deslocamento_v01_m": 476
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -34.830732,
+          -7.548438
+        ]
+      }
+    }
+  ]
+}
