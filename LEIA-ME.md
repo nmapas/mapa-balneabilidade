@@ -13,7 +13,7 @@ A tela tem busca por praia, rua ou cidade (nos dois estados), filtros por situa�
 
 ## Estrutura de pastas
 
-- `docs/`: site publicado no GitHub Pages (`index.html`, estilos, script, a fonte Figtree em `docs/fonts/` e os arquivos de dados em `docs/dados/`: `estados.json`, `pb_sudema.json` e `al_ima.json`).
+- `docs/`: site publicado no GitHub Pages (`index.html`, estilos, script, a fonte Figtree em `docs/fonts/` e os arquivos de dados em `docs/dados/`: `estados.json`, `pb_sudema.json`, `al_ima.json` e `alertas.json`).
 - `base_geo/`: posição dos pontos.
   - Paraíba: `pb_sudema_pontos.geojson` e versões novas `pb_sudema_pontos_vXX.geojson`, planilha de conferência (`validacao_coordenadas.csv`) e gabarito dos ícones no PDF (`pb_sudema_gabarito_pdf.json`). O script usa a versão `_vXX` mais recente (ou a indicada em `--geojson`).
   - Alagoas: `al_ima_pontos.geojson` (posição informada pelo próprio IMA-AL) e `al_ima_cadastro.json` (código AL-01 a AL-73 e município de cada ponto).
@@ -49,6 +49,13 @@ python scripts\atualizar_al_ima.py
 ```
 
 O script consulta o portal Nossa Praia e grava os dados. Se o IMA-AL criar um ponto novo, ele para e mostra o que incluir em `base_geo\al_ima_cadastro.json`. O portal não informa a data do próximo boletim, por isso o site avisa que o dado está vencido depois de 10 dias da publicação.
+
+### Alertas (óleo)
+
+Os alertas ficam em `docs\dados\alertas.json`, separados dos boletins. O resultado oficial do boletim não muda: o alerta aparece acima dele na ficha.
+
+- Alerta que continua valendo: confira as fontes e atualize `ultima_conferencia`.
+- Alerta suspenso pelo órgão: mude `situacao` para `encerrado` e atualize `ultima_conferencia`. O alerta de óleo nunca termina sozinho, só com comunicado do órgão.
 
 ### Colocar no ar
 

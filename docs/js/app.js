@@ -11,7 +11,11 @@
   const SVG_CHECK = `<svg viewBox="0 0 14 14" width="12" height="12" aria-hidden="true"><path d="M2.5 7.2l3 3.1 6-6.3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   const SVG_CROSS = `<svg viewBox="0 0 14 14" width="12" height="12" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>`;
 
+  // Triangulo com exclamacao: alerta de orgao competente para evitar o mar
+  const SVG_EVITE = `<svg viewBox="0 0 24 24" width="100%" height="100%" aria-hidden="true"><path d="M12 2.6L22.4 21H1.6z" fill="#4b1248" stroke="#ffffff" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke"/><path d="M12 9v5.6" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/><circle cx="12" cy="18" r="1.5" fill="#ffffff"/></svg>`;
+
   const STATUS_META = {
+    evite_mar: { label: "Evite o mar", curto: "Evite o mar", cls: "evite_mar", mkCls: "mk-evite", miniCls: "mini-evite", svg: SVG_EVITE, z: 1500 },
     propria: { label: "Própria para banho", curto: "Própria", cls: "propria", mkCls: "mk-prop", miniCls: "mini-prop", svg: SVG_CHECK, z: 100 },
     impropria: { label: "Imprópria para banho", curto: "Imprópria", cls: "impropria", mkCls: "mk-imp", miniCls: "mini-imp", svg: SVG_CROSS, z: 1000 },
     sem_dado: { label: "Sem dado recente", curto: "Sem dado", cls: "sem_dado", mkCls: "mk-sem", miniCls: "mini-sem", svg: "?", z: 500 }
@@ -21,6 +25,7 @@
     catalogo: null,
     estados: new Map(), // uf -> { meta, dados, vencido, diasAtraso }
     pontos: [],
+    alertas: [], // avisos de orgaos (dados/alertas.json), separados dos boletins
     ufAtual: "PB",
     filtro: "todas",
     busca: "",
@@ -46,10 +51,15 @@
     listaSugestoes: document.getElementById("lista-sugestoes"),
     barraFiltros: document.getElementById("barra-filtros"),
     pilulas: Array.from(document.querySelectorAll(".pilula")),
+    pilulaEvite: document.getElementById("pilula-evite"),
     pilulaSemDado: document.getElementById("pilula-sem-dado"),
     ficha: document.getElementById("ficha-ponto"),
     fichaTitulo: document.getElementById("ficha-titulo"),
     fichaSub: document.getElementById("ficha-sub"),
+    fichaAlerta: document.getElementById("ficha-alerta"),
+    fichaAlertaTitulo: document.getElementById("ficha-alerta-titulo"),
+    fichaAlertaTexto: document.getElementById("ficha-alerta-texto"),
+    fichaAlertaFonte: document.getElementById("ficha-alerta-fonte"),
     fichaStatus: document.getElementById("ficha-status"),
     fichaRestricao: document.getElementById("ficha-restricao"),
     fichaFonte: document.getElementById("ficha-fonte"),
@@ -63,6 +73,7 @@
     btnZoomOut: document.getElementById("btn-zoom-out"),
     faixaEstado: document.getElementById("faixa-estado"),
     faixaTitulo: document.getElementById("faixa-titulo"),
+    faixaAlerta: document.getElementById("faixa-alerta"),
     faixaSub: document.getElementById("faixa-sub"),
     backdrop: document.getElementById("backdrop"),
     folhaEstados: document.getElementById("folha-estados"),
@@ -214,18 +225,47 @@
     return app.estados.get(ponto.uf);
   }
 
-  function pontosVisiveis() {
-    if (app.filtro === "todas") return app.pontos;
-    return app.pontos.filter((p) => p.status === app.filtro);
+  // Alerta ativo que recomenda evitar o mar neste ponto. Nao expira sozinho: so sai com situacao "encerrado".
+  function alertaDoPonto(ponto) {
+    return app.alertas.find((a) => a.situacao === "ativo" && a.nivel === "evite_mar" && a.pontos.includes(ponto.id)) || null;
   }
 
-  function criarIconeMarcador(ponto, zoom, vencido) {
-    const st = STATUS_META[ponto.status] || STATUS_META.sem_dado;
+  // Situacao mostrada no mapa. O resultado oficial do boletim continua em ponto.status.
+  function situacaoDoPonto(ponto) {
+    return alertaDoPonto(ponto) ? "evite_mar" : ponto.status;
+  }
+
+  function metaDoPonto(ponto) {
+    return STATUS_META[situacaoDoPonto(ponto)] || STATUS_META.sem_dado;
+  }
+
+  function totalEvite(uf) {
+    return app.pontos.filter((p) => p.uf === uf && alertaDoPonto(p)).length;
+  }
+
+  function textoEvite(uf) {
+    const n = totalEvite(uf);
+    return n ? `${n} ${n === 1 ? "ponto" : "pontos"} com alerta: evite o mar` : "";
+  }
+
+  function pontosVisiveis() {
+    if (app.filtro === "todas") return app.pontos;
+    // "Improprias" segue o boletim; um ponto com alerta nunca entra em "Proprias"
+    if (app.filtro === "impropria") return app.pontos.filter((p) => p.status === "impropria");
+    return app.pontos.filter((p) => situacaoDoPonto(p) === app.filtro);
+  }
+
+  function criarIconeMarcador(ponto, zoom, vencidoBoletim) {
+    const situacao = situacaoDoPonto(ponto);
+    const st = metaDoPonto(ponto);
+    const vencido = vencidoBoletim && situacao !== "evite_mar"; // o alerta vale mesmo com boletim vencido
     const pequeno = zoom <= 12;
     let tam = 26;
     let mostrarSvg = true;
 
-    if (pequeno) {
+    if (situacao === "evite_mar") {
+      tam = pequeno ? 24 : 34;
+    } else if (pequeno) {
       if (ponto.status === "impropria") {
         tam = 20;
         mostrarSvg = true;
@@ -246,7 +286,7 @@
       : "";
     const vencCls = vencido ? " mk-vencido" : "";
     const boxSize = Math.max(tam + 8, 24);
-    const aria = escapar(`${ponto.praia}, ${localTexto(ponto)}, ${st.curto.toLowerCase()}`);
+    const aria = escapar(`${ponto.praia}, ${localTexto(ponto)}, ${st.curto.toLowerCase()}${situacao === "evite_mar" && ponto.status === "impropria" ? ", imprópria no boletim" : ""}`);
 
     return window.L.divIcon({
       className: "mk-wrap",
@@ -268,7 +308,7 @@
     for (const p of lista) {
       const est = obterEstadoDoPonto(p);
       const vencido = est ? est.vencido : false;
-      const st = STATUS_META[p.status] || STATUS_META.sem_dado;
+      const st = metaDoPonto(p);
 
       // Circulo de restricao somente a partir do zoom 15 e somente quando o estado/ponto define raio oficial
       const raio = p.raio_restricao_m || (est && est.dados.boletim.raio_restricao_m) || null;
@@ -314,7 +354,7 @@
         const oPx = app.mapa.latLngToContainerPoint([o.lat, o.lon]);
         return ptPx.distanceTo(oPx) <= 22;
       });
-      if (vizinhos.length > 0 && ponto.status !== "impropria") {
+      if (vizinhos.length > 0 && ponto.status !== "impropria" && !alertaDoPonto(ponto)) {
         centralizarPonto(ponto, Math.min(zoom + 3, 14));
         return;
       }
@@ -336,15 +376,34 @@
     const est = obterEstadoDoPonto(ponto);
     const d = est.dados;
     const bol = d.boletim;
-    const st = STATUS_META[ponto.status] || STATUS_META.sem_dado;
+    const st = STATUS_META[ponto.status] || STATUS_META.sem_dado; // resultado do boletim
+    const alerta = alertaDoPonto(ponto);
 
     el.fichaTitulo.textContent = ponto.praia;
     el.fichaSub.textContent = `${localTexto(ponto)} (${ponto.uf})`;
 
-    el.fichaStatus.className = `ficha-status ${st.cls}`;
-    const formaCls = st.miniCls;
-    const innerIco = st.svg === "?" ? "?" : st.svg;
-    el.fichaStatus.innerHTML = `<span class="mini-forma ${formaCls}" aria-hidden="true">${innerIco}</span> ${escapar(st.label)}`;
+    el.fichaAlerta.hidden = !alerta;
+    if (alerta) {
+      el.fichaAlertaTitulo.textContent = alerta.titulo;
+      el.fichaAlertaTexto.textContent = alerta.texto;
+      el.fichaAlertaFonte.innerHTML =
+        `${alerta.fontes.length > 1 ? "Fontes" : "Fonte"}: ` +
+        alerta.fontes.map((f) => `<a href="${escapar(f.url)}" target="_blank" rel="noopener noreferrer">${escapar(f.rotulo)}</a>`).join(" e ") + ". " +
+        `Última conferência: ${escapar(dataBr(alerta.ultima_conferencia))}.`;
+      // Com alerta, o boletim fica em segundo plano
+      if (ponto.status === "impropria") {
+        // Duas restricoes no mesmo ponto: a do boletim tambem aparece com destaque
+        el.fichaStatus.className = "ficha-status impropria";
+        el.fichaStatus.innerHTML = `<span class="mini-forma ${st.miniCls}" aria-hidden="true">${st.svg}</span> ${escapar(`Boletim ${bol.numero}: ${st.label.toLowerCase()}`)}`;
+      } else {
+        el.fichaStatus.className = "ficha-status secundaria";
+        el.fichaStatus.textContent = `Boletim ${bol.numero}: ${st.curto.toLowerCase()} (só análise microbiológica)`;
+      }
+    } else {
+      el.fichaStatus.className = `ficha-status ${st.cls}`;
+      const innerIco = st.svg === "?" ? "?" : st.svg;
+      el.fichaStatus.innerHTML = `<span class="mini-forma ${st.miniCls}" aria-hidden="true">${innerIco}</span> ${escapar(st.label)}`;
+    }
 
     const fraseRest = ponto.status === "impropria" ? bol.frase_restricao : null;
     if (fraseRest) {
@@ -400,9 +459,13 @@
 
   async function compartilharPonto(ponto) {
     const st = STATUS_META[ponto.status] || STATUS_META.sem_dado;
+    const alerta = alertaDoPonto(ponto);
     const est = obterEstadoDoPonto(ponto);
     const url = `${window.location.origin}${window.location.pathname}#uf=${encodeURIComponent(ponto.uf)}&ponto=${encodeURIComponent(ponto.id)}`;
-    const texto = `${ponto.praia} (${ponto.municipio}/${ponto.uf}) - ${st.label}. ${ponto.referencia ? `Ref.: ${ponto.referencia}. ` : ""}Fonte: ${est.dados.orgao.sigla} ${est.dados.boletim.numero}.`;
+    const resultado = alerta
+      ? `${alerta.titulo} ${alerta.texto} Fonte do alerta: ${alerta.fontes[0].rotulo}. Boletim: ${st.curto.toLowerCase()} (só análise microbiológica).`
+      : `${st.label}.`;
+    const texto = `${ponto.praia} (${ponto.municipio}/${ponto.uf}) - ${resultado} ${ponto.referencia ? `Ref.: ${ponto.referencia}. ` : ""}Fonte: ${est.dados.orgao.sigla} ${est.dados.boletim.numero}.`;
 
     if (navigator.share) {
       try {
@@ -428,6 +491,8 @@
     const bol = d.boletim;
     el.faixaEstado.classList.toggle("vencido", est.vencido);
     el.faixaTitulo.textContent = `${d.estado}, ${d.resumo.impropria} de ${d.resumo.total} impróprias`;
+    el.faixaAlerta.textContent = textoEvite(uf);
+    el.faixaAlerta.hidden = !el.faixaAlerta.textContent;
     if (est.vencido) {
       el.faixaSub.textContent = `Boletim vencido (${d.orgao.sigla} ${bol.numero}), confirme na fonte oficial`;
     } else {
@@ -463,8 +528,9 @@
           .slice(0, 6)
           .map((x) => x.p);
       } else {
-        const impsEstado = app.pontos.filter((p) => p.uf === app.ufAtual && p.status === "impropria");
-        const demaisEstado = app.pontos.filter((p) => p.uf === app.ufAtual && p.status !== "impropria");
+        const doEstado = app.pontos.filter((p) => p.uf === app.ufAtual);
+        const impsEstado = doEstado.filter((p) => p.status === "impropria");
+        const demaisEstado = doEstado.filter((p) => p.status !== "impropria");
         lista = [...impsEstado, ...demaisEstado].slice(0, 6);
       }
     } else {
@@ -483,14 +549,14 @@
       : "";
     const praias = app.sugestoesAtuais
       .map((p, idx) => {
-        const st = STATUS_META[p.status] || STATUS_META.sem_dado;
+        const st = metaDoPonto(p);
         const inner = st.svg === "?" ? "?" : st.svg;
         const sel = idx === app.sugIndex ? ' aria-selected="true"' : ' aria-selected="false"';
         return `<li id="sug-${idx}" class="sug-item" role="option" data-idx="${idx}"${sel}>
           <span class="mini-forma ${st.miniCls}" aria-hidden="true">${inner}</span>
           <span class="sug-textos">
             <span class="sug-titulo">${escapar(p.praia)}</span>
-            <span class="sug-meta">${escapar(localTexto(p))}/${escapar(p.uf)}</span>
+            <span class="sug-meta">${alertaDoPonto(p) ? "<strong>Evite o mar</strong>, " : ""}${escapar(localTexto(p))}/${escapar(p.uf)}</span>
           </span>
         </li>`;
       })
@@ -621,13 +687,21 @@
   function enquadrarMaisProximos(lat, lon) {
     if (!app.mapa || !app.pontos.length) return;
     if (!ehDesktop()) fecharFicha(false); // no celular a ficha cobriria os pontos proximos
-    const top3 = app.pontos
+    // Ponto com alerta para evitar o mar nunca e sugerido como praia mais perto
+    const semAlerta = app.pontos.filter((p) => !alertaDoPonto(p));
+    if (!semAlerta.length) {
+      mostrarToast("Nenhum ponto sem alerta no mapa");
+      return;
+    }
+    const top3 = semAlerta
       .map((p) => ({ p, d: distKm(lat, lon, p.lat, p.lon) }))
       .sort((a, b) => a.d - b.d)
       .slice(0, 3);
     const bounds = [[lat, lon], ...top3.map((x) => [x.p.lat, x.p.lon])];
     enquadrarPontos(bounds, { maxZoom: 15 });
-    mostrarToast(`Mais próxima: ${top3[0].p.praia} (${top3[0].d.toFixed(1).replace(".", ",")} km)`);
+    const aviso = top3[0].p.status === "impropria" ? ". Imprópria" : "";
+    const rotulo = semAlerta.length < app.pontos.length ? "Mais próxima sem alerta" : "Mais próxima";
+    mostrarToast(`${rotulo}: ${top3[0].p.praia} (${top3[0].d.toFixed(1).replace(".", ",")} km)${aviso}`);
   }
 
   function abrirModal(qual) {
@@ -652,6 +726,7 @@
       const bol = d.boletim;
       const ativoCls = uf === app.ufAtual ? " ativo" : "";
       const vencCls = est.vencido ? " vencido" : "";
+      const evite = textoEvite(uf);
       const statusVal = est.vencido ? "Boletim vencido" : "Em dia";
       const linkFonte = escapar(bol.pdf_url || d.orgao.portal_url);
       cards.push(`
@@ -660,6 +735,7 @@
             <strong>${escapar(d.estado)} (${escapar(d.orgao.sigla)})</strong>
             <span>${d.resumo.impropria} de ${d.resumo.total} impróprias</span>
           </div>
+          ${evite ? `<span class="texto-evite">${evite}</span>` : ""}
           <span class="estado-card-meta">${escapar(bol.numero)}, coleta ${escapar(periodoTexto(bol.coleta_inicio, bol.coleta_fim))} - ${statusVal}</span>
           <a class="estado-card-link" href="${linkFonte}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Abrir fonte oficial</a>
         </div>
@@ -688,11 +764,15 @@
     el.sobreConteudo.innerHTML = `
       <h3>Como ler os símbolos</h3>
       <div class="legenda-sobre">
+        <div class="legenda-sobre-item"><span class="mini-forma mini-evite" aria-hidden="true">${SVG_EVITE}</span> Triângulo escuro: órgão público recomenda evitar o mar</div>
         <div class="legenda-sobre-item"><span class="mini-forma mini-prop" aria-hidden="true">${SVG_CHECK}</span> Círculo azul: ponto próprio para banho</div>
         <div class="legenda-sobre-item"><span class="mini-forma mini-imp" aria-hidden="true">${SVG_CROSS}</span> Losango vermelho: ponto impróprio para banho</div>
         <div class="legenda-sobre-item"><span class="mini-forma mini-sem" aria-hidden="true">?</span> Quadrado cinza: sem dado recente</div>
       </div>
       <p>Quando o boletim de um estado passa da data prevista de atualização, ou completa mais de 10 dias da publicação, os marcadores daquele estado aparecem vazados (fundo branco com contorno colorido) como alerta visual.</p>
+
+      <h3>Alertas de óleo</h3>
+      <p>O boletim avalia a qualidade microbiológica da água e não investiga resíduos de óleo. Por isso, um ponto pode ter resultado próprio no boletim e, ao mesmo tempo, recomendação de órgão público para evitar o mar. O alerta só sai do mapa com novo comunicado do órgão.</p>
 
       <h3>Critério federal (Resolução CONAMA nº 274/2000)</h3>
       <p>As águas para recreação de contato primário são classificadas como próprias ou impróprias conforme a concentração de bactérias indicadoras nas cinco semanas anteriores e eventos como esgoto, óleo, resíduos ou floração de algas.</p>
@@ -907,6 +987,11 @@
         })
       );
 
+      // Sem o arquivo de alertas o mapa poderia mostrar como propria uma praia com alerta: nesse caso, nao abre
+      const respAlertas = await fetch("dados/alertas.json", { cache: "no-store" });
+      if (!respAlertas.ok) throw new Error("Erro ao ler alertas");
+      app.alertas = (await respAlertas.json()).alertas;
+
       let temSemDado = false;
       for (const item of carregados) {
         app.estados.set(item.meta.uf, item);
@@ -916,6 +1001,7 @@
         }
       }
       el.pilulaSemDado.hidden = !temSemDado;
+      el.pilulaEvite.hidden = !app.pontos.some(alertaDoPonto);
 
       const params = lerParamsUrl();
       const pontoLink = params.ponto ? pontoPorId(params.ponto) : null;

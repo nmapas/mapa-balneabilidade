@@ -17,6 +17,8 @@
   --prop-bg: #e7f1fa;
   --imp: #c2260c;
   --imp-bg: #fceae7;
+  --evite: #4b1248;
+  --evite-bg: #f7ebf5;
   --sem: #5b6673;
   --sem-bg: #eef1f4;
   --warn-fg: #5c3d00;
@@ -431,6 +433,11 @@ summary:focus-visible {
   border-radius: 4px;
 }
 
+.mini-evite {
+  width: 18px;
+  height: 18px;
+}
+
 /* Marcadores no mapa */
 .mk-wrap {
   display: flex;
@@ -445,6 +452,12 @@ summary:focus-visible {
   border: 2px solid #ffffff;
   box-shadow: 0 1px 5px rgba(16, 24, 32, 0.36);
   transition: transform 0.15s ease;
+}
+
+.mk-evite {
+  border: 0;
+  box-shadow: none;
+  filter: drop-shadow(0 1px 2px rgba(16, 24, 32, 0.5));
 }
 
 .mk-prop {
@@ -579,7 +592,14 @@ summary:focus-visible {
   color: var(--muted);
 }
 
-.faixa-estado.vencido .faixa-textos span {
+.faixa-textos .texto-evite,
+.estado-card .texto-evite {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--evite);
+}
+
+.faixa-estado.vencido .faixa-textos span:not(.texto-evite) {
   color: var(--warn-fg);
 }
 
@@ -657,6 +677,47 @@ summary:focus-visible {
 .ficha-status.propria { color: var(--prop); }
 .ficha-status.impropria { color: var(--imp); }
 .ficha-status.sem_dado { color: var(--sem); }
+
+/* Boletim em segundo plano quando ha alerta */
+.ficha-status.secundaria {
+  font-size: 15px;
+  line-height: 21px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.ficha-alerta {
+  margin: 10px 0;
+  padding: 12px 14px;
+  background: var(--evite-bg);
+  border: 2px solid var(--evite);
+  border-radius: 12px;
+  color: var(--text);
+}
+
+.ficha-alerta p {
+  margin: 6px 0 0;
+  font-size: 16px;
+  line-height: 22px;
+}
+
+.ficha-alerta .ficha-alerta-titulo {
+  margin: 0;
+  font-size: 19px;
+  line-height: 25px;
+  font-weight: 700;
+  color: var(--evite);
+}
+
+.ficha-alerta .ficha-alerta-fonte {
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.ficha-alerta a {
+  color: var(--text);
+  font-weight: 600;
+}
 
 .ficha-restricao {
   margin: 4px 0 6px;
@@ -1055,5 +1116,125 @@ summary:focus-visible {
 @media (max-width: 359px) {
   .linha-topo:not(.aberta) .ico-busca {
     display: none;
+  }
+}
+
+/* Ajustes da ficha com alerta e do quarto filtro */
+@media (min-width: 900px) {
+  /* No computador nao ha gesto de arrastar: os filtros quebram de linha */
+  .barra-filtros {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 899px) {
+  .toast {
+    width: max-content;
+    max-width: calc(100vw - 24px);
+    border-radius: 22px;
+    text-align: center;
+  }
+}
+
+/* Celular pequeno em pe: a ficha rola por dentro, deixa o ponto visivel no mapa e mantem os botoes a mao */
+@media (max-width: 559px) and (max-height: 660px) {
+  .ficha-ponto {
+    max-height: calc(100vh - 166px);
+    max-height: calc(100dvh - 166px);
+    padding-bottom: 0;
+  }
+
+  .ficha-alerta {
+    margin: 8px 0;
+    padding: 10px 12px;
+  }
+
+  .ficha-alerta .ficha-alerta-titulo {
+    font-size: 17px;
+    line-height: 22px;
+  }
+
+  .ficha-alerta p {
+    margin-top: 4px;
+    font-size: 15px;
+    line-height: 20px;
+  }
+
+  .ficha-acoes {
+    position: sticky;
+    bottom: 0;
+    padding: 8px 0 calc(12px + env(safe-area-inset-bottom, 0px));
+    background: var(--surface);
+  }
+}
+
+/* Ficha com dois avisos (alerta e boletim improprio): nada fica cortado e os botoes seguem a mao */
+@media (min-width: 900px) {
+  .painel-flutuante {
+    max-height: calc(100vh - 128px);
+  }
+
+  .ficha-ponto {
+    padding-bottom: 0;
+  }
+
+  .ficha-acoes {
+    position: sticky;
+    bottom: 0;
+    padding: 8px 0 16px;
+    background: var(--surface);
+  }
+}
+
+/* Computador com tela baixa: com a ficha aberta, os filtros dao lugar a ela, como no celular */
+@media (min-width: 900px) and (max-height: 820px) {
+  .painel-flutuante.ficha-aberta .barra-filtros {
+    display: none;
+  }
+}
+
+@media (min-width: 900px) and (max-height: 700px) {
+  .ficha-alerta {
+    margin: 8px 0;
+    padding: 8px 12px;
+  }
+
+  .ficha-alerta .ficha-alerta-titulo {
+    font-size: 17px;
+    line-height: 22px;
+  }
+
+  .ficha-alerta p {
+    margin-top: 4px;
+    font-size: 15px;
+    line-height: 20px;
+  }
+}
+
+@media (max-width: 359px) and (max-height: 660px) {
+  .ficha-alerta .ficha-alerta-titulo {
+    font-size: 16px;
+    line-height: 20px;
+  }
+}
+
+@media (max-width: 359px) {
+  .ficha-status {
+    font-size: 15px;
+    line-height: 21px;
+  }
+}
+
+/* Celular deitado: botoes da ficha sempre visiveis */
+@media (max-width: 899px) and (max-height: 520px) {
+  .ficha-ponto {
+    padding-bottom: 0;
+  }
+
+  .ficha-acoes {
+    position: sticky;
+    bottom: 0;
+    padding: 8px 0 calc(12px + env(safe-area-inset-bottom, 0px));
+    background: var(--surface);
   }
 }

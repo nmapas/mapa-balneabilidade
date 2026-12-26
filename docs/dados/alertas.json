@@ -1,0 +1,75 @@
+{
+  "schema_versao": "1.0",
+  "alertas": [
+    {
+      "id": "PB-2026-OLEO-PITIMBU",
+      "tipo": "oleo",
+      "nivel": "evite_mar",
+      "uf": "PB",
+      "municipio": "Pitimbu",
+      "pontos": [
+        "PB-54",
+        "PB-55",
+        "PB-56",
+        "PB-57",
+        "PB-58",
+        "PB-59",
+        "PB-60",
+        "PB-61",
+        "PB-62"
+      ],
+      "titulo": "Evite o mar: presença de óleo. Recomendação da Sudema.",
+      "texto": "Não toque nem recolha o material. Avise as autoridades.",
+      "orgao": "Sudema",
+      "data_comunicado": "2026-12-23",
+      "inicio": "2026-12-18",
+      "fim": null,
+      "ultima_conferencia": "2026-12-26",
+      "situacao": "ativo",
+      "fontes": [
+        {
+          "rotulo": "comunicado da Sudema de 23/12/2026",
+          "url": "https://sudema.pb.gov.br/noticias/sudema-intensifica-monitoramento-da-balneabilidade-e-registra-96-8-dos-trechos-proprios-para-banho"
+        }
+      ]
+    },
+    {
+      "id": "PB-2026-OLEO-JOAO-PESSOA",
+      "tipo": "oleo",
+      "nivel": "evite_mar",
+      "uf": "PB",
+      "municipio": "João Pessoa",
+      "pontos": [
+        "PB-27",
+        "PB-28",
+        "PB-29",
+        "PB-35",
+        "PB-36",
+        "PB-37",
+        "PB-38",
+        "PB-39",
+        "PB-40",
+        "PB-41",
+        "PB-42"
+      ],
+      "titulo": "Evite o mar: presença de óleo. Recomendação da Prefeitura de João Pessoa.",
+      "texto": "Não toque nem recolha o material. Avise as autoridades.",
+      "orgao": "Prefeitura de João Pessoa",
+      "data_comunicado": "2026-12-23",
+      "inicio": "2026-12-21",
+      "fim": null,
+      "ultima_conferencia": "2026-12-26",
+      "situacao": "ativo",
+      "fontes": [
+        {
+          "rotulo": "BigPB, 23/12/2026",
+          "url": "https://bigpb.com.br/joao-pessoa-tem-forca-tarefa-para-combater-manchas-de-oleo-no-litoral-nesta-4a/"
+        },
+        {
+          "rotulo": "Jornal da Paraíba, 21/12/2026",
+          "url": "https://jornaldaparaiba.com.br/meio-ambiente/manchas-de-oleo-em-joao-pessoa-prefeitura-recomenda-evitar-banho-em-praias-veja-quais"
+        }
+      ]
+    }
+  ]
+}

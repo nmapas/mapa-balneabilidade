@@ -12,7 +12,7 @@
   <meta name="twitter:card" content="summary">
   <link rel="preload" href="fonts/figtree-latin-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" onerror="this.onerror=null;this.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'">
-  <link rel="stylesheet" href="css/estilo.css">
+  <link rel="stylesheet" href="css/estilo.css?v=20261226">
 </head>
 <body>
   <main class="app">
@@ -62,6 +62,12 @@
 
       <div id="barra-filtros" class="barra-filtros" role="group" aria-label="Filtrar por situação">
         <button class="pilula ativa" data-filtro="todas" aria-pressed="true" type="button">Todas</button>
+        <button id="pilula-evite" class="pilula" data-filtro="evite_mar" aria-pressed="false" type="button" hidden>
+          <span class="mini-forma mini-evite" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="17" height="17"><path d="M12 2.6L22.4 21H1.6z" fill="#4b1248" stroke="#4b1248" stroke-width="2" stroke-linejoin="round"/><path d="M12 9v5.6" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="12" cy="18" r="1.5" fill="#fff"/></svg>
+          </span>
+          Evite o mar
+        </button>
         <button class="pilula" data-filtro="impropria" aria-pressed="false" type="button">
           <span class="mini-forma mini-imp" aria-hidden="true">
             <svg viewBox="0 0 12 12" width="9" height="9"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
@@ -91,6 +97,11 @@
           </button>
         </div>
 
+        <div id="ficha-alerta" class="ficha-alerta" hidden>
+          <p id="ficha-alerta-titulo" class="ficha-alerta-titulo"></p>
+          <p id="ficha-alerta-texto"></p>
+          <p id="ficha-alerta-fonte" class="ficha-alerta-fonte"></p>
+        </div>
         <p id="ficha-status" class="ficha-status"></p>
         <p id="ficha-restricao" class="ficha-restricao" hidden></p>
         <p id="ficha-fonte" class="ficha-fonte"></p>
@@ -117,6 +128,7 @@
     <button id="faixa-estado" class="faixa-estado" type="button" aria-haspopup="dialog" aria-expanded="false">
       <div class="faixa-textos">
         <strong id="faixa-titulo">Carregando estados...</strong>
+        <span id="faixa-alerta" class="texto-evite" hidden></span>
         <span id="faixa-sub">Consultando boletins oficiais</span>
       </div>
       <svg class="faixa-seta" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
@@ -151,6 +163,6 @@
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
   <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" onerror="this.onerror=null;this.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'"></script>
-  <script src="js/app.js" defer></script>
+  <script src="js/app.js?v=20261226" defer></script>
 </body>
 </html>
