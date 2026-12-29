@@ -7,6 +7,8 @@
   const BUSCA_ABERTA = "Buscar praia, rua ou cidade";
   const IDX_LOCAL = -2; // app.sugIndex: -2 = "Usar minha localização", -1 = nenhum item, 0 em diante = praias
 
+  const PALAVRAS_IGNORADAS = new Set(["praia", "de", "da", "do"]);
+
   const SVG_MIRA = `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>`;
   const SVG_CHECK = `<svg viewBox="0 0 14 14" width="12" height="12" aria-hidden="true"><path d="M2.5 7.2l3 3.1 6-6.3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   const SVG_CROSS = `<svg viewBox="0 0 14 14" width="12" height="12" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>`;
@@ -36,6 +38,7 @@
     camadaPontos: null,
     camadaRaios: null,
     pontoAberto: null,
+    pontoPerto: null, // praia mostrada na resposta do "Perto de mim"
     sugestoesAtuais: [],
     sugIndex: -1
   };
@@ -60,6 +63,7 @@
     fichaAlertaTitulo: document.getElementById("ficha-alerta-titulo"),
     fichaAlertaTexto: document.getElementById("ficha-alerta-texto"),
     fichaAlertaFonte: document.getElementById("ficha-alerta-fonte"),
+    fichaVencido: document.getElementById("ficha-vencido"),
     fichaStatus: document.getElementById("ficha-status"),
     fichaRestricao: document.getElementById("ficha-restricao"),
     fichaFonte: document.getElementById("ficha-fonte"),
@@ -67,6 +71,13 @@
     fichaRota: document.getElementById("ficha-rota"),
     fichaCompartilhar: document.getElementById("ficha-compartilhar"),
     fichaFechar: document.getElementById("ficha-fechar"),
+    perto: document.getElementById("perto-resposta"),
+    pertoVoz: document.getElementById("perto-voz"),
+    pertoRotulo: document.getElementById("perto-rotulo"),
+    pertoNome: document.getElementById("perto-nome"),
+    pertoSituacao: document.getElementById("perto-situacao"),
+    pertoVer: document.getElementById("perto-ver"),
+    pertoFechar: document.getElementById("perto-fechar"),
     acoesMapa: document.getElementById("acoes-mapa"),
     btnGps: document.getElementById("btn-gps"),
     btnZoomIn: document.getElementById("btn-zoom-in"),
@@ -118,6 +129,18 @@
     return `${dataBr(ini, true)} a ${dataBr(fim, true)}`;
   }
 
+  // Data da coleta com o ano, para resultado antigo nao parecer recente
+  function coletaComAno(bol) {
+    const ini = bol.coleta_inicio;
+    const fim = bol.coleta_fim;
+    if (ini && fim && ini !== fim) {
+      return ini.slice(0, 7) === fim.slice(0, 7)
+        ? `${ini.slice(8, 10)} a ${dataBr(fim)}`
+        : `${dataBr(ini)} a ${dataBr(fim)}`;
+    }
+    return dataBr(ini || fim);
+  }
+
   function distKm(lat1, lon1, lat2, lon2) {
     const R = 6371;
     const dLat = ((lat2 - lat1) * Math.PI) / 180;
@@ -151,6 +174,13 @@
     };
   }
 
+  // "Último resultado: própria, coleta de 21 a 22/12/2026" (boletim vencido)
+  function textoUltimoResultado(ponto, bol, observacao) {
+    const st = STATUS_META[ponto.status] || STATUS_META.sem_dado;
+    const coleta = coletaComAno(bol);
+    return `Último resultado: ${st.curto.toLowerCase()}${observacao || ""}${coleta ? `, coleta de ${coleta}` : ""}`;
+  }
+
   let toastTimer = null;
   function mostrarToast(msg) {
     el.toast.textContent = msg;
@@ -161,18 +191,43 @@
     }, 2400);
   }
 
+  function esconderToast() {
+    clearTimeout(toastTimer);
+    el.toast.hidden = true;
+  }
+
+  // Resposta do "Perto de mim": so sai quando a pessoa fecha ou pede a posicao de novo
+  function mostrarPerto({ rotulo = "", nome = "", situacao = "", ponto = null }) {
+    esconderToast();
+    if (!ehDesktop()) fecharFicha(false); // no celular a ficha cobriria a resposta
+    app.pontoPerto = ponto;
+    el.pertoRotulo.textContent = rotulo;
+    el.pertoNome.textContent = nome;
+    el.pertoSituacao.textContent = situacao;
+    el.pertoVer.hidden = !ponto;
+    el.perto.hidden = false;
+    el.pertoVoz.textContent = [rotulo, nome, situacao].filter(Boolean).join(". ");
+  }
+
+  function fecharPerto() {
+    app.pontoPerto = null;
+    el.perto.hidden = true;
+    el.pertoVoz.textContent = "";
+  }
+
   function ehDesktop() {
     return window.innerWidth >= 900;
   }
 
   // Parte da tela coberta pelo topo, pelo painel e pelo rodape: os enquadramentos usam so a area livre
   function margensDoMapa() {
+    const perto = el.perto.getBoundingClientRect(); // altura 0 quando escondida
     if (ehDesktop()) {
-      return { esq: el.painel.getBoundingClientRect().right, topo: 0, baixo: 0 };
+      return { esq: el.painel.getBoundingClientRect().right, topo: perto.height ? perto.bottom : 0, baixo: 0 };
     }
     const topo = el.barraFiltros.hidden ? el.linhaTopo : el.barraFiltros;
     const rodape = el.ficha.hidden ? el.faixaEstado : el.ficha;
-    return { esq: 0, topo: topo.getBoundingClientRect().bottom, baixo: rodape.offsetHeight };
+    return { esq: 0, topo: topo.getBoundingClientRect().bottom, baixo: perto.height ? window.innerHeight - perto.top : rodape.offsetHeight };
   }
 
   function centralizarPonto(ponto, zoom) {
@@ -391,7 +446,10 @@
         alerta.fontes.map((f) => `<a href="${escapar(f.url)}" target="_blank" rel="noopener noreferrer">${escapar(f.rotulo)}</a>`).join(" e ") + ". " +
         `Última conferência: ${escapar(dataBr(alerta.ultima_conferencia))}.`;
       // Com alerta, o boletim fica em segundo plano
-      if (ponto.status === "impropria") {
+      if (est.vencido) {
+        el.fichaStatus.className = `ficha-status ${ponto.status === "impropria" ? "vencida" : "secundaria"}`;
+        el.fichaStatus.textContent = `Boletim vencido. ${textoUltimoResultado(ponto, bol, " (só análise microbiológica)")}`;
+      } else if (ponto.status === "impropria") {
         // Duas restricoes no mesmo ponto: a do boletim tambem aparece com destaque
         el.fichaStatus.className = "ficha-status impropria";
         el.fichaStatus.innerHTML = `<span class="mini-forma ${st.miniCls}" aria-hidden="true">${st.svg}</span> ${escapar(`Boletim ${bol.numero}: ${st.label.toLowerCase()}`)}`;
@@ -399,11 +457,16 @@
         el.fichaStatus.className = "ficha-status secundaria";
         el.fichaStatus.textContent = `Boletim ${bol.numero}: ${st.curto.toLowerCase()} (só análise microbiológica)`;
       }
+    } else if (est.vencido) {
+      el.fichaStatus.className = "ficha-status vencida";
+      el.fichaStatus.textContent = textoUltimoResultado(ponto, bol);
     } else {
       el.fichaStatus.className = `ficha-status ${st.cls}`;
       const innerIco = st.svg === "?" ? "?" : st.svg;
       el.fichaStatus.innerHTML = `<span class="mini-forma ${st.miniCls}" aria-hidden="true">${innerIco}</span> ${escapar(st.label)}`;
     }
+
+    el.fichaVencido.hidden = !est.vencido || Boolean(alerta);
 
     const fraseRest = ponto.status === "impropria" ? bol.frase_restricao : null;
     if (fraseRest) {
@@ -416,9 +479,8 @@
     const periodo = periodoTexto(bol.coleta_inicio, bol.coleta_fim);
     const linkFonte = escapar(bol.pdf_url || d.orgao.portal_url);
     const rotuloLink = (bol.pdf_url || "").toLowerCase().endsWith(".pdf") ? "ver PDF" : "ver fonte";
-    const avisoVenc = est.vencido ? " (boletim vencido)" : "";
     el.fichaFonte.innerHTML =
-      `${escapar(d.orgao.sigla)} ${escapar(bol.numero)}, coleta ${escapar(periodo)}${escapar(avisoVenc)}, ` +
+      `${escapar(d.orgao.sigla)} ${escapar(bol.numero)}, coleta ${escapar(periodo)}, ` +
       `<a href="${linkFonte}" target="_blank" rel="noopener noreferrer">${rotuloLink}</a>`;
 
     const precTxt = ponto.precisao_coord === "oficial"
@@ -462,9 +524,10 @@
     const alerta = alertaDoPonto(ponto);
     const est = obterEstadoDoPonto(ponto);
     const url = `${window.location.origin}${window.location.pathname}#uf=${encodeURIComponent(ponto.uf)}&ponto=${encodeURIComponent(ponto.id)}`;
-    const resultado = alerta
-      ? `${alerta.titulo} ${alerta.texto} Fonte do alerta: ${alerta.fontes[0].rotulo}. Boletim: ${st.curto.toLowerCase()} (só análise microbiológica).`
-      : `${st.label}.`;
+    const obs = alerta ? " (só análise microbiológica)" : "";
+    let resultado = alerta ? `Boletim: ${st.curto.toLowerCase()}${obs}.` : `${st.label}.`;
+    if (est.vencido) resultado = `Boletim vencido. ${textoUltimoResultado(ponto, est.dados.boletim, obs)}.`;
+    if (alerta) resultado = `${alerta.titulo} ${alerta.texto} Fonte do alerta: ${alerta.fontes[0].rotulo}. ${resultado}`;
     const texto = `${ponto.praia} (${ponto.municipio}/${ponto.uf}) - ${resultado} ${ponto.referencia ? `Ref.: ${ponto.referencia}. ` : ""}Fonte: ${est.dados.orgao.sigla} ${est.dados.boletim.numero}.`;
 
     if (navigator.share) {
@@ -517,10 +580,29 @@
     }
   }
 
+  // Aceita o ponto com o trecho exato (como a pessoa digitou) ou com todas as palavras, em qualquer ordem.
+  // Devolve null quando so ha palavras ignoradas e nenhum trecho exato: vale a lista inicial.
+  function buscarPontos(termo) {
+    const palavras = termo.split(/[^a-z0-9]+/).filter(Boolean);
+    const uteis = palavras.filter((w) => !PALAVRAS_IGNORADAS.has(w));
+    const achados = [];
+    for (const p of app.pontos) {
+      const texto = normalizar(`${p.praia} ${p.referencia} ${p.municipio} ${p.uf} ${p.id}`);
+      if (texto.includes(termo)) {
+        achados.push({ p, ordem: 0 });
+      } else if (uteis.length && uteis.every((w) => texto.includes(w))) {
+        const inicios = texto.split(/[^a-z0-9]+/);
+        achados.push({ p, ordem: uteis.every((w) => inicios.some((i) => i.startsWith(w))) ? 1 : 2 });
+      }
+    }
+    if (!achados.length && palavras.length && !uteis.length) return null;
+    return achados.sort((a, b) => a.ordem - b.ordem).slice(0, 6).map((x) => x.p);
+  }
+
   function calcularSugestoes() {
     const termo = normalizar(app.busca);
-    let lista = [];
-    if (!termo) {
+    let lista = termo ? buscarPontos(termo) : null;
+    if (!lista) {
       if (app.gps) {
         lista = app.pontos
           .map((p) => ({ p, d: distKm(app.gps.lat, app.gps.lon, p.lat, p.lon) }))
@@ -533,10 +615,6 @@
         const demaisEstado = doEstado.filter((p) => p.status !== "impropria");
         lista = [...impsEstado, ...demaisEstado].slice(0, 6);
       }
-    } else {
-      lista = app.pontos
-        .filter((p) => normalizar(`${p.praia} ${p.referencia} ${p.municipio} ${p.uf} ${p.id}`).includes(termo))
-        .slice(0, 6);
     }
     app.sugestoesAtuais = lista;
     app.sugIndex = -1;
@@ -643,16 +721,15 @@
     const agora = Date.now();
     if (app.gpsPedido && agora - app.gpsPedido < 15000) return;
     app.gpsPedido = agora;
+    fecharPerto();
 
     navigator.geolocation.getCurrentPosition(
       (pos) => {
         if (app.gpsPedido !== agora) return;
         app.gpsPedido = 0;
         app.gps = { lat: pos.coords.latitude, lon: pos.coords.longitude };
-        if (app.mapa && window.L) {
-          mostrarUsuario();
-          enquadrarMaisProximos(app.gps.lat, app.gps.lon);
-        }
+        if (app.mapa && window.L) mostrarUsuario();
+        responderMaisProxima(app.gps.lat, app.gps.lon);
       },
       () => {
         if (app.gpsPedido !== agora) return;
@@ -662,9 +739,11 @@
         app.gps = null;
         if (app.mkUsuario) app.mkUsuario.remove();
         app.mkUsuario = null;
-        mostrarToast(tinhaPosicao
-          ? "Não foi possível atualizar sua posição"
-          : "Permissão de localização negada ou indisponível");
+        mostrarPerto({
+          situacao: tinhaPosicao
+            ? "Não foi possível atualizar sua posição"
+            : "Permissão de localização negada ou indisponível"
+        });
       },
       { enableHighAccuracy: false, timeout: 8000, maximumAge: 0 }
     );
@@ -684,24 +763,31 @@
     }).addTo(app.mapa);
   }
 
-  function enquadrarMaisProximos(lat, lon) {
-    if (!app.mapa || !app.pontos.length) return;
-    if (!ehDesktop()) fecharFicha(false); // no celular a ficha cobriria os pontos proximos
+  function responderMaisProxima(lat, lon) {
+    if (!app.pontos.length) return;
     // Ponto com alerta para evitar o mar nunca e sugerido como praia mais perto
     const semAlerta = app.pontos.filter((p) => !alertaDoPonto(p));
     if (!semAlerta.length) {
-      mostrarToast("Nenhum ponto sem alerta no mapa");
+      mostrarPerto({ situacao: "Nenhum ponto sem alerta no mapa" });
       return;
     }
     const top3 = semAlerta
       .map((p) => ({ p, d: distKm(lat, lon, p.lat, p.lon) }))
       .sort((a, b) => a.d - b.d)
       .slice(0, 3);
-    const bounds = [[lat, lon], ...top3.map((x) => [x.p.lat, x.p.lon])];
-    enquadrarPontos(bounds, { maxZoom: 15 });
-    const aviso = top3[0].p.status === "impropria" ? ". Imprópria" : "";
-    const rotulo = semAlerta.length < app.pontos.length ? "Mais próxima sem alerta" : "Mais próxima";
-    mostrarToast(`${rotulo}: ${top3[0].p.praia} (${top3[0].d.toFixed(1).replace(".", ",")} km)${aviso}`);
+    const { p, d } = top3[0];
+    const st = STATUS_META[p.status] || STATUS_META.sem_dado;
+    const situacao = obterEstadoDoPonto(p).vencido
+      ? `Boletim vencido. Último resultado: ${st.curto.toLowerCase()}`
+      : st.label;
+    mostrarPerto({
+      rotulo: `${semAlerta.length < app.pontos.length ? "Mais próxima sem alerta" : "Mais próxima"}, a ${d.toFixed(1).replace(".", ",")} km`,
+      nome: p.praia,
+      situacao,
+      ponto: p
+    });
+    // Depois da resposta, para o enquadramento descontar a area que ela ocupa
+    if (app.mapa) enquadrarPontos([[lat, lon], ...top3.map((x) => [x.p.lat, x.p.lon])], { maxZoom: 15 });
   }
 
   function abrirModal(qual) {
@@ -918,6 +1004,15 @@
     }
 
     el.btnGps.addEventListener("click", ativarPertoDeMim);
+    el.pertoVer.addEventListener("click", () => {
+      if (!app.pontoPerto) return;
+      focarEAbrirPonto(app.pontoPerto, true);
+      el.fichaFechar.focus(); // no celular o botao some com a ficha aberta
+    });
+    el.pertoFechar.addEventListener("click", () => {
+      fecharPerto();
+      el.btnGps.focus();
+    });
     el.btnZoomIn.addEventListener("click", () => { if (app.mapa) app.mapa.zoomIn(); });
     el.btnZoomOut.addEventListener("click", () => { if (app.mapa) app.mapa.zoomOut(); });
     el.fichaFechar.addEventListener("click", () => fecharFicha(false));

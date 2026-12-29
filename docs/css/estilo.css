@@ -686,6 +686,29 @@ summary:focus-visible {
   color: var(--muted);
 }
 
+/* Boletim vencido: o resultado e antigo, por isso sem a cor da situacao */
+.ficha-status.vencida {
+  font-size: 17px;
+  color: var(--text);
+}
+
+.ficha-alerta:not([hidden]) ~ .ficha-status.vencida {
+  font-size: 15px;
+  line-height: 21px;
+}
+
+.ficha-vencido {
+  margin: 10px 0 0;
+  padding: 10px 14px;
+  background: var(--warn-bg);
+  border: 1.5px solid var(--warn-border);
+  border-radius: 12px;
+  color: var(--warn-fg);
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 700;
+}
+
 .ficha-alerta {
   margin: 10px 0;
   padding: 12px 14px;
@@ -956,6 +979,56 @@ summary:focus-visible {
   box-shadow: var(--shadow);
 }
 
+/* Resposta do "Perto de mim": fica ate a pessoa fechar */
+.perto-resposta {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: calc(var(--rodape, 67px) + 32px); /* acima do credito do mapa */
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 12px 10px 12px 14px;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.perto-textos {
+  flex: 1;
+  min-width: 0;
+}
+
+.perto-textos p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 21px;
+}
+
+.perto-textos p:empty {
+  display: none;
+}
+
+.perto-textos .perto-rotulo {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--muted);
+}
+
+.perto-textos .perto-nome {
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 700;
+}
+
+.perto-ver {
+  height: 44px;
+  margin-top: 8px;
+}
+
 /* Desktop >= 900px: painel unico flutuante a esquerda (360px) */
 @media (min-width: 900px) {
   .painel-flutuante {
@@ -1032,6 +1105,14 @@ summary:focus-visible {
     bottom: 84px;
   }
 
+  /* No topo da area livre do mapa, a direita do painel de 360 px */
+  .perto-resposta {
+    top: 16px;
+    bottom: auto;
+    left: 392px;
+    right: 16px;
+  }
+
   .folha-modal {
     bottom: auto;
     top: 50%;
@@ -1056,6 +1137,12 @@ summary:focus-visible {
   }
 
   .painel-flutuante.busca-aberta .btn-sobre {
+    display: none;
+  }
+
+  /* A lista da busca e a ficha usam o mesmo espaco: a resposta volta quando elas fecham */
+  .painel-flutuante.busca-aberta .perto-resposta,
+  .painel-flutuante.ficha-aberta .perto-resposta {
     display: none;
   }
 
@@ -1174,6 +1261,11 @@ summary:focus-visible {
     max-height: calc(100vh - 128px);
   }
 
+  /* Com o boletim vencido a faixa do estado tem uma linha a mais */
+  .painel-flutuante:has(~ .faixa-estado.vencido) {
+    max-height: calc(100vh - 148px);
+  }
+
   .ficha-ponto {
     padding-bottom: 0;
   }
@@ -1222,6 +1314,27 @@ summary:focus-visible {
   .ficha-status {
     font-size: 15px;
     line-height: 21px;
+  }
+}
+
+/* Celular deitado: resposta baixa, com o botao ao lado do texto, para nao encostar nos filtros */
+@media (min-width: 560px) and (max-width: 899px) and (max-height: 520px) {
+  .perto-resposta {
+    max-width: 520px;
+    padding: 6px 8px 6px 14px;
+    align-items: center;
+  }
+
+  .perto-textos {
+    position: relative;
+    padding-right: 124px;
+  }
+
+  .perto-ver {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    margin-top: -22px;
   }
 }
 

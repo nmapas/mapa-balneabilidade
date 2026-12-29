@@ -12,7 +12,7 @@
   <meta name="twitter:card" content="summary">
   <link rel="preload" href="fonts/figtree-latin-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" onerror="this.onerror=null;this.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'">
-  <link rel="stylesheet" href="css/estilo.css?v=20261226">
+  <link rel="stylesheet" href="css/estilo.css?v=20261229">
 </head>
 <body>
   <main class="app">
@@ -60,6 +60,19 @@
         </button>
       </div>
 
+      <p id="perto-voz" class="sr-only" role="status"></p>
+      <section id="perto-resposta" class="perto-resposta" aria-label="Resposta de Perto de mim" hidden>
+        <div class="perto-textos">
+          <p id="perto-rotulo" class="perto-rotulo"></p>
+          <p id="perto-nome" class="perto-nome"></p>
+          <p id="perto-situacao" class="perto-situacao"></p>
+          <button id="perto-ver" class="btn-acao btn-primario perto-ver" type="button">Ver praia</button>
+        </div>
+        <button id="perto-fechar" class="btn-icone btn-fechar" type="button" aria-label="Fechar resposta de Perto de mim">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        </button>
+      </section>
+
       <div id="barra-filtros" class="barra-filtros" role="group" aria-label="Filtrar por situação">
         <button class="pilula ativa" data-filtro="todas" aria-pressed="true" type="button">Todas</button>
         <button id="pilula-evite" class="pilula" data-filtro="evite_mar" aria-pressed="false" type="button" hidden>
@@ -102,6 +115,7 @@
           <p id="ficha-alerta-texto"></p>
           <p id="ficha-alerta-fonte" class="ficha-alerta-fonte"></p>
         </div>
+        <p id="ficha-vencido" class="ficha-vencido" hidden>Boletim vencido</p>
         <p id="ficha-status" class="ficha-status"></p>
         <p id="ficha-restricao" class="ficha-restricao" hidden></p>
         <p id="ficha-fonte" class="ficha-fonte"></p>
@@ -163,6 +177,6 @@
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
   <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" onerror="this.onerror=null;this.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'"></script>
-  <script src="js/app.js?v=20261226" defer></script>
+  <script src="js/app.js?v=20261229" defer></script>
 </body>
 </html>
